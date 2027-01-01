@@ -19,6 +19,14 @@ Y how far to go. A(3, 4) is 125. A(4, 2) has **19,729 digits**.
 
 ---
 
+## Intuitive answer
+
+Yes, down to the last of the 19,729 digits. Each rung of the ladder repeats the rung below it: times is repeated plus,
+and power is repeated times. So you need not count to the end. You take the right rung, and there eyemind calculates
+with whole numbers of any length. Nothing is rounded.
+
+---
+
 ## Historical background
 
 In 1928 Wilhelm Ackermann gave a computable function outside the primitive

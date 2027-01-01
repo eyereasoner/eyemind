@@ -8,6 +8,11 @@
 
 Vilka städer går att nå från Amsterdam med tåg? Går det att återvända till Amsterdam?
 
+## Intuitivt svar
+
+Bryssel, Paris och Lyon, och ja, det går också att komma tillbaka till Amsterdam. Följ tågen och bocka av varje stad
+du kommer till. När inget tåg leder till en ny stad är du klar. London har ingen bock, så dit kommer man inte.
+
 ## Historisk bakgrund
 
 Den första järnvägen i Nederländerna öppnade 1839 på den korta sträckan

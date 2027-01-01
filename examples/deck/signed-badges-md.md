@@ -11,6 +11,12 @@ decides about the departments. Each signs its messages. Who gets in, when one
 of them says something it has no say in, somebody signs in their own favour, and somebody else
 changes a message on its way?
 
+## Intuitive answer
+
+Alice gets in, and Bob and Mallory do not. A signature is not enough. You must also have a say in the matter. HR may
+speak about clearances and not about departments, just as your doctor can write a prescription but cannot sell your
+house. And when somebody changes a letter on its way, the signature no longer fits.
+
 ## Historical background
 
 In 1996 Matt Blaze, Joan Feigenbaum and Jack Lacy presented PolicyMaker, a system for

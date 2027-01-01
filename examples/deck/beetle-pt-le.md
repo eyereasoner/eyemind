@@ -8,6 +8,11 @@
 
 O Carocha é belo se ambas as cores possíveis garantem a beleza?
 
+## Resposta intuitiva
+
+Sim, tenha a cor que tiver. Se é verde, é belo. Se é azul, também é belo. Não é preciso, pois, ir lá fora ver. Que
+seja verde é outra coisa, porque bem podia ser azul.
+
 ## Contexto histórico
 
 Gentzen descreveu como concluir a partir de uma disjunção e de uma prova em cada caso. [Gerhard Gentzen (1935)](https://geodesic.mathdoc.fr/item/MZ_1935__39_168546/)

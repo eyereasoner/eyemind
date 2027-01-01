@@ -8,6 +8,12 @@
 
 In quale grafo è registrato ciascun punteggio di camminata di Milan?
 
+## Risposta intuitiva
+
+Il 4 è nel rapporto originale e il 6 nella correzione. Ogni grafo è una cartella con un nome sopra. eyemind legge il
+punteggio *e* il nome della cartella in cui stava. I due numeri quindi non si scontrano: sono ciò che dicono due
+documenti.
+
 ## Contesto storico
 
 Il W3C ha pubblicato TriG come raccomandazione nel 2014. Ogni rapporto dell’esempio dà il nome al proprio grafo nel dataset RDF. [W3C TriG (2014)](https://www.w3.org/TR/2014/REC-trig-20140225/)

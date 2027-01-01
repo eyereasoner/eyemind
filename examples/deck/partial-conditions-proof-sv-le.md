@@ -10,6 +10,12 @@ För ett fiktivt rabattkort måste man vara äldre än 65 den 1 juli 2026 och ha
 tjänat mindre än 20 000 € under 2025. Kan man visa det och samtidigt skydda
 sin integritet?
 
+## Intuitivt svar
+
+Ja. Man kan visa något på två sätt: lägga uppgifterna på bordet, eller ta med en bekräftelse från någon som har sett
+dem. Ada visar ett födelsedatum och en inkomst. Bo visar bara två lappar: ”äldre än 65” och ”under gränsen”. Båda
+uppfyller villkoren, och mer vet vi inte om Bo. Lapparna måste förstås gälla Bo och just de här villkoren.
+
 ## Historisk bakgrund
 
 År 1982 frågade Andrew Yao hur två miljonärer kan ta reda på vem som är

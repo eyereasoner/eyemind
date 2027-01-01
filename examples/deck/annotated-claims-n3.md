@@ -12,6 +12,14 @@ Should a traveller cross the bridge when reports disagree?
 
 ---
 
+## Intuitive answer
+
+No, better avoid it. Two voices disagree, and they do not weigh the same. Multiply how sure somebody is by how far you
+trust them. The transport authority gets 9310 and an anonymous post 700. The heaviest voice decides, and it is heavy
+enough to act on.
+
+---
+
 ## Historical background
 
 What to do when witnesses contradict each other is a question for

@@ -9,6 +9,12 @@ One source, the hospital admissions, may only be used under a restrictive
 licence. Which published datasets depend on it, however indirectly, and
 who is responsible for them? Which are clear for release?
 
+## Intuitive answer
+
+Two do: the asthma risk map and the risk dashboard. The monthly air report is clear. Think of a stream: whatever goes
+in at the source flows along to everything downstream. The hospital data is two steps above the map and three above
+the dashboard, and its restriction travels with it. For the air report we go upstream and meet nothing restricted.
+
 ## Historical background
 
 The W3C Provenance Working Group published the PROV family of documents on

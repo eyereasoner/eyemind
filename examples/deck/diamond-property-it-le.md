@@ -8,6 +8,12 @@
 
 Quali grafi soddisfano la proprietà del diamante dopo avere aggiunto i cappi riflessivi?
 
+## Risposta intuitiva
+
+La biforcazione unita e l’arco isolato, ma non la biforcazione aperta. Due amici si separano a un incrocio. Possono
+ritrovarsi dopo un altro passo ciascuno? Con un cappio si può anche restare fermi. Aiuta quando c’era una sola strada,
+perché chi è già lì può aspettare. Non aiuta quando due strade si allontanano.
+
 ## Contesto storico
 
 Bezem formalizzò in Isabelle la conservazione della proprietà del diamante nella chiusura riflessiva. Qui verifichiamo tre grafi finiti concreti. [Marc Bezem, Isabelle](https://isabelle.in.tum.de/library/HOL/HOL-Examples/Coherent.html)

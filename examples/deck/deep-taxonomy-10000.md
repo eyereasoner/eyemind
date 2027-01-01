@@ -19,6 +19,14 @@ computer show all ten thousand steps, and have them checked?
 
 ---
 
+## Intuitive answer
+
+Yes, and the computer can show every step. Ten thousand steps are ten times the work of a thousand, and not more than
+that, because each step is the same and the side branches are never entered. That is why such a long argument can
+still be checked, link by link.
+
+---
+
 ## Historical background
 
 In 1969 Allan Collins and M. Ross Quillian measured how long people take to

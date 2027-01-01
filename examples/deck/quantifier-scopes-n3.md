@@ -15,6 +15,14 @@ source quotes a known astronomer?
 
 ---
 
+## Intuitive answer
+
+The report does. In the report, "someone" is the same someone that the document calls an astronomer. In the rumor,
+"someone" is a new person, about whom we know nothing. It is as with two stories that both speak of "a man": you may
+not conclude that it was the same man.
+
+---
+
 ## Historical background
 
 The 2011 Notation3 submission specified explicit universal and existential

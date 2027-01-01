@@ -8,6 +8,11 @@
 
 Quali domande soddisfano almeno tre dei cinque criteri?
 
+## Risposta intuitiva
+
+L’esempio, con 3, e quella completa, con 5. Quella che ci arriva quasi ne ha 2, e quella vuota 0. Prendete l’elenco e
+contate le caselle spuntate. Conta solo ciò che è nell’elenco: qualcosa in più fa piacere, ma non dà punti.
+
 ## Contesto storico
 
 Nel 1943 McCulloch e Pitts descrissero un neurone che si attiva al raggiungimento di una soglia. Qui una regola conta i criteri validi e fissa la soglia a tre. [Warren McCulloch & Walter Pitts (1943)](https://doi.org/10.1007/BF02478259)

@@ -12,6 +12,12 @@ A system moves among alpha, beta and gamma. Given an initial
 distribution and three transition rows, how do the probabilities
 change over the next three steps?
 
+## Intuitive answer
+
+Alpha goes from 60 to about 47 percent, beta from 30 to 35, and gamma from 10 to 17. Think of three tanks with water
+and pipes between them. In each step a fixed part of each tank flows to the others. Together it stays 100 percent. If
+a pipe is missing from the plan, you cannot calculate further, and eyemind stops there.
+
 ## Historical background
 
 In 1913 Andrei Markov used the alternation of vowels and consonants in

@@ -12,6 +12,12 @@ Forsøgsregistret bekræfter, at der ikke er nogen afgørelse. Ansøgerens
 husleje og partnerens husleje er stadig ukendte. Hvilke udfald kan vi
 allerede beregne?
 
+## Intuitivt svar
+
+To. “Falsk og noget ukendt” er falsk, hvad det ukendte end viser sig at være. “Sand eller noget ukendt” er sand. De
+andre ti må vente på en husleje, og hvert af dem siger hvilken. Afgørelsen, der mangler, er ikke et hul: registret
+bekræfter, at den ikke findes, og det ved vi altså.
+
 ## Historisk baggrund
 
 Jan Łukasiewicz offentliggjorde i 1920 den første udtrykkelige treværdige

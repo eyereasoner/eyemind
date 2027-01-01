@@ -11,6 +11,12 @@ and w2 and w3 see only themselves. The worlds w1, w2 and w3 are clear, and
 only w2 is repaired. At w0, is every accessible world clear? Is repair
 possible, and is it necessary?
 
+## Intuitive answer
+
+Yes, every one is clear. Repair is possible and not necessary. Think of a crossroads where you can see only the next
+places. "Necessary" means that it is so wherever you go, and "possible" that it is so somewhere. Two roads lead on,
+and only at the end of one of them is it repaired.
+
 ## Historical background
 
 Saul Kripke gave modal logic its possible-worlds semantics in "A Completeness

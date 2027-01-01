@@ -8,6 +8,11 @@
 
 Ile wynosi łączna kwota Faktury-A?
 
+## Intuicyjna odpowiedź
+
+To 5,80 euro: 2,35 i 2,35 i 1,10. Dwie pozycje mają tę samą kwotę, ale to dwie pozycje. Gdyby każdą kwotę zapisać
+tylko raz, suma byłaby za niska. Przy kasie za dwa takie same chleby też płaci się dwa razy.
+
 ## Tło historyczne
 
 Peppol rozpoczął się w maju 2008 roku jako europejski projekt jedenastu

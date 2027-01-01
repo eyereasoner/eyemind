@@ -8,6 +8,13 @@
 
 Volgens de EU-richtlijn consumentenrechten kan wie op afstand koopt binnen 14 dagen zonder opgave van redenen herroepen. Een webwinkel ontvangt zeven herroepingen. Wanneer eindigt elke termijn, welke herroepingen tellen, welke bestellingen hebben geen herroepingsrecht, en wat moet de winkel wanneer terugbetalen?
 
+## Intuïtief antwoord
+
+Drie herroepingen tellen, de jas is twee dagen te laat, en bij drie bestellingen is er geen herroepingsrecht. Denk aan
+een kookwekker van 14 dagen. Bij spullen begint hij te lopen als ze aankomen. Bij de koffiemachine liep hij langer,
+omdat de winkel pas in april over het recht vertelde. Een gegraveerde ring, een geopende gezichtscrème en een
+reparatie die klaar is, kun je niet nog eens verkopen. Daar begint de wekker dus nooit.
+
 ## Historische achtergrond
 
 De richtlijn van 2011 bracht de regels voor verkoop op afstand en colportage samen en verving de afzonderlijke richtlijnen 97/7/EG en 85/577/EEG. Haar herroepingsregeling levert de termijnen, uitzonderingen en terugbetalingsplichten van dit voorbeeld. [Directive 2011/83/EU](https://eur-lex.europa.eu/eli/dir/2011/83/oj)

@@ -8,6 +8,12 @@
 
 Qual è la massa molare di ciascun composto? Quale parte della massa dell’acqua deriva dall’ossigeno?
 
+## Risposta intuitiva
+
+L’acqua ha 18,015 grammi per mole, il glucosio è il più pesante con 180,156, e l’89 per cento dell’acqua è ossigeno.
+Una formula è una lista della spesa: H2O è due volte idrogeno e una volta ossigeno. Cercate quanto pesa ciascuno e
+sommate. L’ossigeno è pesante. Perciò fa quasi tutto il peso, anche se è solo un atomo su tre.
+
 ## Contesto storico
 
 Il BIPM documenta l’evoluzione della mole e della scala delle masse atomiche. L’esempio usa masse atomiche standard arrotondate in milligrammi per mole. [BIPM](https://www.bipm.org/en/history-si/mole)

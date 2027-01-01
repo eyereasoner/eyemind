@@ -9,6 +9,11 @@ win earns three points, a draw one and a loss none, and clubs level on
 points are separated by goal difference. What does the table look like
 after the six matches, and who leads?
 
+## Intuitive answer
+
+Station Rovers lead, by a hair. They and Harbour FC both have 7 points, so the goals decide, and there the Rovers are
+one better. To rank a club, count how many clubs are ahead of it. The leader is the one with nobody ahead.
+
 ## Historical background
 
 Three points for a win was proposed for the English Football League by

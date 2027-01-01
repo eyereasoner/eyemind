@@ -8,6 +8,12 @@
 
 Vilka meddelanden går in i och ut ur fönstret? När blir dörrens tillstånd entydigt?
 
+## Intuitivt svar
+
+Meddelandena 5 och 6 går in, 2 och 3 går ut, och från 5 är dörren stängd. Fönstret visar tre meddelanden. När ett nytt
+kommer faller det äldsta ut. Säger de emot varandra vinner det med högst prioritet. Är de lika starka, som vid 4,
+gissar systemet inte. Det säger att det inte vet än.
+
 ## Historisk bakgrund
 
 Omkring 2003 kom system som Aurora, som besvarar frågor om data som hela

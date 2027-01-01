@@ -18,6 +18,14 @@ Which of seven sessions does the policy allow, and why are the others refused?
 
 ---
 
+## Intuitive answer
+
+Only r1. The policy is a doorman with one list for who may come in and another for who certainly may not. Session r3
+is on the second list, because it shares data for advertising. Session r4 is on neither: the patient took back the
+consent. Both stay outside, each for another reason, and the report says which.
+
+---
+
 ## Historical background
 
 The W3C ODRL 2.2 Recommendation of 2018 described policy rules as data, with

@@ -9,6 +9,13 @@ rent of the applicant and of the partner open. A second file is complete.
 Which outcomes can already be computed for each file, and which data does
 each open outcome lack?
 
+## Intuitive answer
+
+More than you might think. "False and something unknown" is false, whatever the unknown turns out to be. "True or
+something unknown" is true. For everything else the open file has to wait, mostly for the rent, and each open outcome
+says what it waits for. The complete file settles all twelve. It also matters that "there is no decision" is something
+we know, while "we do not know the rent" is not.
+
 ## Historical background
 
 Jan Łukasiewicz published a logic with a third truth value in 1920, and

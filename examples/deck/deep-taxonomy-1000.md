@@ -21,6 +21,14 @@ thousand steps be shown and checked?**
 
 ---
 
+## Intuitive answer
+
+Yes, and yes. The chain is long, but each link is the same simple step. eyemind starts from the question: to be in the
+last category you must be in the one before it, and so on, until it meets what we know. A thousand easy steps are
+long, not difficult.
+
+---
+
 ## Historical background
 
 In 1735 Carl Linnaeus published the first edition of *Systema Naturae*,

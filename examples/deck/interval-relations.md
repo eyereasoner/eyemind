@@ -21,6 +21,14 @@ underlies a lot of scheduling and planning software.
 
 ---
 
+## Intuitive answer
+
+Every pair falls under exactly one of the thirteen names, and there are 100 such answers. You need to compare only
+four moments: when each of the two starts and when each ends. Who starts first, and who stops first? These few
+comparisons settle the name.
+
+---
+
 ## Historical background
 
 James Allen's 1983 paper proposed thirteen basic relations to represent the

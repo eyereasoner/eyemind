@@ -13,6 +13,14 @@ bird, and Polly, a penguin?
 
 ---
 
+## Intuitive answer
+
+Tweety flies and Polly does not. You reason like this all day: a bird flies, unless there is something the matter.
+Nothing is known about Tweety, so it flies. Polly is a penguin, and that is such a something. If you hear tomorrow
+that Tweety is a penguin too, you take it back.
+
+---
+
 ## Historical background
 
 That birds usually fly, and that a penguin is an exception, is a standard

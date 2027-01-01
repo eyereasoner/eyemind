@@ -8,6 +8,13 @@
 
 La sezione 1 del British Nationality Act 1981 attribuisce la cittadinanza britannica a chi nasce nel Regno Unito dopo l'entrata in vigore, se un genitore era allora cittadino o vi era stabilito. Un neonato abbandonato trovato ha lo stesso trattamento, salvo prova contraria. Quali delle dieci persone hanno la cittadinanza?
 
+## Risposta intuitiva
+
+Anna, Ben ed Eve per queste regole, e Gwen lo era già. La cittadinanza passa di mano come una fiaccola. Farid era
+stabilito nel paese, quindi Anna è cittadina, e anche suo figlio Ben. Eve è stata trovata neonata e nessuno ha
+mostrato il contrario, quindi ha il beneficio del dubbio. Per Finn è stato mostrato. Agli altri manca qualcosa: sono
+nati troppo presto, sono nati all’estero, o il genitore si è stabilito troppo tardi.
+
 ## Contesto storico
 
 Le disposizioni principali della legge sono entrate in vigore il 1° gennaio 1983. Nel 1986 Sergot, Sadri, Kowalski, Kriwaczek, Hammond e Cory ne pubblicarono la formalizzazione come programma logico. Questo esempio segue quel lavoro in Logical English, sviluppato da Kowalski e colleghi. [Home Office, history of nationality law](https://www.gov.uk/government/publications/historical-background-information-on-nationality/historical-background-information-on-nationality-accessible) · [The British Nationality Act as a Logic Program](https://doi.org/10.1145/5689.5920)

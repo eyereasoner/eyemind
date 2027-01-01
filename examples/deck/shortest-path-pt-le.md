@@ -8,6 +8,12 @@
 
 Quais são os percursos mais rápidos do átrio ao porto?
 
+## Resposta intuitiva
+
+Há dois empatados: pela biblioteca e pelo jardim, dez minutos cada um. O caminho direto parece mais curto, mas demora
+quinze. Compare todos os percursos e fique com os que nenhum outro vence. O caminho de volta não conta, porque andar
+às voltas nunca poupa tempo.
+
 ## Contexto histórico
 
 Dijkstra estudou em 1959 os caminhos mínimos em grafos ponderados. Aqui um limite pequeno permite enumerar os percursos possíveis. [Edsger W. Dijkstra (1959)](https://www.cs.utexas.edu/~EWD/ewd08xx/EWD841a.PDF)

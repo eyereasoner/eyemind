@@ -6,6 +6,11 @@
 
 Alice is Bob's parent and Bob is Carol's parent. Who descends from Alice?
 
+## Intuitive answer
+
+Bob and Carol. Bob is Alice's child, and Carol is a child of Bob. A descendant is a child, or a descendant of a child.
+With that one sentence you can walk down a family of any size, one step at a time.
+
 ## Historical background
 
 In 1590 the historian Michaël Eytzinger published a way to number a person's

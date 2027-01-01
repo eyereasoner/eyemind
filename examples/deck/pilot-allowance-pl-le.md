@@ -8,6 +8,12 @@
 
 Ile wynosi uzupełnienie poniżej progu dochodu? Co dzieje się dokładnie przy progu?
 
+## Intuicyjna odpowiedź
+
+Tyle, ile brakuje do progu, tutaj 12345,68 eurocenta, a dokładnie przy progu nic. To jak napełnianie szklanki do
+kreski: dolewa się tyle, ile brakuje. Jeśli szklanka jest już pełna do kreski, nie ma czego dolewać i wniosek zostaje
+odrzucony. eyemind liczy w setnych częściach centa, żeby nic nie zginęło przy zaokrąglaniu.
+
 ## Tło historyczne
 
 Niderlandzka ustawa o partycypacji z 2015 roku przewiduje uzupełnianie dochodu do minimum socjalnego. Fikcyjny program pokazuje obliczenie dla stałego progu. [Participatiewet](https://nl.wikipedia.org/wiki/Participatiewet)

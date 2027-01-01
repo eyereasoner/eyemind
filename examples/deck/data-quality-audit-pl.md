@@ -12,6 +12,12 @@ conflicting ones; which orders name an unknown customer, have a negative
 amount or share a key; and which records have a shape the batch does not
 allow?
 
+## Intuitive answer
+
+Customer c3 lacks an email, c2 has an empty one and c1 has two that differ. Order o2 names a customer nobody knows,
+and o3 has a negative amount and occurs twice. And r11 is no customer, email or order at all. Go through the pile with
+a list of questions. To say that something is *missing*, you must have seen the whole pile.
+
 ## Historical background
 
 Edgar F. Codd first described the relational model in 1969 and published

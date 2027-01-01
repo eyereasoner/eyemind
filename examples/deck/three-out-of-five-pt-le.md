@@ -8,6 +8,11 @@
 
 Que candidaturas satisfazem pelo menos três dos cinco critérios?
 
+## Resposta intuitiva
+
+A amostra, com 3, e a completa, com 5. A que está quase lá tem 2, e a vazia tem 0. Pegue na lista e conte as casas
+assinaladas. Só conta o que está na lista: algo a mais é bonito, mas não dá pontos.
+
 ## Contexto histórico
 
 Em 1943, McCulloch e Pitts descreveram um neurónio que se ativa quando atinge um limiar. Aqui a regra conta os critérios válidos e usa o limiar três. [Warren McCulloch & Walter Pitts (1943)](https://doi.org/10.1007/BF02478259)

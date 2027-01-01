@@ -8,6 +8,12 @@
 
 La Coccinelle est-elle belle quand le cas vert se divise à plusieurs reprises ?
 
+## Réponse intuitive
+
+Oui. Imaginez un chemin qui bifurque encore et encore. Le bleu mène tout de suite à « belle ». Le côté vert se divise
+trois fois et finit en huit endroits, qui s’appellent tous « belle ». Où que l’on tourne, on y arrive. Il n’est donc
+pas nécessaire de connaître le chemin pour connaître la fin.
+
 ## Contexte historique
 
 Gentzen a donné des règles pour tirer une conclusion d’une disjonction en la prouvant dans chacun des cas. [Gerhard Gentzen (1935)](https://geodesic.mathdoc.fr/item/MZ_1935__39_168546/)

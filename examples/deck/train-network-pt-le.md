@@ -8,6 +8,11 @@
 
 A que cidades se pode chegar de comboio a partir de Amesterdão? É possível regressar à origem?
 
+## Resposta intuitiva
+
+A Bruxelas, Paris e Lyon, e sim, também se pode voltar a Amesterdão. Siga os comboios e assinale cada cidade a que
+chega. Quando nenhum comboio leva a uma cidade nova, terminou. Londres não está assinalada, por isso não se chega lá.
+
 ## Contexto histórico
 
 O primeiro caminho de ferro dos Países Baixos abriu em 1839 no curto trajeto

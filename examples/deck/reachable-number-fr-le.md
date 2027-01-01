@@ -8,6 +8,13 @@
 
 Zéro est accessible, ainsi que le successeur de chaque nombre accessible. Le nombre 3 est-il accessible ?
 
+## Réponse intuitive
+
+Oui : 3 vient de 2, 2 vient de 1, et 1 vient de 0. C’est comme une échelle. On est sur le barreau du bas, et de chaque
+barreau on atteint le suivant. La difficulté est dans la façon dont la règle pose la question. Elle demande *un*
+nombre accessible quelconque, et il y en a sans fin. eyemind se souvient de ce qu’il a trouvé, et s’arrête dès qu’il
+tient le 3.
+
 ## Contexte historique
 
 Tamaki et Sato ont décrit en 1986 une méthode qui conserve les réponses dans des tables pendant la recherche. Cet exemple l’utilise pour une requête récursive sur les entiers naturels. [Taisuke Sato, Program Transformation and OLDT](https://dtai.cs.kuleuven.be/projects/ALP/newsletter/nov06/content/Historical/content.html)

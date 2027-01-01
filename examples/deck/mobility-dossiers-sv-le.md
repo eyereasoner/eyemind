@@ -11,6 +11,12 @@
 Vilka mobilitetspoäng innehåller varje ärende? För vilken förmån är ärendet
 berättigat enligt demoreglerna? Vilken krävd poäng saknas?
 
+## Intuitivt svar
+
+Varje ärende har sina egna poäng, och de avgör vilken förmån som passar. En förmån är en lista med krav, vart och ett
+med ett minimum. Lägg ärendet bredvid listan. Är en poäng för låg blir svaret nej. *Saknas* en poäng är det inget nej
+utan ”ofullständigt”, och det står vilken poäng som behövs.
+
 ## Historisk bakgrund
 
 En EU-rekommendation från 1998 lade grunden för ömsesidigt erkännande av

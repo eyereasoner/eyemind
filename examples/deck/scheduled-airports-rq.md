@@ -14,6 +14,14 @@ those airports distributed across the directory's size categories?
 
 ---
 
+## Intuitive answer
+
+Nineteen are medium-sized and thirteen are large. First take only the airports in California with scheduled flights,
+then sort them into piles by size, and count each pile. There is no pile for small ones, because none of them was
+left. So you see two rows and no row with a zero.
+
+---
+
 ## Historical background
 
 OurAirports was started in 2007 by David Megginson as a public directory of

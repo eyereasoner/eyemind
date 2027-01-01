@@ -9,6 +9,13 @@ that holds him and one passenger. Left alone, the wolf eats the goat and
 the goat eats the cabbage. What is the fewest number of crossings, and
 which plans achieve it?
 
+## Intuitive answer
+
+Seven crossings, and there are two such plans. The goat is the trouble, because it can stay with neither the wolf nor
+the cabbage. So it goes first. The trick is to bring it *back* once, when the next passenger arrives. Whether that is
+the wolf or the cabbage makes no difference, and hence two plans. eyemind also looks at every shorter plan and finds
+none that works.
+
 ## Historical background
 
 The puzzle is problem 18 of the *Propositiones ad acuendos iuvenes*, the

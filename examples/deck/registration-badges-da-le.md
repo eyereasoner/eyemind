@@ -8,6 +8,11 @@
 
 Hvilket kort får hver registreret besøgende? Hvem har Bobs kort?
 
+## Intuitivt svar
+
+Alice får Alices kort, og Bob får Bobs. Kortet laves af navnet, som navneskiltet på en konference. Man kan altså læse
+på det, hvis det er, og to besøgende får aldrig det samme. Bobs kort har derfor Bob og ingen anden.
+
 ## Historisk baggrund
 
 Den norske logiker Thoralf Skolem offentliggjorde i 1920 et indflydelsesrigt

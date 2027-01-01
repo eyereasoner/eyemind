@@ -8,6 +8,11 @@
 
 Które wnioski spełniają co najmniej trzy z pięciu kryteriów?
 
+## Intuicyjna odpowiedź
+
+Przykład z wynikiem 3 i pełny z wynikiem 5. Niepełny ma 2, a pusty 0. Weź listę i policz odhaczone pola. Liczy się
+tylko to, co jest na liście: coś dodatkowego cieszy, ale nie daje punktów.
+
 ## Tło historyczne
 
 McCulloch i Pitts w 1943 roku opisali neuron aktywujący się po osiągnięciu progu. Tutaj reguła zlicza ważne kryteria, a próg wynosi trzy. [Warren McCulloch & Walter Pitts (1943)](https://doi.org/10.1007/BF02478259)

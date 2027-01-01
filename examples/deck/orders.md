@@ -7,6 +7,12 @@
 Two orders have the same customer and total. How can we give each order its
 own invoice and attach both details to the appropriate invoice?
 
+## Intuitive answer
+
+Give each order its own blank sheet. The two orders look alike, but they are two orders, so they get two invoices.
+Both details, the customer and the total, go on the same sheet. That works because the sheet belongs to the order and
+not to what is written on it.
+
 ## Historical background
 
 A web of data needs new things as well as links between known ones. The

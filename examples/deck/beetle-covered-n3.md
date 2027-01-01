@@ -9,6 +9,11 @@
 Every combination of colour and finish now requires an inspection. Can we
 settle the question without choosing a colour or a finish?
 
+## Intuitive answer
+
+Yes. Try to find a car that escapes: green and matte, green and glossy, blue and matte, blue and glossy. Each of them
+has to be inspected, and there is no fifth. So the inspection is certain, and nobody needs to look at the car.
+
 ## Historical background
 
 Gentzen’s natural deduction in 1935 gave a rule for reasoning by cases.

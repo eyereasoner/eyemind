@@ -12,6 +12,14 @@ How can names yield directory listings, initials and language information?
 
 ---
 
+## Intuitive answer
+
+By cutting and pasting, as you would do by hand. Put the surname in capitals, add a comma and the first name, and you
+have a listing. Take the first letter, and you have the initial. The language stands next to the Greek name as a
+label, so it need not be guessed.
+
+---
+
 ## Historical background
 
 The first volumes of the Unicode Standard appeared in 1991 and 1992. RDF

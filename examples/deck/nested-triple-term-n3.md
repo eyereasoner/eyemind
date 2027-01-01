@@ -12,6 +12,13 @@ Which relationship sits inside the claim inside the review?
 
 ---
 
+## Intuitive answer
+
+That Bob knows Carol. It is a box in a box: the review speaks about a claim, and the claim speaks about Bob and Carol.
+One pattern of the same shape fits over both boxes at once, and its innermost part is the relationship.
+
+---
+
 ## Historical background
 
 A review of a claim is a statement about a statement about a statement. With

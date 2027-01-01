@@ -22,6 +22,14 @@ This program uses both, one inside the other.
 
 ---
 
+## Intuitive answer
+
+Yes, the rule fires, because 5 is bigger than 3. The forward rule is like somebody who wants to draw a conclusion but
+first has to ask a question: is 5 more interesting than 3? The backward definition is the expert who only speaks when
+asked. It answers yes, and the forward rule writes down its conclusion.
+
+---
+
 ## Historical background
 
 Early logic programming gave the same clauses both a declarative meaning and

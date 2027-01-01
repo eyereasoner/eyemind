@@ -10,6 +10,12 @@ Para um cartão de desconto fictício é preciso ter mais de 65 anos a 1 de
 julho de 2026 e ter ganho menos de 20.000 € em 2025. É possível demonstrá-lo
 mantendo a privacidade?
 
+## Resposta intuitiva
+
+Sim. Há duas maneiras de demonstrar uma coisa: pôr os dados na mesa, ou trazer uma confirmação de alguém que os viu.
+Ada mostra uma data de nascimento e um rendimento. Bo mostra só dois papéis: «mais de 65» e «abaixo do limite». Os
+dois pedidos cumprem, e de Bo não sabemos mais nada. Claro que os papéis têm de ser para Bo e para estas condições.
+
 ## Contexto histórico
 
 Em 1982, Andrew Yao perguntou como podem dois milionários descobrir qual

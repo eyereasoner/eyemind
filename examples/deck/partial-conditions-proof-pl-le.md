@@ -10,6 +10,12 @@ Aby otrzymać fikcyjną kartę zniżkową, trzeba mieć ponad 65 lat w dniu
 1 lipca 2026 i zarobić w 2025 roku mniej niż 20 000 €. Czy można to wykazać,
 zachowując prywatność?
 
+## Intuicyjna odpowiedź
+
+Tak. Coś można wykazać na dwa sposoby: położyć dane na stole albo przynieść potwierdzenie od kogoś, kto je widział.
+Ada pokazuje datę urodzenia i dochód. Bo pokazuje tylko dwie kartki: „ponad 65” i „poniżej granicy”. Oba wnioski
+spełniają warunki, a o Bo nie wiemy nic więcej. Kartki muszą oczywiście dotyczyć Bo i właśnie tych warunków.
+
 ## Tło historyczne
 
 W 1982 roku Andrew Yao zapytał, jak dwaj milionerzy mogą ustalić, który z

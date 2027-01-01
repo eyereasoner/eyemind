@@ -8,6 +8,12 @@
 
 Qual relatório atribui a Milan a pontuação de marcha 4? Que pontuação foi registada?
 
+## Resposta intuitiva
+
+O relatório original diz 4, e a pontuação registada é 6. Um relatório é uma frase entre aspas. Pode ler-se o que diz
+sem acreditar. Olhe, pois, para dentro da citação para saber quem afirma o quê, e para fora dela para saber o que foi
+registado.
+
 ## Contexto histórico
 
 As aspas duplas começaram na margem. Nos manuscritos do século XV, um sinal

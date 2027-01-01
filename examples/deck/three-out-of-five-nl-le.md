@@ -8,6 +8,12 @@
 
 Welke inzendingen voldoen aan minstens drie van de vijf criteria?
 
+## Intuïtief antwoord
+
+Het voorbeeld met 3 en de volledige inzending met 5. Die er bijna is, heeft er 2, en de lege heeft er 0. Neem de
+checklist en tel de vinkjes. Alleen wat op de lijst staat telt, dus iets extra’s is mooi meegenomen maar levert geen
+punt op.
+
 ## Historische achtergrond
 
 McCulloch en Pitts beschreven in 1943 een model van een neuron dat bij een bepaalde drempel actief wordt. Hier telt een regel de geldige criteria en legt de drempel op drie. [Warren McCulloch & Walter Pitts (1943)](https://doi.org/10.1007/BF02478259)

@@ -8,6 +8,12 @@
 
 Hur stort är tillägget under inkomstgränsen? Vad händer vid själva gränsen?
 
+## Intuitivt svar
+
+Man får det som fattas upp till gränsen, här 12345,68 eurocent, och precis vid gränsen ingenting. Det är som att fylla
+ett glas upp till ett streck: man häller i det som fattas. Är glaset redan fullt till strecket finns inget att hälla,
+och ansökan avslås. eyemind räknar i hundradelar av en cent, så att inget går förlorat när man avrundar.
+
 ## Historisk bakgrund
 
 Den nederländska deltagandelagen från 2015 ger tillskott upp till ett socialt minimum. Det fiktiva exemplet visar beräkningen med en fast gräns. [Participatiewet](https://nl.wikipedia.org/wiki/Participatiewet)

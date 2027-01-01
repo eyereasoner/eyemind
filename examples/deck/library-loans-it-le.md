@@ -8,6 +8,11 @@
 
 Quale prestito è in ritardo il 28 novembre 2026 e chi riceve un promemoria?
 
+## Risposta intuitiva
+
+Il prestito 1 è in ritardo, e Ann riceve il promemoria. Un prestito è in ritardo quando la data è passata e il libro
+non è tornato. Il secondo libro è tornato. Il terzo ha ancora tempo. Solo per quello di Ann valgono entrambe le cose.
+
 ## Contesto storico
 
 Robert Kowalski ha sviluppato Logical English per scrivere regole leggibili. Qui le regole usano registri di prestiti in RDF. [Robert Kowalski](https://en.wikipedia.org/wiki/Robert_Kowalski)

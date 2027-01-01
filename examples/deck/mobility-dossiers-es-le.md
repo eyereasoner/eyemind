@@ -12,6 +12,12 @@
 es apto el expediente según las reglas de demostración? ¿Qué puntuación
 exigida falta?
 
+## Respuesta intuitiva
+
+Cada expediente tiene sus propias puntuaciones, y ellas deciden qué prestación encaja. Una prestación es una lista de
+exigencias, cada una con un mínimo. Ponga el expediente al lado de la lista. Si una puntuación es demasiado baja, la
+respuesta es no. Si *falta* una, no es un no sino «incompleto», y se dice qué puntuación hace falta todavía.
+
 ## Contexto histórico
 
 Una recomendación de la UE de 1998 sentó las bases del reconocimiento mutuo

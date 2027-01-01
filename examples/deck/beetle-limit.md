@@ -7,6 +7,11 @@
 Three of the four combinations of colour and finish require an inspection.
 Must we inspect the car now? If not, which car would escape?
 
+## Intuitive answer
+
+No, we need not. Three doors lead to the inspection, but there is a fourth: a blue and glossy car walks past. One such
+car is enough to say that the inspection is not certain, and eyemind shows it to us.
+
 ## Historical background
 
 The survey [Automated Reasoning](https://plato.stanford.edu/entries/reasoning-automated/) describes how a program can look for a proof and

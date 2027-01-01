@@ -8,6 +8,12 @@
 
 Które wypożyczenie jest po terminie 28 listopada 2026 roku i kto otrzyma przypomnienie?
 
+## Intuicyjna odpowiedź
+
+Wypożyczenie 1 jest po terminie, a Ann otrzyma przypomnienie. Wypożyczenie jest po terminie, gdy data minęła, a
+książka nie wróciła. Druga książka wróciła. Trzecia ma jeszcze czas. Tylko przy wypożyczeniu Ann zgadza się jedno i
+drugie.
+
 ## Tło historyczne
 
 Robert Kowalski opracował Logical English do zapisywania czytelnych reguł. Tutaj reguły korzystają z danych o wypożyczeniach w RDF. [Robert Kowalski](https://en.wikipedia.org/wiki/Robert_Kowalski)

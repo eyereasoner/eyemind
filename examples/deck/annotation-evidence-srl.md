@@ -12,6 +12,14 @@ Can the statement, its identifier, its author and its recording date all be reco
 
 ---
 
+## Intuitive answer
+
+Yes, all four. The sentence says that a is called Alice. On it is a sticky note with a name of its own, t, and on the
+note it says: written by Bob, on 7 July 2021. Since the note has a name, you can go from the sentence to the note and
+back.
+
+---
+
 ## Historical background
 
 Who said it, and when? On 30 April 2013 W3C published PROV, a family of

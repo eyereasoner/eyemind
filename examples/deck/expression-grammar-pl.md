@@ -9,6 +9,12 @@
 What is the value of `'2*(3+4)-5'` and of `'12+30*2'`, with multiplication
 binding tighter than addition? And is `'2+*3'` an expression at all?
 
+## Intuitive answer
+
+They are 9 and 72, and no, `2+*3` is not an expression. A grammar reads such a line as you read a sentence. It first
+looks for the parts that belong together most closely: brackets, then times, then plus. Meanwhile it calculates. After
+a plus it expects a number. There is a star, so it cannot read on.
+
 ## Historical background
 
 Grammar rules came to Prolog from its first purpose, the analysis of natural

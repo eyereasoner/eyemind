@@ -11,6 +11,12 @@ that touches both orbits. How much must its speed change in total, and how
 long does the trip take? Only the Sun's gravity counts, the orbits are
 circular and in one plane, and the speed changes are instantaneous.
 
+## Intuitive answer
+
+About 5.6 km/s in total, and some 259 days. You do not fly straight to Mars, for it moves and so do you. You speed up
+a little, and your circle around the Sun becomes an oval that just touches the orbit of Mars. There you speed up once
+more to stay there. In between you drift without fuel, and that takes time.
+
 ## Historical background
 
 Walter Hohmann described this transfer in his 1925 book *Die

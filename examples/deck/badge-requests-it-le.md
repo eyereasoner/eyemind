@@ -8,6 +8,12 @@
 
 Quali richieste danno accesso al reparto indicato?
 
+## Risposta intuitiva
+
+La prima e la terza. Ogni richiesta si guarda per sé. Questa persona ha almeno il livello che questa porta richiede?
+Se no, la porta resta chiusa. Ciò che una porta richiede è scritto in un elenco sulla parete, e l’elenco resta lì per
+ogni richiesta.
+
 ## Contesto storico
 
 Il 14 agosto 1973 Charles A. Walton ottenne un brevetto statunitense per un

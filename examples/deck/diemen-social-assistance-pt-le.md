@@ -12,6 +12,12 @@ Uma pessoa isolada fictícia de 35 anos vive em Diemen. O processo está
 na categoria de conduta 2. Qual é o valor da redução e da prestação
 neste modelo?
 
+## Resposta intuitiva
+
+A redução é de 30 por cento durante um mês: menos 327,51 €, e ficam 764,20 €. A lei nacional diz que tem de haver uma
+redução e deixa o valor ao município. Procure, pois, primeiro o município, veja depois a categoria na regra dele, e só
+então calcule. Outra categoria dá outra percentagem pelo mesmo caminho.
+
 ## Contexto histórico
 
 A lei neerlandesa da participação (Participatiewet) fixa no artigo 21

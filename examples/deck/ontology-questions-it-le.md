@@ -8,6 +8,12 @@
 
 A quali domande può rispondere il catalogo di ricerca?
 
+## Risposta intuitiva
+
+A sei, per esempio: che cosa distingue una replica da uno studio? Un’ontologia dice quali tipi di cose ci sono e come
+sono legati. Da ciascuna di queste frasi si può fare una domanda. Se non si sa rispondere, manca qualcosa o qualcosa
+non è chiaro. Un buon insegnante fa lo stesso con una lezione.
+
 ## Contesto storico
 
 Grüninger e Fox usarono domande di competenza per indicare cosa si deve poter chiedere a un’ontologia. Qui le dichiarazioni RDF ne forniscono esempi. [Michael Grüninger & Mark S. Fox (1995)](https://eil.mie.utoronto.ca/wp-content/uploads/enterprise-modelling/papers/gruninger-ijcai95.pdf)

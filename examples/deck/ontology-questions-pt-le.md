@@ -8,6 +8,12 @@
 
 Que perguntas pode responder o catálogo de investigação?
 
+## Resposta intuitiva
+
+São seis, por exemplo: o que distingue uma replicação de um estudo? Uma ontologia diz que tipos de coisas há e como
+estão ligados. De cada uma dessas frases pode fazer-se uma pergunta. Se não se sabe responder, falta alguma coisa ou
+alguma coisa não está clara. Um bom professor faz o mesmo com uma lição.
+
 ## Contexto histórico
 
 Grüninger e Fox usaram perguntas de competência para indicar o que uma ontologia deve permitir perguntar. Aqui as declarações RDF fornecem exemplos dessas perguntas. [Michael Grüninger & Mark S. Fox (1995)](https://eil.mie.utoronto.ca/wp-content/uploads/enterprise-modelling/papers/gruninger-ijcai95.pdf)

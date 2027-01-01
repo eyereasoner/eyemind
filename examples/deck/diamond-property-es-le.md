@@ -8,6 +8,12 @@
 
 ¿Qué grafos tienen la propiedad del diamante al añadir bucles?
 
+## Respuesta intuitiva
+
+La bifurcación unida y la arista aislada, pero no la bifurcación abierta. Dos amigos se separan en un cruce. ¿Pueden
+encontrarse después de un paso más cada uno? Con un bucle también se permite quedarse quieto. Eso ayuda cuando solo
+había un camino, porque quien ya está allí puede esperar. No ayuda cuando dos caminos se alejan.
+
 ## Contexto histórico
 
 Bezem formalizó en Isabelle la conservación de la propiedad del diamante bajo cierre reflexivo. Aquí comprobamos tres grafos finitos concretos. [Marc Bezem, Isabelle](https://isabelle.in.tum.de/library/HOL/HOL-Examples/Coherent.html)

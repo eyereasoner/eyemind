@@ -22,6 +22,14 @@ original four data bits?**
 
 ---
 
+## Intuitive answer
+
+Yes, it is the fifth, and the four data bits are 1, 0, 1, 0. It works like a guessing game with three questions. Each
+question looks at another group of bits and asks whether the number of ones is still even. The three answers together
+point at one position. If all three say "even", nothing flipped.
+
+---
+
 ## Historical background
 
 In 1950 Richard Hamming published a systematic way to use parity checks to

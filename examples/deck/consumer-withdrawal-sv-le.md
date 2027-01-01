@@ -8,6 +8,13 @@
 
 Enligt EU:s konsumenträttsdirektiv kan den som köper på distans frånträda avtalet inom 14 dagar utan att ange skäl. En webbutik tar emot sju frånträden. När slutar varje frist, vilka frånträden gäller, vilka beställningar saknar ångerrätt, och vad ska butiken återbetala och när?
 
+## Intuitivt svar
+
+Tre räknas, jackan är två dagar för sen, och tre beställningar ger ingen ångerrätt alls. Tänk på en äggklocka på 14
+dagar. För varor börjar den när de kommer fram. För kaffemaskinen gick den längre, för butiken berättade om rätten
+först i april. En graverad ring, en öppnad ansiktskräm och en färdig reparation går inte att sälja igen. Där börjar
+klockan aldrig.
+
 ## Historisk bakgrund
 
 Direktivet från 2011 samlade reglerna för distansförsäljning och hemförsäljning i en rättsakt och upphävde direktiven 97/7/EG och 85/577/EEG. Dess ångerrättsregler ger exemplet dess frister, undantag och återbetalningsskyldigheter. [Directive 2011/83/EU](https://eur-lex.europa.eu/eli/dir/2011/83/oj)

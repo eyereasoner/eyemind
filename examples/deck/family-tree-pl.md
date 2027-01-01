@@ -11,6 +11,12 @@ and Noor is Finn's. Who are Lia's relatives? Which parents have only
 daughters, and which have no grandchildren? What are each parent's
 children, who are the grandparents, and which mother has which child?
 
+## Intuitive answer
+
+Carl and Noor are Lia's relatives, Carl has only daughters, and Noor has no grandchildren. You find it all by walking
+along the lines of the tree, from child to parent and back. For "only" you have to look at *every* child, and for
+"none" you must be sure that the tree is complete.
+
 ## Historical background
 
 Family relations have long been the first program of a Prolog course, and

@@ -11,6 +11,12 @@ participates in it. Participants are students, a teacher who is not a
 student is an examiner, and every course with a participant needs some
 examiner. How many examiners does the course have?
 
+## Intuitive answer
+
+One, and that is Russell. Wittgenstein takes part in the course, so counts as a student, and a student is no examiner.
+The course needs *some* examiner. But it has one already, so nobody needs to be invented. You only hire somebody when
+the post is empty.
+
 ## Historical background
 
 The chase has its origins in two papers of 1979, by Aho, Beeri and Ullman

@@ -9,6 +9,12 @@ monkey can walk, push the box, climb on or off it, and grab the bananas
 when standing on the box beneath them. Which plans of at most five moves
 get it the bananas?
 
+## Intuitive answer
+
+There are four. The shortest is the one you would think of: walk to the box, push it under the bananas, climb on it
+and grab. The others do the same with one useless move added, such as a detour. eyemind tries plans of one move, of
+two, and so on up to five, and keeps those that end with the bananas.
+
 ## Historical background
 
 McCarthy and Hayes used the monkey and bananas in their 1969 paper on

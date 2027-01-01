@@ -12,6 +12,14 @@ Which observation raises an alarm when a sensor reports 21, 29 and 22 degrees?
 
 ---
 
+## Intuitive answer
+
+The second, with 29 degrees. Each message is looked at by itself and held against the limit of 25. The one before it
+and the one after it stay below. Since every reading stays in its own message, the alert also knows which sensor and
+which moment it is about.
+
+---
+
 ## Historical background
 
 When the International Meteorological Organization was agreed on in Vienna

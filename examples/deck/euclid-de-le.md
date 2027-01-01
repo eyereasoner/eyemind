@@ -8,6 +8,13 @@
 
 Was ist der größte gemeinsame Teiler von 1071 und 462? Wie lässt sich 84/126 kürzen?
 
+## Intuitive Antwort
+
+Der Teiler ist 21, und 84/126 wird zu 2/3. Stellen Sie sich einen Boden von 1071 mal 462 vor, den Sie mit möglichst
+großen quadratischen Fliesen auslegen. Schneiden Sie Quadrate von 462 ab, bis ein Streifen bleibt, und machen Sie mit
+dem Streifen dasselbe. Das letzte Quadrat, das genau passt, ist Ihre Fliese: 21. Teilt man einen Bruch oben und unten
+durch so eine Zahl, ist er so einfach wie möglich.
+
 ## Historischer Hintergrund
 
 In Buch VII der Elemente bestimmt Euklid das größte gemeinsame Maß durch wiederholte Subtraktion. Der Divisionsrest fasst hier mehrere Subtraktionen zusammen. [Elements VII.2](https://mathcs.clarku.edu/~djoyce/elements/bookVII/propVII2.html)

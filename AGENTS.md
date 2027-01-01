@@ -440,21 +440,25 @@ very large proofs; redirect them to a file and inspect focused parts.
   deck in `examples/deck/`, and generate its artifacts. The playground lists
   examples from the manifest.
 - A deck is written in one language, its section headings included: a
-  Dutch deck has `## De vraag`, `## Historische achtergrond`,
-  `## Wat we eyemind vertellen`, `## Wat eyemind besluit`,
+  Dutch deck has `## De vraag`, `## Intuïtief antwoord`,
+  `## Historische achtergrond`, `## Wat we eyemind vertellen`, `## Wat eyemind besluit`,
   `## Wat het bewijs vaststelt` and `## Probeer het`.
 - Titles and headings use sentence case in every document, deck and page: only the first word, names
   and abbreviations have a capital, as in `Proof checking` and `Logic Script files`. The title box repeats the title that way.
 - Give each cartoon a visible caption directly below the image in the
   book's or deck's language. When it repeats the alt text, mark the caption
   with `aria-hidden="true"` so screen readers read it once.
-- Every deck has a `## Historical background` section after the deck's
-  question (`## Historische achtergrond` in a Dutch deck). Tell the documented
+- Every deck has a `## Intuitive answer` section right after the deck's question
+  (`## Intuïtief antwoord` in a Dutch deck). It starts with the answer itself and then says in
+  plain words why it is so, with the names of the example and an everyday comparison, in one
+  short paragraph, without claiming more than the example concludes.
+- Every deck has a `## Historical background` section after that answer
+  (`## Historische achtergrond` in a Dutch deck). Tell the documented
   history of the example itself when it has one, and otherwise that of the
   problem, the domain practice or the reasoning technique it demonstrates.
   Cite the sources with links you have opened and checked, never from memory
   alone, and connect the history to what the example demonstrates.
-  `test/decks.test.js` checks that the section is there.
+  `test/decks.test.js` checks that both sections are there.
 - Ordinary test runs only read the saved artifacts. After an intentional
   change, run `node tools/update-examples.js` and review the diff: no
   artifact should change unless intended.

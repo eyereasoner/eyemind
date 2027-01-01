@@ -8,6 +8,13 @@
 
 Erreicht Alex mit einer Tageskarte auf jedem Weg die Ausstellung?
 
+## Intuitive Antwort
+
+Ja, solange alle Türen offen sind. Denken Sie von der Ausstellung aus zurück. Aus jedem der drei Räume am Ende kommt
+man hinein. Der Innenhof und die Galerie führen nur zu diesen Räumen, also sind auch sie gut. Dann ist es auch der
+Eingang, wie man auch geht. Schließt eine Tür, ist es nicht mehr sicher: Vielleicht kommt man noch hin, aber
+versprochen ist es nicht.
+
 ## Historischer Hintergrund
 
 Gentzen formalisierte den Beweis durch Fallunterscheidung. Hier ist der Zugang gesichert, wenn jeder mögliche Weg zur Ausstellung führt. [Gerhard Gentzen (1935)](https://geodesic.mathdoc.fr/item/MZ_1935__39_168546/)

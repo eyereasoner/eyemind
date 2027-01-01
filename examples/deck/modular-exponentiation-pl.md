@@ -10,6 +10,13 @@ What are 7^560 mod 561, 2^1000 mod 1009 and
 12345678901234567890^12345 mod 1000000007? And since 561 = 3 × 11 × 17,
 what does the first say about Fermat's test for primes?
 
+## Intuitive answer
+
+They are 1, 942 and 418431219, and the first shows that 561 can pass for a prime. Multiplying hundreds of times is not
+needed. Square, square again, and each step doubles the power. All you keep is the remainder, so the numbers stay
+small. A prime always gives 1 in Fermat's test. But 561 = 3 × 11 × 17 gives 1 too, like somebody with a forged
+passport.
+
 ## Historical background
 
 Pierre de Fermat stated in a letter to Frénicle de Bessy in 1640 that

@@ -20,6 +20,13 @@ have them checked?
 
 ---
 
+## Intuitive answer
+
+Yes. A hundred thousand steps are too many for a person to read, but not for a checker, because each step is as simple
+as the first. The work grows with the length of the chain and no faster. The side branches are never entered.
+
+---
+
 ## Historical background
 
 Some proofs are too long for anyone to read. In 2016 a computer solved the

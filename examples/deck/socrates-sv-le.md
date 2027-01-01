@@ -8,6 +8,12 @@
 
 Sokrates är en människa, och klassen människor är en underklass till de dödliga. Till vilka klasser hör Sokrates? Versionerna i Logic Script, Notation3 och SPARQL RL ställer samma fråga med samma struktur: en allmän regel följer klasshierarkin.
 
+## Intuitivt svar
+
+Till människorna, som det står, och även till de dödliga. Tänk på en låda i en större låda: det som ligger i den lilla
+ligger också i den stora. Sokrates ligger i människornas låda, och den ligger i de dödligas låda. En enda mening säger
+det om vad som helst och om vilka två lådor som helst.
+
 ## Historisk bakgrund
 
 Aristoteles utvecklade en systematisk lära om syllogismer. Exemplet med Sokrates tillämpar en allmän regel på en person. [Aristoteles](https://plato.stanford.edu/entries/aristotle-logic/)

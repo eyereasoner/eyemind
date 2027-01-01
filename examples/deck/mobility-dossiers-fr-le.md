@@ -12,6 +12,12 @@ Quels scores de mobilité contient chaque dossier ? Pour quelle prestation le
 dossier est-il admissible selon les règles de démonstration ? Quel score
 requis manque ?
 
+## Réponse intuitive
+
+Chaque dossier a ses propres scores, et ce sont eux qui disent quelle prestation convient. Une prestation est une
+liste d’exigences, chacune avec un minimum. Posez le dossier à côté de la liste. Si un score est trop bas, la réponse
+est non. S’il en *manque* un, ce n’est pas un non mais « incomplet », et la réponse dit quel score il faut encore.
+
 ## Contexte historique
 
 Une recommandation de l’UE de 1998 a posé les bases de la reconnaissance

@@ -11,6 +11,12 @@
 Hvilke mobilitetsscorer indeholder hver sag? Til hvilken ydelse er sagen
 berettiget efter demoreglerne? Hvilken krævet score mangler?
 
+## Intuitivt svar
+
+Hver sag har sine egne scorer, og de afgør, hvilken ydelse der passer. En ydelse er en liste med krav, hvert med et
+minimum. Læg sagen ved siden af listen. Er en score for lav, er svaret nej. *Mangler* der en score, er det ikke et
+nej, men “ufuldstændig”, og der står, hvilken score der stadig skal bruges.
+
 ## Historisk baggrund
 
 En EU-henstilling fra 1998 lagde grunden til gensidig anerkendelse af

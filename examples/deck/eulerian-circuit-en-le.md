@@ -16,6 +16,12 @@ a chain and two disjoint triangles.
 
 <p aria-hidden="true"><em>Mind sees two paths at every stop. Quill asks how Mind will reach the other island. Each island has its own triangle of paths, with water between the islands.</em></p>
 
+## Intuitive answer
+
+In the first network, yes. In the other two, no. Each time you pass through a point, you use one edge to come in and
+one to leave, so every point needs an even number of edges. The chain has loose ends, where you get stuck. The
+triangles are each fine, but there is no way from the one to the other.
+
 ## Historical background
 
 In 1735 Leonhard Euler told the Academy in St. Petersburg why nobody could

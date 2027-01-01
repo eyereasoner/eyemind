@@ -10,6 +10,12 @@ Which laws survive if we change the `a × a` cell of the cyclic table from
 `b` to `a`? For associativity, which triples make `(A × B) × C` and
 `A × (B × C)` disagree?
 
+## Intuitive answer
+
+The identity and the order of two things survive, and the free choice of brackets does not. There are four triples
+where it goes wrong, such as b, a, a. You change one cell of a table, as if you retied one thread in a cloth. At first
+it looks the same. Only when you try all triples do you see where it pulls.
+
 ## Historical background
 
 In his 1854 paper on groups, Arthur Cayley used tables to specify products

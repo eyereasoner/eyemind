@@ -21,6 +21,14 @@ and every outcome?**
 
 ---
 
+## Intuitive answer
+
+Yes, in all twelve cases. Nothing flies across. The pair they share beforehand does half of the work, and the outcome
+that Alice tells does the other half. It says how Bob's qubit differs from hers: not at all, or turned in one of three
+ways. Bob turns it back.
+
+---
+
 ## Historical background
 
 Charles Bennett and colleagues proposed quantum teleportation in 1993. Their

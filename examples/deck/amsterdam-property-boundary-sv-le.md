@@ -8,6 +8,12 @@
 
 Ett ärende gäller ett träd i postnummerområde 1012. Ett andra ärende ligger i 1019. Vilket minsta avstånd till tomtgränsen ger modellen, och vilka uppgifter behövs för följdfrågorna?
 
+## Intuitivt svar
+
+En meter för trädet i 1012 och två meter för det i 1019. Lagen säger två meter, om inte en lokal regel säger något
+annat. Den lokala regeln i det här exemplet gäller bara i 1012. Fråga alltså först om den särskilda regeln gäller, och
+gå annars tillbaka till den allmänna. För de övriga frågorna saknas ännu något, och varje ärende nämner det första.
+
 ## Historisk bakgrund
 
 Nederländerna fick en egen civillagbok 1838, med starkt franskt inflytande.

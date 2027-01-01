@@ -8,6 +8,12 @@ In a fictional rulebook, Quakers are pacifists by default and Republicans
 are nonpacifists, and the Republican rule takes priority. Nixon is both a
 Quaker and a Republican; Ada is only a Quaker. Who is a pacifist?
 
+## Intuitive answer
+
+Ada is, and Nixon is not. "Quakers are pacifists" holds here unless something speaks against it. Nothing speaks
+against it for Ada. For Nixon the Republican rule does, and it goes first. A rule of thumb has to give way when
+something stronger is known.
+
 ## Historical background
 
 Raymond Reiter and Giovanni Criscuolo used the conflicting Quaker and

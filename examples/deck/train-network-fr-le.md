@@ -8,6 +8,12 @@
 
 Quelles villes peut-on rejoindre en train depuis Amsterdam ? Peut-on revenir au point de départ ?
 
+## Réponse intuitive
+
+Bruxelles, Paris et Lyon, et oui, on peut aussi revenir à Amsterdam. Suivez les trains et cochez chaque ville où vous
+arrivez. Quand aucun train ne mène à une ville nouvelle, c’est fini. Londres n’est pas cochée, on ne peut donc pas y
+aller.
+
 ## Contexte historique
 
 Le premier chemin de fer des Pays-Bas a ouvert en 1839 sur le court trajet

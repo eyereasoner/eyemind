@@ -8,6 +8,13 @@
 
 Zgodnie z unijną dyrektywą w sprawie praw konsumentów ten, kto kupuje na odległość, może odstąpić od umowy w ciągu 14 dni bez podania przyczyny. Sklep internetowy otrzymuje siedem odstąpień. Kiedy kończy się każdy termin, które odstąpienia są skuteczne, które zamówienia nie mają prawa odstąpienia, i co sklep musi zwrócić i do kiedy?
 
+## Intuicyjna odpowiedź
+
+Trzy odstąpienia się liczą, kurtka jest o dwa dni spóźniona, a trzy zamówienia nie dają tego prawa wcale. Pomyśl o
+minutniku na 14 dni. Przy rzeczach rusza, gdy dotrą do domu. Przy ekspresie do kawy chodził dłużej, bo sklep
+powiedział o tym prawie dopiero w kwietniu. Pierścionka z grawerem, otwartego kremu i skończonej naprawy nie da się
+sprzedać jeszcze raz. Tam minutnik nigdy nie rusza.
+
 ## Tło historyczne
 
 Dyrektywa z 2011 roku połączyła w jednym akcie zasady sprzedaży na odległość i poza lokalem przedsiębiorstwa, uchylając dyrektywy 97/7/WE i 85/577/EWG. Jej przepisy o odstąpieniu dają przykładowi terminy, wyjątki i obowiązki zwrotu. [Directive 2011/83/EU](https://eur-lex.europa.eu/eli/dir/2011/83/oj)

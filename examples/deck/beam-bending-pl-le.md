@@ -8,6 +8,12 @@
 
 Która z czterech belek przekracza granicę naprężenia zginającego?
 
+## Intuicyjna odpowiedź
+
+Belka przeciążona, z wynikiem 22500 kPa. Połóż linijkę nad szczeliną i naciśnij. Na płask ugina się łatwo, na sztorc
+prawie wcale. Wysokość liczy się podwójnie. Podwójne obciążenie daje podwójne naprężenie i dlatego belka przeciążona
+przekracza granicę. Wyższa, z wynikiem 5000, zostaje daleko poniżej.
+
 ## Tło historyczne
 
 Teoria Eulera i Bernoulliego wiąże zginanie z obciążeniem i geometrią belki. Tutaj swobodnie podpartą belkę obciąża siła punktowa na środku. [Euler–Bernoulli](https://en.wikipedia.org/wiki/Euler%E2%80%93Bernoulli_beam_theory)

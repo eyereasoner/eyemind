@@ -22,6 +22,12 @@ harder for a search than it looks:
 
 Its first condition asks for *some* reachable number, not for 2.
 
+## Intuitive answer
+
+Yes: 3 comes from 2, 2 from 1, and 1 from 0. It is like a ladder. You are on the lowest rung, and from each rung you
+can get to the next. The trouble is in how the rule asks. It asks for *any* rung that can be reached, and there is no
+end to those. eyemind remembers what it has found, and stops as soon as it has the 3.
+
 ## Historical background
 
 Hisao Tamaki and Taisuke Sato presented OLD resolution with tabulation

@@ -8,6 +8,12 @@
 
 ¿Qué estados recorre un contador Gray de tres bits? ¿Qué ocurre si la señal de reloj es cero?
 
+## Respuesta intuitiva
+
+Pasa por 001, 011, 010, 110, 111, 101, 100 y 000, y si el reloj es cero se queda donde está. Piense en tres
+interruptores de los que solo se puede mover uno cada vez. Así nunca hay dos a medio camino, y nadie lee un número
+equivocado. Cuando el reloj es cero, nadie toca los interruptores.
+
 ## Contexto histórico
 
 Frank Gray describió un código binario reflejado que cambia un bit al pasar al estado siguiente. El circuito del ejemplo sigue el de William F. Clocksin. [Frank Gray, US 2632058](https://patents.google.com/patent/US2632058A/en)

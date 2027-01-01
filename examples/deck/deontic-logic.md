@@ -9,6 +9,12 @@ shared it anyway, then notified the data protection officer, which the
 rules accept as compensation for sharing. She never obtained consent.
 Which norms did she break, and does her case need a review?
 
+## Intuitive answer
+
+She broke two norms, and yes, her case needs a review. Making up for something does not undo it. Sharing the record
+was wrong and stays on the list, but the notification makes up for it. Nothing makes up for the missing consent, and
+that is why somebody has to look at the case.
+
 ## Historical background
 
 Georg Henrik von Wright's 1951 paper in *Mind* helped establish modern

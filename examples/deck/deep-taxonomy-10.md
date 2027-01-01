@@ -20,6 +20,13 @@ categories that lead nowhere.
 
 ---
 
+## Intuitive answer
+
+Yes. Climb a ladder: whoever is on one rung can reach the next, ten times. The side categories are balconies without
+an exit. eyemind starts from the top and asks how to get there, so it never steps onto them.
+
+---
+
 ## Historical background
 
 The Deep Taxonomy benchmark grew out of the 2009 WellnessRules work on

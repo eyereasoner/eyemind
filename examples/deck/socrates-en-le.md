@@ -13,6 +13,12 @@ To which classes does Socrates belong? The Logic Script, Notation3 and
 SPARQL RL versions ask the same question with the same structure: one
 general rule follows the class hierarchy.
 
+## Intuitive answer
+
+To the humans, as we are told, and also to the mortals. Think of a box in a bigger box: what is in the small one is
+also in the big one. Socrates is in the box of humans, and that box is in the box of mortals. One sentence says this
+for anything and for any two boxes.
+
 ## Historical background
 
 The familiar Socrates argument illustrates class inclusion in the tradition of

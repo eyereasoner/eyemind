@@ -25,6 +25,14 @@ The formulas and constants are illustrative, not taken from a real machine.
 
 ---
 
+## Intuitive answer
+
+About 39.27 for the first actuator and 26.08 for the second. The first one acts in advance, as you put on a coat when
+you see that it is cold. The second one acts afterwards, as you turn up the heating when the room is not yet warm.
+Each has its own formula, and eyemind fills in the sensor values step by step.
+
+---
+
 ## Historical background
 
 James Clerk Maxwell's 1868 paper On Governors analyzed how a mechanism senses

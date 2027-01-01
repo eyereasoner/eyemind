@@ -12,6 +12,13 @@ Wat zijn de grootste gemene deler en het kleinste gemene veelvoud van 1071
 en 462, van 35 en 64 en van 48 en 180? Welke paren zijn relatief priem, en
 wat is de eenvoudigste vorm van 84/126, 1071/462, 17/51 en 10/7?
 
+## Intuïtief antwoord
+
+De grootste gemene delers zijn 21, 1 en 12, dus alleen 35 en 64 zijn relatief priem. Stel je een vloer voor van 1071
+bij 462, die je met zo groot mogelijke vierkante tegels wilt leggen. Haal er vierkanten van 462 af tot er een strook
+overblijft, en doe met die strook hetzelfde. Het laatste vierkant dat precies past, is je tegel: 21. Deel een breuk
+boven en onder door dat getal, en ze is zo eenvoudig als het kan: 84/126 wordt 2/3.
+
 ## Historische achtergrond
 
 Boek VII van de *Elementen* van Euclides geeft de oude werkwijze van

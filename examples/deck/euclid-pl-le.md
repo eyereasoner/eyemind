@@ -8,6 +8,13 @@
 
 Jaki jest największy wspólny dzielnik 1071 i 462? Jak skraca się ułamek 84/126?
 
+## Intuicyjna odpowiedź
+
+Dzielnik to 21, a 84/126 zamienia się w 2/3. Wyobraź sobie podłogę 1071 na 462, którą trzeba wyłożyć jak największymi
+kwadratowymi płytkami. Odcinaj kwadraty o boku 462, aż zostanie pasek, i zrób to samo z paskiem. Ostatni kwadrat,
+który pasuje dokładnie, to twoja płytka: 21. Podziel ułamek u góry i u dołu przez taką liczbę, a będzie tak prosty,
+jak to możliwe.
+
 ## Tło historyczne
 
 W księdze VII Elementów Euklides oblicza największą wspólną miarę przez kolejne odejmowanie. Reszta z dzielenia zastępuje tu serię odejmowań. [Elements VII.2](https://mathcs.clarku.edu/~djoyce/elements/bookVII/propVII2.html)

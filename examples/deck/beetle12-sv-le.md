@@ -8,6 +8,12 @@
 
 Är Bubblan vacker när den gröna grenen delas upp flera gånger?
 
+## Intuitivt svar
+
+Ja. Tänk dig en stig som delar sig gång på gång. Blått leder genast till ”vacker”. Den gröna sidan delar sig tre
+gånger och slutar på åtta ställen, och alla heter ”vacker”. Hur man än svänger kommer man dit. Man behöver alltså inte
+känna vägen för att känna slutet.
+
 ## Historisk bakgrund
 
 Gentzen beskrev hur man kan dra en slutsats ur en disjunktion genom att bevisa den i vart och ett av fallen. [Gerhard Gentzen (1935)](https://geodesic.mathdoc.fr/item/MZ_1935__39_168546/)

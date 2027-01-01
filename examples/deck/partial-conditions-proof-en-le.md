@@ -10,6 +10,12 @@ A fictional discount pass requires that you are older than 65 on 1 July 2026
 and earned less than € 20,000 in 2025. Can you show that while keeping your
 privacy?
 
+## Intuitive answer
+
+Yes. There are two ways to show something: lay the data on the table, or bring a confirmation from somebody who has
+seen them. Ada shows a date of birth and an income. Bo shows only two notes that say "older than 65" and "below the
+limit". Both qualify, and we know nothing more about Bo. Of course the notes must be for Bo and for these conditions.
+
 ## Historical background
 
 In 1982 Andrew Yao asked how two millionaires, Alice and Bob, can find out

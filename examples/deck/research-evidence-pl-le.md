@@ -8,6 +8,12 @@
 
 Fikcyjny zespół badawczy pyta, czy odblaskowe dachy obniżają najwyższe temperatury wewnątrz budynków. Badanie pilotażowe odnotowuje chłodzenie, replikacja niejasny efekt, a korekta replikacji ostatecznie chłodzenie. Jak zmienia się ocena i które raporty wspierają każdy przegląd?
 
+## Intuicyjna odpowiedź
+
+Od „wstępnego poparcia” przez „mieszane wyniki” do „powtórzonego poparcia”. Ocena należy do daty. W marcu nie można
+było nic wiedzieć o kwietniowej poprawce. Każda ocena patrzy więc tylko na to, co było wtedy. Poprawka zajmuje miejsce
+starego raportu, ale go nie wymazuje. Nadal widać, skąd brały się wątpliwości w marcu.
+
 ## Tło historyczne
 
 Określenie kryzys replikacji pojawiło się na początku lat 2010, gdy badacze zauważyli, że wiele opublikowanych wyników nie potwierdza się przy powtórzeniu. W 2015 roku Reproducibility Project: Psychology, koordynowany przez Briana Noska, powtórzył 100 badań; spośród 97 oryginalnych badań z istotnymi efektami 36% udało się powtórzyć. Przykład rozumuje tak samo o fikcyjnym badaniu. [Replication crisis, Wikipedia](https://en.wikipedia.org/wiki/Replication_crisis)

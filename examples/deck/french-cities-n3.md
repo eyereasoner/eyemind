@@ -31,6 +31,14 @@ Its meaning here is supplied by the three explicit rules below.
 
 ---
 
+## Intuitive answer
+
+Paris, Chartres, Le Mans and Angers can reach Nantes. Start in Nantes and walk back along the arrows: first Angers,
+then Le Mans, Chartres and Paris. The other cities never turn up on that walk. Their roads go somewhere else, and the
+arrows work in one direction only.
+
+---
+
 ## Historical background
 
 Four generations of the Cassini family worked for more than six decades on

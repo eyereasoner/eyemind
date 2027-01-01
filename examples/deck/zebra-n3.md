@@ -13,6 +13,14 @@ clues are known. Who keeps the fish?
 
 ---
 
+## Intuitive answer
+
+The German. Draw five empty houses and fill in the clues. Each clue leaves fewer places for the next. When two clues
+clash, go back and put one elsewhere. In the end one street is left, and nobody was told about the fish: it is simply
+the last free place.
+
+---
+
 ## Historical background
 
 This puzzle, often called *Einstein's riddle*, resembles one that appeared in

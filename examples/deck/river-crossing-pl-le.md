@@ -8,6 +8,12 @@
 
 Jak rolnik przewiezie wilka, kozę i kapustę na lewy brzeg w siedmiu przeprawach?
 
+## Intuicyjna odpowiedź
+
+Są dwa sposoby. Kłopot sprawia koza, bo nie może zostać ani z wilkiem, ani z kapustą. Dlatego płynie pierwsza.
+Sztuczka polega na tym, żeby raz zabrać ją *z powrotem*, gdy dopłynie następny. Wszystko jedno, czy to wilk, czy
+kapusta, i dlatego plany są dwa.
+
 ## Tło historyczne
 
 Zadanie 18 średniowiecznego zbioru Propositiones ad acuendos iuvenes przedstawia zagadkę wilka, kozy i kapusty. [Propositiones, 18](https://la.wikisource.org/wiki/Propositiones_ad_juvenes_acuendos)

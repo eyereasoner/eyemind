@@ -8,6 +8,12 @@
 
 Welche Anträge erfüllen mindestens drei der fünf Kriterien?
 
+## Intuitive Antwort
+
+Das Beispiel mit 3 und der vollständige Antrag mit 5. Der knappe hat 2, und der leere hat 0. Nehmen Sie die Checkliste
+und zählen Sie die Häkchen. Nur was auf der Liste steht, zählt. Etwas Zusätzliches ist schön, bringt aber keinen
+Punkt.
+
 ## Historischer Hintergrund
 
 McCulloch und Pitts beschrieben 1943 ein Neuron, das bei Erreichen eines Schwellenwerts aktiv wird. Hier zählt eine Regel die gültigen Kriterien und setzt die Schwelle auf drei. [Warren McCulloch & Walter Pitts (1943)](https://doi.org/10.1007/BF02478259)

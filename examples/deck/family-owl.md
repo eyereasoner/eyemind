@@ -9,6 +9,12 @@ of parent, that two parent steps make a grandparent, and that a person has
 one father. Bob's father is recorded as both Charles and Charlie, who are
 also stated to be different. What follows, and where is the conflict?
 
+## Intuitive answer
+
+Alice's grandparents are Charles and Charlie, and there the trouble starts. A person has one father, so if Bob has two
+names for his father, these must be the same man. But the data also says that they are different. Both cannot be true,
+so this program writes a report that names the two and goes on.
+
 ## Historical background
 
 Family relations show quickly what an ontology language can say. The first

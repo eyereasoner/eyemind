@@ -8,6 +8,12 @@
 
 Un equipo de investigación ficticio pregunta si los tejados reflectantes bajan las temperaturas interiores máximas. Un piloto registra enfriamiento, una replicación un efecto incierto, y una corrección de la replicación registra finalmente enfriamiento. ¿Cómo cambia la valoración y qué informes respaldan cada revisión?
 
+## Respuesta intuitiva
+
+Pasa de «apoyo preliminar» a «resultados mixtos», y después a «apoyo repetido». Un juicio pertenece a una fecha. En
+marzo no se podía saber nada de la corrección de abril. Por eso cada valoración mira solo lo que había entonces. La
+corrección ocupa el lugar del informe antiguo, pero no lo borra. Todavía se ve por qué se dudaba en marzo.
+
 ## Contexto histórico
 
 El término crisis de replicación surgió a principios de la década de 2010, cuando los investigadores advirtieron que muchos resultados publicados no se sostenían al repetirse. En 2015, el Reproducibility Project: Psychology, coordinado por Brian Nosek, repitió 100 estudios; de 97 estudios originales con efectos significativos, el 36% se replicó con éxito. El ejemplo razona igual sobre un estudio ficticio. [Replication crisis, Wikipedia](https://en.wikipedia.org/wiki/Replication_crisis)

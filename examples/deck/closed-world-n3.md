@@ -12,6 +12,14 @@ Which paid order can ship when holds are checked against the settled store?
 
 ---
 
+## Intuitive answer
+
+Order o1. It is paid, and nothing holds it up. Order o2 waits for an address check, and o3 is not paid yet. "Nothing
+holds it up" is something you can say only after all the holds are known. So eyemind settles the store first and looks
+for holds afterwards.
+
+---
+
 ## Historical background
 
 Raymond Reiter's 1977 technical report described the closed-world assumption

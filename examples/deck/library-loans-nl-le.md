@@ -8,6 +8,11 @@
 
 Welke uitlening is op 28 november 2026 te laat en wie krijgt een herinnering?
 
+## Intuïtief antwoord
+
+Uitlening 1 is te laat, en Ann krijgt de herinnering. Een uitlening is te laat als de datum voorbij is en het boek nog
+niet terug is. Het tweede boek is terug. Het derde heeft nog tijd. Alleen bij Ann gaat het op beide punten mis.
+
 ## Historische achtergrond
 
 Robert Kowalski ontwikkelde Logisch Engels om regels leesbaar te maken. Hier worden de regels gecombineerd met uitleengegevens die als RDF zijn vastgelegd. [Robert Kowalski](https://en.wikipedia.org/wiki/Robert_Kowalski)

@@ -8,6 +8,12 @@
 
 Który raport przypisuje Milanowi wynik chodu 4? Jaki wynik zarejestrowano?
 
+## Intuicyjna odpowiedź
+
+Pierwotny raport podaje 4, a zarejestrowany wynik to 6. Raport to zdanie w cudzysłowie. Można przeczytać, co mówi, i w
+to nie wierzyć. Zajrzyj więc do cytatu, żeby wiedzieć, kto co twierdzi, a poza cytat, żeby wiedzieć, co
+zarejestrowano.
+
 ## Tło historyczne
 
 Podwójny cudzysłów zaczął się na marginesie. W rękopisach z XV wieku znak

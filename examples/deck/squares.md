@@ -10,6 +10,12 @@ The supplied integers are −3, 0 and 4. What is the square of each? The rule
 computes a square for each supplied integer; it does not enumerate the
 integers.
 
+## Intuitive answer
+
+They are 9, 0 and 16. Multiply each number by itself. Minus three times minus three is *plus* nine: two turns around
+and you face the same way as before. The rule waits for a number, and it does its work once for each one that comes
+in.
+
 ## Historical background
 
 Babylonian scribes worked with pre-calculated tables, among them tables of

@@ -8,6 +8,12 @@
 
 Welke aanvragen geven toegang tot de gevraagde afdeling?
 
+## Intuïtief antwoord
+
+De eerste en de derde. Elke aanvraag wordt op zichzelf bekeken. Heeft deze persoon minstens het niveau dat deze deur
+vraagt? Zo niet, dan blijft de deur dicht. Wat een deur vraagt, staat op een lijst aan de muur, en die blijft voor
+elke aanvraag hangen.
+
 ## Historische achtergrond
 
 Op 14 augustus 1973 kreeg Charles A. Walton een Amerikaans octrooi op een

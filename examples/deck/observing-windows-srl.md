@@ -8,6 +8,13 @@ Mira’s team has booked the Ridge telescope for three hours. At 20:45
 she is still on the team and the telescope is theirs. Can she observe?
 What about 22:00, when a fresh forecast promises clear skies?
 
+## Intuitive answer
+
+Neither at 20:45 nor at 22:00. She can observe from 20:00 to 20:30 and from 21:00 to 22:00. Put the strips of time
+above each other: on the team, telescope booked, clear sky. Where all three cover each other, she can look. An overlap
+begins with the latest start and ends with the earliest end. At 20:45 no clear sky is forecast, and at 22:00 the sky
+clears just as her membership ends.
+
 ## Historical background
 
 James Allen’s calculus of time intervals, from 1983, distinguishes periods

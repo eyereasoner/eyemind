@@ -11,6 +11,12 @@ A command is a verb, `open` or `close`, followed by a noun, `door` or
 "close window please" make, with which words left over? Which word lists
 are not complete commands?
 
+## Intuitive answer
+
+"Open door" is a complete command, and in "close window please" the word "please" is left over. Read from left to
+right and take off one word at a time: first a verb, then a noun. What you have not used is the rest. "Open" alone has
+no noun, and "paint" is not a verb it knows.
+
 ## Historical background
 
 Alain Colmerauer designed Prolog in Marseille in the early 1970s for

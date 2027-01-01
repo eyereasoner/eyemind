@@ -8,6 +8,12 @@ A directory lists people as "SURNAME, Given" with their initial, and keeps
 a name in another script with its language and length. What do the rules
 make of Ada Lovelace, Alan Turing and Ἀριστοτέλης?
 
+## Intuitive answer
+
+Two listings, "LOVELACE, Ada" and "TURING, Alan", each with the initial A, and a Greek name of 11 characters. The
+rules do what you would do by hand: put the surname in capitals, add a comma and the first name, and take the first
+letter. The language was written next to the Greek name, so it need not be guessed.
+
 ## Historical background
 
 The first volumes of the Unicode Standard appeared in 1991 and 1992. RDF

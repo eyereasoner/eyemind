@@ -9,6 +9,12 @@
 Milo and Luna are cats, and every cat is an animal. Who is an animal, and
 is Milo a dog?
 
+## Intuitive answer
+
+Milo and Luna are, and nothing says that Milo is a dog. What is in the small box "cats" is also in the big box
+"animals". We find no reason to call Milo a dog, so the answer is empty. Strictly, that means "not that I know", and
+not "certainly not".
+
 ## Historical background
 
 Keith Clark presented work on negation as failure at a logic programming

@@ -8,6 +8,12 @@
 
 Uma equipa de investigação fictícia pergunta se os telhados refletores baixam as temperaturas interiores máximas. Um piloto regista arrefecimento, uma replicação um efeito incerto, e uma correção da replicação regista afinal arrefecimento. Como muda a avaliação, e que relatórios apoiam cada revisão?
 
+## Resposta intuitiva
+
+Passa de «apoio preliminar» a «resultados mistos», e depois a «apoio repetido». Um juízo pertence a uma data. Em março
+nada se podia saber da correção de abril. Por isso cada avaliação olha só para o que havia então. A correção toma o
+lugar do relatório antigo, mas não o apaga. Ainda se vê por que razão se duvidava em março.
+
 ## Contexto histórico
 
 A expressão crise de replicação surgiu no início da década de 2010, quando os investigadores perceberam que muitos resultados publicados não se mantinham quando repetidos. Em 2015, o Reproducibility Project: Psychology, coordenado por Brian Nosek, repetiu 100 estudos; dos 97 estudos originais com efeitos significativos, 36% foram replicados com êxito. O exemplo raciocina da mesma forma sobre um estudo fictício. [Replication crisis, Wikipedia](https://en.wikipedia.org/wiki/Replication_crisis)

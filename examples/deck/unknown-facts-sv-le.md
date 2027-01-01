@@ -12,6 +12,12 @@ Provregistret bekräftar att det inte finns något beslut. Sökandens
 hyra och partnerns hyra är fortfarande okända. Vilka utfall kan vi
 redan beräkna?
 
+## Intuitivt svar
+
+Två. ”Falskt och något okänt” är falskt, vad det okända än visar sig vara. ”Sant eller något okänt” är sant. De andra
+tio måste vänta på en hyra, och vart och ett säger vilken. Beslutet som saknas är ingen lucka: registret bekräftar att
+det inte finns, och det vet vi alltså.
+
 ## Historisk bakgrund
 
 Jan Łukasiewicz publicerade 1920 den första uttryckliga trevärda logiken. År

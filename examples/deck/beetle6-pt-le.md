@@ -8,6 +8,12 @@
 
 Que propriedades tem o Carocha se nenhum automóvel pode ser belo?
 
+## Resposta intuitiva
+
+É verde e agradável, e não é bonito. Vá riscando, como faz um detetive. Aqui os automóveis não são belos. O azul
+torná-lo-ia belo, por isso não é azul, e então é verde. Um verde é agradável ou bonito. Bonito também o tornaria belo,
+por isso é agradável.
+
 ## Contexto histórico
 
 Gentzen descreveu como concluir a partir de uma disjunção e de uma prova em cada caso. [Gerhard Gentzen (1935)](https://geodesic.mathdoc.fr/item/MZ_1935__39_168546/)

@@ -12,6 +12,12 @@ illustrative policy, a farm qualifies with at least 5 hectares, less than 20
 millimeters of rain and a yield drop of at least 30. Is application dr01
 approved, and does it get a payment record?
 
+## Intuitive answer
+
+Yes, and yes. There are three hurdles, and the farm takes them all: large enough, dry enough, and enough of the
+harvest lost, 40 where 30 is asked. One missed hurdle would be enough for a no. The payment gets a record of its own,
+made from this application, so it can never be made twice.
+
 ## Historical background
 
 In the 1880s the British Indian government drew up the Famine Codes, among

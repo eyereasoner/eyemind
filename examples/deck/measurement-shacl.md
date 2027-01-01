@@ -8,6 +8,11 @@
 
 Which reading exceeds ten metres per second after unit conversion?
 
+## Intuitive answer
+
+The car. You cannot hold kilometres per hour against a limit in metres per second. So first bring both readings to the
+same unit: the bicycle does 10 and the car 15. Then the comparison is easy. Exactly 10 is still allowed.
+
 ## Historical background
 
 SHACL standardized property paths and numeric constraints for validating RDF

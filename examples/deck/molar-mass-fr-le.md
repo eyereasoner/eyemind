@@ -8,6 +8,13 @@
 
 Quelle est la masse molaire de chaque composé ? Quelle fraction de la masse de l’eau provient de l’oxygène ?
 
+## Réponse intuitive
+
+L’eau a 18,015 grammes par mole, le glucose est le plus lourd avec 180,156, et 89 pour cent de l’eau vient de
+l’oxygène. Une formule est une liste de courses : H2O, c’est deux fois l’hydrogène et une fois l’oxygène. Cherchez ce
+que pèse chacun et additionnez. L’oxygène est lourd. Il fait donc presque tout le poids, alors qu’il n’est qu’un atome
+sur trois.
+
 ## Contexte historique
 
 Le BIPM retrace l’évolution de la mole et de l’échelle des masses atomiques. L’exemple utilise des masses atomiques standard arrondies en milligrammes par mole. [BIPM](https://www.bipm.org/en/history-si/mole)

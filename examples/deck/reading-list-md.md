@@ -10,6 +10,12 @@ A school asks for books on science. The library files a book under its own
 topic, such as whales. Which books belong on the list, and which records does
 the library have to repair first?
 
+## Intuitive answer
+
+*Counting Stars* and *Moby Whale* belong on it, and *Rivers of Ice* must wait for its author. No record says
+"science". But whales fall under biology, and biology under science, so you can climb from the one to the other. A
+book gets on the list when its theme fits and its card is complete.
+
 ## Historical background
 
 Librarians have long arranged subjects from broad to narrow. In 2008 Ed Summers, Antoine Isaac, Clay

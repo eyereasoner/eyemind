@@ -16,6 +16,13 @@ ask the assistant to show you?
 
 This is a fictional review. All 200 students and all three papers are invented.
 
+## Intuitive answer
+
+Ask it to show the groups separately, and to show that the three studies really are three. All three papers turn out
+to be about the same class. And within each group the workbook does better. The tutor leads overall because it was
+used mostly by students who were ahead already. A school that admits only good pupils has good marks too, but that
+does not show that it teaches well.
+
 ## Historical background
 
 In 1951, E. H. Simpson published a paper on interpreting tables of counts.

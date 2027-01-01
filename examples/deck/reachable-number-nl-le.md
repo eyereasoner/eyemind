@@ -8,6 +8,12 @@
 
 Nul is bereikbaar en na elk bereikbaar getal volgt weer een bereikbaar getal. Is 3 bereikbaar?
 
+## Intuïtief antwoord
+
+Ja: 3 komt van 2, 2 van 1 en 1 van 0. Het is als een ladder. Je staat op de onderste sport, en van elke sport kom je
+op de volgende. Het lastige zit in hoe de regel het vraagt. Hij vraagt naar *een* bereikbaar getal, en daar komt geen
+einde aan. eyemind onthoudt wat het al gevonden heeft, en stopt zodra het de 3 heeft.
+
 ## Historische achtergrond
 
 Tamaki en Sato beschreven in 1986 hoe tabellen antwoorden tijdens het zoeken bewaren. Dit voorbeeld gebruikt die techniek voor een recursieve vraag over de natuurlijke getallen. [Taisuke Sato, Program Transformation and OLDT](https://dtai.cs.kuleuven.be/projects/ALP/newsletter/nov06/content/Historical/content.html)

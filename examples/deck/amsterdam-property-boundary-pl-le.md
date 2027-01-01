@@ -8,6 +8,13 @@
 
 Jedna sprawa dotyczy drzewa w strefie pocztowej 1012. Druga sprawa leży w 1019. Jaką minimalną odległość od granicy działki daje model i jakie informacje są potrzebne do dalszych pytań?
 
+## Intuicyjna odpowiedź
+
+Jeden metr dla drzewa w 1012 i dwa metry dla drzewa w 1019. Ustawa mówi o dwóch metrach, chyba że przepis miejscowy
+stanowi inaczej. Przepis miejscowy w tym przykładzie obowiązuje tylko w 1012. Najpierw więc zapytaj, czy działa
+przepis szczególny, a jeśli nie, wróć do ogólnego. Do dalszych pytań czegoś jeszcze brakuje i przy każdej sprawie
+podano, czego najpierw.
+
 ## Tło historyczne
 
 Niderlandy otrzymały własny kodeks cywilny w 1838 roku, z silnym wpływem

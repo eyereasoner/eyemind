@@ -9,6 +9,12 @@
 The planetarium has the cheapest coach. Does it also make the cheapest
 trip for 28 children?
 
+## Intuitive answer
+
+No, it is the most expensive one. The coach is only half of the price. There are 28 children, so each euro on a ticket
+counts 28 times. The museum, with a dearer coach and cheaper tickets, stays 8 euros below the budget. The planetarium
+goes 72 euros over it.
+
 ## Historical background
 
 Dan Bricklin conceived of [VisiCalc](https://en.wikipedia.org/wiki/VisiCalc)

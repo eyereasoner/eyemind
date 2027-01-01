@@ -8,6 +8,12 @@
 
 Como muda a distribuição em três passos? E se uma linha somar só 99 por cento?
 
+## Resposta intuitiva
+
+Alfa passa de 60 para cerca de 47 por cento, beta de 30 para 35 e gama de 10 para 17. Pense em três depósitos de água
+ligados por tubos. Em cada passo, uma parte fixa de cada depósito corre para os outros. No total continua a ser 100
+por cento. Se uma linha soma só 99, há uma fuga algures. O plano não está certo, e o eyemind não calcula mais.
+
 ## Contexto histórico
 
 Em 1913 Markov estudou a dependência entre letras sucessivas de Eugénio Oneguin. Nesta cadeia, as probabilidades do próximo passo dependem do estado atual. [Andrei Markov (1913)](https://doi.org/10.1017/s0269889706001074)

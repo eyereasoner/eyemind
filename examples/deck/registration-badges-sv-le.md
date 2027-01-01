@@ -8,6 +8,11 @@
 
 Vilken bricka får varje registrerad besökare? Vem har Bobs bricka?
 
+## Intuitivt svar
+
+Alice får Alices bricka och Bob får Bobs. Brickan görs av namnet, som namnskylten på en konferens. Man kan alltså läsa
+på den vems den är, och två besökare får aldrig samma. Bobs bricka har därför Bob och ingen annan.
+
 ## Historisk bakgrund
 
 Den norske logikern Thoralf Skolem publicerade 1920 ett inflytelserikt bevis

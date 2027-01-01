@@ -8,6 +8,12 @@
 
 Quels états parcourt un compteur Gray à trois bits ? Que se passe-t-il quand le signal d’horloge vaut zéro ?
 
+## Réponse intuitive
+
+Il passe par 001, 011, 010, 110, 111, 101, 100 et 000, et quand l’horloge vaut zéro, il reste où il est. Pensez à
+trois interrupteurs dont on ne peut basculer qu’un seul à la fois. Il n’y en a donc jamais deux à mi-chemin, et
+personne ne lit un faux nombre. Quand l’horloge est à zéro, personne ne touche aux interrupteurs.
+
 ## Contexte historique
 
 Frank Gray a décrit un code binaire réfléchi qui change un seul bit à chaque passage à l’état suivant. Le circuit de l’exemple reprend celui de William F. Clocksin. [Frank Gray, US 2632058](https://patents.google.com/patent/US2632058A/en)

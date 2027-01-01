@@ -8,6 +8,13 @@
 
 Una pratica riguarda un albero nella zona postale 1012. Una seconda pratica si trova in 1019. Quale distanza minima dal confine dà il modello, e quali dati servono per le questioni successive?
 
+## Risposta intuitiva
+
+Un metro per l’albero in 1012 e due metri per quello in 1019. La legge dice due metri, a meno che una regola locale
+dica altro. La regola locale di questo esempio vale solo in 1012. Chiedete quindi prima se si applica la regola
+speciale, e altrimenti tornate a quella generale. Per le altre domande manca ancora qualcosa, e ogni pratica nomina la
+prima cosa.
+
 ## Contesto storico
 
 I Paesi Bassi ebbero un proprio Codice civile nel 1838, con una forte

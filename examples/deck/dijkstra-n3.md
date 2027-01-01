@@ -12,6 +12,14 @@ Nine roads join six places. What is the shortest route from `:a` to `:f`?
 
 ---
 
+## Intuitive answer
+
+The route by way of c, b, d and e, with length 13. Going from a to b by way of c is shorter than going directly: 3
+against 4. Think of water that spreads from a along all roads at the same speed. The first drop that reaches a place
+came by the shortest way.
+
+---
+
 ## Historical background
 
 Edsger W. Dijkstra published his shortest-path procedure in 1959, alongside a

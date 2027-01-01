@@ -27,6 +27,14 @@ row 12 of Pascal's triangle.
 
 ---
 
+## Intuitive answer
+
+There are 319,770 delegations, whichever way you count. Every delegation has some number of students in it: none, one,
+two and so on. Count those heaps separately and add them up, and you have counted each delegation once. So it must be
+the same as picking 8 from all 22 at once.
+
+---
+
 ## Historical background
 
 Pascal's seventeenth-century treatise on the arithmetic triangle organized the

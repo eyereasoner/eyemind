@@ -10,6 +10,12 @@ For et fiktivt rabatkort skal man være ældre end 65 den 1. juli 2026 og have
 tjent mindre end 20.000 € i 2025. Kan man påvise det og samtidig beskytte sit
 privatliv?
 
+## Intuitivt svar
+
+Ja. Man kan påvise noget på to måder: lægge oplysningerne på bordet eller tage en bekræftelse med fra nogen, der har
+set dem. Ada viser en fødselsdato og en indkomst. Bo viser kun to sedler: “ældre end 65” og “under grænsen”. Begge
+opfylder betingelserne, og mere ved vi ikke om Bo. Sedlerne skal selvfølgelig gælde Bo og netop disse betingelser.
+
 ## Historisk baggrund
 
 I 1982 spurgte Andrew Yao, hvordan to millionærer kan finde ud af, hvem der

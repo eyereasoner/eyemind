@@ -8,6 +8,12 @@
 
 Which hierarchical, mapping and collection relationships follow from this thesaurus?
 
+## Intuitive answer
+
+That cycling falls under travel, by way of active travel, that it is the same as bike travel, and that it is in the
+collection. A thesaurus writes down only the nearest steps. From these you can walk on to the others: the group around
+your group is also around you.
+
 ## Historical background
 
 The W3C standardized SKOS in 2009 so thesauri, taxonomies, and similar

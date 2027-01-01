@@ -11,6 +11,12 @@ with P(n) = P(n−2) + P(n−3). What are P(91) and P(283), exactly,
 and how close does the ratio P(n+1)/P(n) come to the plastic constant,
 about 1.324718?
 
+## Intuitive answer
+
+P(91) and P(283) come out to the last digit, and the second has 35 of them. The ratio agrees with the constant in all
+the digits that a float can show. Each number is the sum of two earlier ones. You skip the last and add the two before
+it. Whatever you begin with, the growth soon settles at the same pace.
+
 ## Historical background
 
 The architect and monk Dom Hans van der Laan named the plastic number in

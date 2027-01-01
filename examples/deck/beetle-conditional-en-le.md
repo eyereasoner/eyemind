@@ -10,6 +10,12 @@ Does the Beetle need inspection when its colour determines the test?
 What about a van whose test depends on both colour and finish?
 And what if a truck needs two checks together?
 
+## Intuitive answer
+
+All three vehicles need an inspection, although we cannot say which test it will be. Whatever the Beetle's colour is,
+some test follows. For the van every combination of colour and finish leads to a test. The truck needs two checks at
+once, and in every combination both of them arrive together.
+
 ## Historical background
 
 Gentzen’s 1935 account of natural deduction lets an argument use

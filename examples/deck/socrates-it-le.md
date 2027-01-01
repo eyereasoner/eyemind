@@ -8,6 +8,12 @@
 
 Socrate è un essere umano, e la classe degli umani è una sottoclasse dei mortali. A quali classi appartiene Socrate? Le versioni in Logic Script, Notation3 e SPARQL RL pongono la stessa domanda con la stessa struttura: una regola generale segue la gerarchia delle classi.
 
+## Risposta intuitiva
+
+Agli umani, come è scritto, e anche ai mortali. Pensate a una scatola dentro una scatola più grande: ciò che è nella
+piccola è anche nella grande. Socrate è nella scatola degli umani, e quella è nella scatola dei mortali. Una sola
+frase lo dice per qualunque cosa e per due scatole qualunque.
+
 ## Contesto storico
 
 Aristotele sistematizzò lo studio dei sillogismi. L’esempio di Socrate applica una regola generale a una persona. [Aristotele](https://plato.stanford.edu/entries/aristotle-logic/)

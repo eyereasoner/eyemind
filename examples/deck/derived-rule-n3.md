@@ -12,6 +12,13 @@ Who may read the report when the membership policy is active?
 
 ---
 
+## Intuitive answer
+
+The members, and here that is Alice. The policy is a switch that turns on a rule: members may read the report. While
+the policy is active, the rule is there. Without it, membership alone gives no access.
+
+---
+
 ## Historical background
 
 In 1982 the philosopher Peter Suber invented Nomic, a game in which a move

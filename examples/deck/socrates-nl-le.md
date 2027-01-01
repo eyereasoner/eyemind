@@ -8,6 +8,12 @@
 
 Socrates is een mens, en de klasse van de mensen is een deelklasse van de sterfelijken. Tot welke klassen behoort Socrates? De versies in Logic Script, Notation3 en SPARQL RL stellen dezelfde vraag met dezelfde structuur: één algemene regel volgt de klassenhiërarchie.
 
+## Intuïtief antwoord
+
+Tot de mensen, zoals gegeven is, en ook tot de sterfelijken. Denk aan een doos in een grotere doos: wat in de kleine
+zit, zit ook in de grote. Socrates zit in de doos van de mensen, en die doos zit in de doos van de sterfelijken. Eén
+zin zegt dat voor alles en voor elke twee dozen.
+
 ## Historische achtergrond
 
 Aristoteles werkte de leer van de syllogismen systematisch uit. Het voorbeeld van Socrates past een algemene regel toe op één persoon. [Aristoteles](https://plato.stanford.edu/entries/aristotle-logic/)

@@ -8,6 +8,13 @@
 
 Artikel 1 van de British Nationality Act 1981 maakt wie na de inwerkingtreding in het Verenigd Koninkrijk geboren is Brits staatsburger, als een ouder toen staatsburger of er gevestigd was. Een pasgeboren vondeling krijgt dezelfde behandeling, tenzij het tegendeel is aangetoond. Wie van de tien personen is staatsburger?
 
+## Intuïtief antwoord
+
+Anna, Ben en Eve door deze regels, en Gwen was het al. Staatsburgerschap wordt doorgegeven, als een fakkel. Farid was
+gevestigd, dus Anna is staatsburger, en dus ook haar zoon Ben. Eve is als baby gevonden en niemand heeft het tegendeel
+aangetoond, dus krijgt ze het voordeel van de twijfel. Bij Finn is dat wel aangetoond. De anderen missen iets: te
+vroeg geboren, in het buitenland geboren, of een ouder die zich te laat vestigde.
+
 ## Historische achtergrond
 
 De wet trad op 1 januari 1983 in werking. In 1986 publiceerden Sergot, Sadri, Kowalski, Kriwaczek, Hammond en Cory haar formalisering als logisch programma. Dit voorbeeld volgt dat werk in Logical English, ontwikkeld door Kowalski en zijn collega's. [Home Office, history of nationality law](https://www.gov.uk/government/publications/historical-background-information-on-nationality/historical-background-information-on-nationality-accessible) · [The British Nationality Act as a Logic Program](https://doi.org/10.1145/5689.5920)

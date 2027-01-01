@@ -12,6 +12,14 @@ Which people share a generation while belonging to different family branches?
 
 ---
 
+## Intuitive answer
+
+Dave and Eve with Frank and Grace, and one generation lower Heidi and Ivan with Judy. Write down two things about
+everybody: how many steps below Adam they are, and from which of his children they come. Same number and another
+branch means cousins.
+
+---
+
 ## Historical background
 
 Property paths came to SPARQL with SPARQL 1.1 Query, a W3C Recommendation of

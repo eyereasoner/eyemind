@@ -8,6 +8,11 @@
 
 What is the total for Invoice-A?
 
+## Intuitive answer
+
+It is 5.80 euros: 2.35 and 2.35 and 1.10. Two lines have the same amount, but they are two lines. If you wrote down
+each amount only once, the total would be too low. At the checkout two equal loaves of bread are also charged twice.
+
 ## Historical background
 
 Peppol began in May 2008 as a European project of eleven countries, so that

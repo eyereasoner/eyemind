@@ -12,6 +12,12 @@ The pilot register confirms that there is no decision. The rent of
 the applicant and the rent of the partner are still unknown. Which
 outcomes can we already compute?
 
+## Intuitive answer
+
+Two of them. "False and something unknown" is false, whatever the unknown turns out to be. "True or something unknown"
+is true. The other ten have to wait for a rent, and each says which one. The missing decision is no gap: the register
+confirms that there is none, and that is something we know.
+
 ## Historical background
 
 Jan Łukasiewicz published the first explicit three-valued logic in 1920. In

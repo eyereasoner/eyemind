@@ -8,6 +8,12 @@
 
 Hvilken tolerance omkring to sekunder opfylder et pendul på 100 cm ved små udsving?
 
+## Intuitivt svar
+
+Den på en hundrededel sekund, men ikke den på en tusindedel. Pendulet er cirka seks tusindedele ved siden af. Lav
+først 100 centimeter om til 1 meter, for formlen vil have meter. Sæt så længden og tyngdekraften ind. Om det er “godt
+nok”, afhænger af, hvor streng man er, og ikke af pendulet.
+
 ## Historisk baggrund
 
 I Horologium Oscillatorium (1673) beskrev Christiaan Huygens sit pendulur til astronomiske observationer. Han undersøgte en cykloidebane for at få ens perioder ved forskellige udsving.

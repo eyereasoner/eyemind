@@ -12,6 +12,14 @@ Which supplied candidates have the least cost among routes with the same endpoin
 
 ---
 
+## Intuitive answer
+
+For each pair of endpoints, the one that no other candidate beats, such as a-b-c-d with a total of 5. The supplied
+routes are compared two by two, as in a contest. Whoever meets a cheaper route with the same start and finish is out.
+The one that is never out wins.
+
+---
+
 ## Historical background
 
 Dijkstra's 1959 shortest-path paper constructs distances by settling vertices

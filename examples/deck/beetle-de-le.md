@@ -8,6 +8,11 @@
 
 Ist der Käfer schön, wenn beide möglichen Farben Schönheit bedeuten?
 
+## Intuitive Antwort
+
+Ja, welche Farbe er auch hat. Ist er grün, ist er schön. Ist er blau, ist er auch schön. Man muss also nicht
+hinausgehen und nachsehen. Ob er grün ist, ist eine andere Frage, denn er kann ebenso gut blau sein.
+
 ## Historischer Hintergrund
 
 Gentzen beschrieb, wie aus einer Disjunktion eine Aussage folgt, wenn sie sich in jedem Fall herleiten lässt. [Gerhard Gentzen (1935)](https://geodesic.mathdoc.fr/item/MZ_1935__39_168546/)

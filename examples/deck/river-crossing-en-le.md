@@ -13,6 +13,12 @@ holds the farmer and one item. Left alone, the wolf eats the goat and the goat
 eats the cabbage. Which plans bring everyone to the left bank within seven
 crossings?
 
+## Intuitive answer
+
+There are two, of seven crossings each. The goat is the trouble, because it can stay with neither the wolf nor the
+cabbage. So it goes first. The trick is to bring it *back* once, when the next one arrives. Whether that is the wolf
+or the cabbage makes no difference, and hence two plans.
+
 ## Historical background
 
 The wolf, goat and cabbage appear in problem 18 of the medieval collection

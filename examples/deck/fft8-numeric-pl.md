@@ -10,6 +10,13 @@ What are the eight complex frequency components of the ramp 0, 1, …, 7 and
 of the alternating wave 1, −1, 1, −1, …, under the forward transform with
 the factors exp(−2πikn/8) and no division by eight?
 
+## Intuitive answer
+
+The alternating wave gives one single peak of 8, in the middle, and the ramp gives 28 and seven smaller values. A
+transform asks of each rhythm how much of it is in the signal, as your ear picks out the notes of a chord. Up, down,
+up, down is one pure rhythm, so there is one peak. The trick for speed is to cut the eight samples into two times
+four, and those again in two.
+
 ## Historical background
 
 James Cooley and John Tukey published the radix-2 algorithm in "An Algorithm

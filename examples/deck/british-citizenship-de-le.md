@@ -8,6 +8,13 @@
 
 Abschnitt 1 des British Nationality Act 1981 macht zum britischen Staatsbürger, wer nach dem Inkrafttreten im Vereinigten Königreich geboren wird, wenn ein Elternteil damals Staatsbürger oder dort ansässig war. Ein neugeborenes Findelkind wird ebenso behandelt, sofern nicht das Gegenteil erwiesen ist. Wer von den zehn Personen hat die Staatsbürgerschaft?
 
+## Intuitive Antwort
+
+Anna, Ben und Eve durch diese Regeln, und Gwen war es schon. Die Staatsbürgerschaft wird weitergegeben wie eine
+Fackel. Farid war niedergelassen, also ist Anna Staatsbürgerin, und damit auch ihr Sohn Ben. Eve wurde als Säugling
+gefunden, und niemand hat das Gegenteil gezeigt, also gilt es zu ihren Gunsten. Bei Finn wurde es gezeigt. Den anderen
+fehlt etwas: zu früh geboren, im Ausland geboren oder ein Elternteil, der sich zu spät niederließ.
+
 ## Historischer Hintergrund
 
 Die wesentlichen Bestimmungen des Gesetzes traten am 1. Januar 1983 in Kraft. 1986 veröffentlichten Sergot, Sadri, Kowalski, Kriwaczek, Hammond und Cory seine Formalisierung als Logikprogramm. Dieses Beispiel folgt dieser Arbeit in Logical English, entwickelt von Kowalski und Kollegen. [Home Office, history of nationality law](https://www.gov.uk/government/publications/historical-background-information-on-nationality/historical-background-information-on-nationality-accessible) · [The British Nationality Act as a Logic Program](https://doi.org/10.1145/5689.5920)

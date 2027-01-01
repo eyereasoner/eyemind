@@ -8,6 +8,11 @@
 
 Är Bubblan vacker om båda möjliga färgerna är vackra?
 
+## Intuitivt svar
+
+Ja, vilken färg den än har. Är den grön så är den vacker. Är den blå så är den också vacker. Man behöver alltså inte
+gå ut och titta. Att den är grön är en annan sak, för den kan lika gärna vara blå.
+
 ## Historisk bakgrund
 
 Gentzen beskrev hur man kan dra en slutsats ur en disjunktion genom att bevisa den i vart och ett av fallen. [Gerhard Gentzen (1935)](https://geodesic.mathdoc.fr/item/MZ_1935__39_168546/)

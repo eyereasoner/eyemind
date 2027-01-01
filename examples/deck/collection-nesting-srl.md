@@ -12,6 +12,14 @@ What can a rule recover from a list containing a number, a described blank node 
 
 ---
 
+## Intuitive answer
+
+Everything in it: the 1, the property of the thing without a name, and the 2 inside the inner list. A list is like a
+train. Look into the first carriage, or walk on to the next. When you find another train inside a carriage, you do the
+same there.
+
+---
+
 ## Historical background
 
 John McCarthy began developing Lisp at MIT in 1958. Its lists are built from

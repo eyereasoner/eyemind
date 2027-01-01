@@ -8,6 +8,12 @@
 
 Hvilke grafer har en lukket vandring, der bruger hver kant én gang?
 
+## Intuitivt svar
+
+Kun den første. Hver gang man går gennem et punkt, skal man bruge en kant til at komme ind og en til at gå ud. Hvert
+punkt skal altså have et lige antal kanter. Kæden har løse ender, og der sidder man fast. De to trekanter er gode hver
+for sig, men ingen vej fører fra den ene til den anden.
+
 ## Historisk baggrund
 
 Euler undersøgte vandringer over Königsbergs broer. En knudes grad tæller de kanter, der støder op til den. [Leonhard Euler (1741)](https://scholarlycommons.pacific.edu/euler-works/53/)

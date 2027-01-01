@@ -15,6 +15,12 @@ hora sin medición. ¿Qué horas superan el valor límite horario de
 200 µg/m³, cuántas veces ocurre por estación, cuál es el valor horario más
 alto, y coincide una medición que falta con el mantenimiento?
 
+## Respuesta intuitiva
+
+Stationsplein y Havenkade pasan del límite dos veces cada una, y Parkweg nunca. El valor más alto es 231, en
+Stationsplein. Recorra las horas y compare cada valor con 200. Una casilla vacía no es un cero. Quiere decir que no lo
+sabemos. Por eso en cada hueco se pregunta por qué: en Stationsplein había mantenimiento, y de Parkweg nadie lo sabe.
+
 ## Contexto histórico
 
 La Directiva 2008/50/CE fija para el dióxido de nitrógeno un valor límite

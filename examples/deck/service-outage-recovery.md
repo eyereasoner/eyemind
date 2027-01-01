@@ -31,6 +31,14 @@ lowest cost?**
 
 ---
 
+## Intuitive answer
+
+Repair the catalog replica and the bank backup, for 2 + 1 = 3. Then the website and the app work again. Of each pair
+you need only one, so take the cheapest. The risk check and payment need each other, but a cache breaks that circle.
+Nobody has to repair everything.
+
+---
+
 ## Historical background
 
 Fault tree analysis was developed in 1962 at Bell Laboratories by H. A.

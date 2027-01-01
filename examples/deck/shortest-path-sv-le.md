@@ -8,6 +8,12 @@
 
 Vilka är de snabbaste vägarna från atriet till hamnen?
 
+## Intuitivt svar
+
+Två är lika snabba: genom biblioteket och genom trädgården, tio minuter vardera. Den direkta vägen ser kortare ut men
+tar femton. Jämför alla vägar och behåll dem som ingen annan slår. Vägen tillbaka spelar ingen roll, för att gå i ring
+sparar aldrig tid.
+
 ## Historisk bakgrund
 
 Dijkstra studerade 1959 kortaste vägar i viktade grafer. Exemplet har en liten gräns som gör det möjligt att räkna upp vägarna. [Edsger W. Dijkstra (1959)](https://www.cs.utexas.edu/~EWD/ewd08xx/EWD841a.PDF)

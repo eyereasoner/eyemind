@@ -8,6 +8,12 @@
 
 Quels dossiers remplissent au moins trois des cinq critères ?
 
+## Réponse intuitive
+
+L’exemple, avec 3, et le dossier complet, avec 5. Celui qui y est presque en a 2, et le vide en a 0. Prenez la liste
+et comptez les cases cochées. Seul compte ce qui est sur la liste : un atout de plus fait plaisir, mais ne donne pas
+de point.
+
 ## Contexte historique
 
 En 1943, McCulloch et Pitts ont décrit un neurone activé au franchissement d’un seuil. Ici, une règle compte les critères valides et fixe le seuil à trois. [Warren McCulloch & Walter Pitts (1943)](https://doi.org/10.1007/BF02478259)

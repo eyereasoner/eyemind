@@ -8,6 +8,12 @@
 
 Jaki identyfikator otrzymuje każdy zarejestrowany gość? Kto ma identyfikator Boba?
 
+## Intuicyjna odpowiedź
+
+Alice otrzymuje identyfikator Alice, a Bob identyfikator Boba. Identyfikator powstaje z imienia, jak plakietka na
+konferencji. Można więc z niego odczytać, czyj jest, i dwoje gości nigdy nie dostaje takiego samego. Identyfikator
+Boba ma zatem Bob i nikt inny.
+
 ## Tło historyczne
 
 Norweski logik Thoralf Skolem opublikował w 1920 roku wpływowy dowód

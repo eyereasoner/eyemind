@@ -12,6 +12,14 @@ Does 0.1 plus 0.2 make exactly 0.3?
 
 ---
 
+## Intuitive answer
+
+Yes, when you calculate as on paper, with decimals. Many programs use doubles, and a double cannot hold 0.1 exactly,
+just as you cannot write one third with a few digits. Then the sum becomes 0.30000000000000004. eyemind can do both,
+and the type of the number says which one is meant.
+
+---
+
 ## Historical background
 
 Early computers each rounded in their own way, and the same program could

@@ -8,6 +8,12 @@
 
 Cero es alcanzable y el sucesor de cada número alcanzable también lo es. ¿Es alcanzable el 3?
 
+## Respuesta intuitiva
+
+Sí: 3 viene de 2, 2 de 1 y 1 de 0. Es como una escalera de mano. Se está en el peldaño más bajo, y desde cada peldaño
+se llega al siguiente. Lo difícil está en cómo pregunta la regla. Pregunta por *cualquier* número alcanzable, y esos
+no se acaban. eyemind recuerda lo que ha encontrado, y para en cuanto tiene el 3.
+
 ## Contexto histórico
 
 Tamaki y Sato describieron en 1986 cómo guardar las respuestas en tablas durante la búsqueda. El ejemplo usa esta técnica en una consulta recursiva sobre los números naturales. [Taisuke Sato, Program Transformation and OLDT](https://dtai.cs.kuleuven.be/projects/ALP/newsletter/nov06/content/Historical/content.html)

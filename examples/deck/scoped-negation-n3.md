@@ -14,6 +14,14 @@ found in this program's store. Which order ships?
 
 ---
 
+## Intuitive answer
+
+Order 1. Order 3 is not paid, and order 2 is on hold. We learn about that hold only by reasoning from the address. So
+first work out all holds, and only then say that there is none for order 1. Who looks too early would send order 2 as
+well.
+
+---
+
 ## Historical background
 
 Can a shop conclude from its own records that nothing stands in the way of

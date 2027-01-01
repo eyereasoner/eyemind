@@ -8,6 +8,12 @@
 
 Nul kan nås, og hvis et tal kan nås, kan det næste også nås. Kan 3 nås?
 
+## Intuitivt svar
+
+Ja: 3 kommer fra 2, 2 fra 1 og 1 fra 0. Det er som en stige. Man står på det nederste trin, og fra hvert trin når man
+det næste. Det svære er, hvordan reglen spørger. Den spørger efter *et eller andet* tal, der kan nås, og dem er der
+uendeligt mange af. eyemind husker, hvad det har fundet, og stopper, så snart det har 3.
+
 ## Historisk baggrund
 
 Tamaki og Sato beskrev i 1986, hvordan svar kan gemmes i tabeller under søgningen. Eksemplet bruger metoden til en rekursiv forespørgsel om naturlige tal. [Taisuke Sato, Program Transformation and OLDT](https://dtai.cs.kuleuven.be/projects/ALP/newsletter/nov06/content/Historical/content.html)

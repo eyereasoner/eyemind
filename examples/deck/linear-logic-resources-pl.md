@@ -11,6 +11,12 @@ mixing turns flour and yeast into dough, and baking turns dough and heat into
 bread. A wallet holds one coin, which buys flour or yeast. Which three-step
 plan makes bread, and can the coin buy both?
 
+## Intuitive answer
+
+Mill, mix, bake, and no. Ordinary facts do not wear out: you can use them as often as you like. Flour and coins do.
+Once the coin is spent on flour, it is no longer in your pocket, so there is none for the yeast. So eyemind keeps a
+list of what is left after every step.
+
 ## Historical background
 
 Jean-Yves Girard introduced linear logic in "Linear logic", *Theoretical

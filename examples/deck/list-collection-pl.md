@@ -10,6 +10,12 @@ A warehouse has three orders: alpha with three lines, one of them stated
 twice, beta with one line and empty with none. What is each order's pick
 list, and which lines request at least ten units?
 
+## Intuitive answer
+
+Alpha has three lines, beta one and empty none, and only beta asks for ten or more at once. Walk along all lines and
+put each one in the basket of its own order. Alpha asks twice for 4 bolts. These are two lines and not one line said
+twice, so both go in. An order without lines still has a basket. It is just empty.
+
 ## Historical background
 
 Prolog gives its answers one at a time, which is awkward when you want them

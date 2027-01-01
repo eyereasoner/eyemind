@@ -8,6 +8,13 @@
 
 ¿El pase de día de Alex garantiza el acceso a la exposición por todos los recorridos?
 
+## Respuesta intuitiva
+
+Sí, mientras todas las puertas estén abiertas. Razone hacia atrás desde la exposición. Desde cada una de las tres
+salas del final se puede entrar. El patio y la galería solo llevan a esas salas, así que también sirven. Entonces
+sirve también la entrada, se gire donde se gire. Cierre una puerta y ya no es seguro: quizá se llegue, pero no está
+prometido.
+
 ## Contexto histórico
 
 Gentzen formalizó la demostración por casos. En el ejemplo se garantiza el acceso si todas las ramas del recorrido llevan a la exposición. [Gerhard Gentzen (1935)](https://geodesic.mathdoc.fr/item/MZ_1935__39_168546/)

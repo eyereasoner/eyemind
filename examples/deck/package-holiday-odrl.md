@@ -18,6 +18,14 @@ Which cancellations do the terms allow?
 
 ---
 
+## Intuitive answer
+
+The first six. The terms ask two things: that you are the lead traveller, and that the trip has not begun. Request r7
+comes two days after departure. In r8 somebody asks who did not make the booking. What a cancellation costs, and what
+the law adds to that, are questions for later.
+
+---
+
 ## Historical background
 
 EU package travel legislation and a tour operator's cancellation terms come

@@ -10,6 +10,12 @@ The matrix A has rows [1, 2] and [0, 1], and B has rows [1, 0] and [3, 1].
 What are A·B and B·A, and what is their difference, the commutator
 A·B − B·A?
 
+## Intuitive answer
+
+A·B is [7, 2; 3, 1], B·A is [1, 2; 3, 7], and the difference is [6, 0; 0, −6]. A matrix does something to a shape,
+such as slanting it. First slanting sideways and then upwards gives another result than the other way round. Socks
+first and then shoes is not the same as shoes first. The commutator says how much it matters.
+
 ## Historical background
 
 Arthur Cayley defined matrix multiplication as the composition of linear

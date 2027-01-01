@@ -17,6 +17,14 @@ one rule per field, and still see where each translated value came from?**
 
 ---
 
+## Intuitive answer
+
+Yes. The table is a small dictionary: "source_name" means "name". One rule looks up each field and writes the value
+under the new word. A new field asks for a new line in the dictionary, not for a new rule. And for each value you can
+point to the line that was used.
+
+---
+
 ## Historical background
 
 Weidong Chen, Michael Kifer and David S. Warren first described HiLog in

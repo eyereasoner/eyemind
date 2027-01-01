@@ -12,6 +12,12 @@ Jakie wyniki mobilności zawiera każda teczka? Do jakiego świadczenia teczka
 jest uprawniona według reguł demonstracyjnych? Którego wymaganego wyniku
 brakuje?
 
+## Intuicyjna odpowiedź
+
+Każda teczka ma własne wyniki i to one decydują, które świadczenie pasuje. Świadczenie to lista wymagań, każde z
+wartością minimalną. Połóż teczkę obok listy. Jeśli wynik jest za niski, odpowiedź brzmi „nie”. Jeśli wyniku
+*brakuje*, nie jest to „nie”, lecz „niepełne”, i podano, który wynik jest jeszcze potrzebny.
+
 ## Tło historyczne
 
 Zalecenie UE z 1998 roku położyło podstawy pod wzajemne uznawanie kart

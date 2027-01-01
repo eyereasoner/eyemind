@@ -8,6 +8,13 @@
 
 Een fictief onderzoeksteam vraagt of reflecterende daken de hoogste binnentemperaturen verlagen. Een pilot meldt afkoeling, een replicatie een onduidelijk effect, en een correctie van de replicatie toch afkoeling. Hoe verandert de beoordeling, en welke rapporten ondersteunen elke beoordeling?
 
+## Intuïtief antwoord
+
+Van “voorlopige steun” naar “gemengd” en dan naar “steun die herhaald is”. Een oordeel hoort bij een datum. In maart
+kon je nog niets weten van de correctie in april. Elke beoordeling kijkt dus alleen naar wat er toen was. De correctie
+komt in de plaats van het oude rapport, maar wist het niet uit. Je kunt nog altijd zien waarom er in maart twijfel
+was.
+
 ## Historische achtergrond
 
 De term replicatiecrisis ontstond begin jaren 2010, toen onderzoekers merkten dat veel gepubliceerde resultaten bij herhaling niet standhielden. In 2015 herhaalde het Reproducibility Project: Psychology, gecoördineerd door Brian Nosek, 100 studies; van 97 oorspronkelijke studies met significante effecten werd 36% met succes gerepliceerd. Het voorbeeld redeneert op dezelfde manier over een fictieve studie. [Replication crisis, Wikipedia](https://en.wikipedia.org/wiki/Replication_crisis)

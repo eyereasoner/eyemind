@@ -12,6 +12,13 @@ Eine fiktive alleinstehende Person von 35 Jahren wohnt in Diemen. Der
 Fall fällt in Verhaltenskategorie 2. Wie hoch sind Kürzung und Leistung
 in diesem Modell?
 
+## Intuitive Antwort
+
+Die Kürzung beträgt 30 Prozent für einen Monat: 327,51 € weniger, und es bleiben 764,20 €. Das nationale Gesetz sagt,
+dass gekürzt werden muss, und überlässt die Höhe der Gemeinde. Suchen Sie also zuerst die Gemeinde, schlagen Sie dann
+in ihrer Regel die Kategorie nach, und rechnen Sie erst dann. Eine andere Kategorie ergibt auf demselben Weg einen
+anderen Prozentsatz.
+
 ## Historischer Hintergrund
 
 Das niederländische Partizipationsgesetz (Participatiewet) legt in

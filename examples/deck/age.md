@@ -17,6 +17,14 @@ answer that shows its arithmetic.
 
 ---
 
+## Intuitive answer
+
+Yes. Pat turned 80 on 21 August 2024, and that is more than two years before 1 October 2026. So do not count years and
+days, but ask one question: has the 80th birthday passed? To be sure, number all days from a fixed beginning. Then it
+is just a matter of which number is larger.
+
+---
+
 ## Historical background
 
 The leap-year rule used here comes from the Gregorian calendar, which went

@@ -11,6 +11,13 @@ everyone except the butler. The butler hates everyone not richer than
 Agatha and everyone Agatha hates. No one hates everyone, and Agatha is not
 the butler. Who did it, and does the answer hold whatever else is true?
 
+## Intuitive answer
+
+Agatha did it herself, and that holds whatever else is true. Strike out the others. A killer hates the victim. Agatha
+hates herself, and Charles hates nobody she hates, so it was not Charles. Suppose it was the butler. Then the butler
+is not richer than Agatha, and so hates himself, and also Agatha and Charles. But nobody hates everyone. Only Agatha
+is left.
+
 ## Historical background
 
 Francis Jeffry Pelletier collected the Dreadbury Mansion puzzle as problem

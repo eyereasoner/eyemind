@@ -25,6 +25,15 @@ above each other, or points that are all at the same height.
 
 ---
 
+## Intuitive answer
+
+Y = 0.8X + 1.5, and it explains 64 % of the ups and downs. Imagine a rod held by springs to each of the points. It
+comes to rest where the springs pull the least in all. You need not try any lines: a few sums over the points give the
+place. With only one point, or all points above each other, the rod can turn freely or stands upright, and then there
+is no such line.
+
+---
+
 ## Historical background
 
 Adrien-Marie Legendre published the method of least squares in 1805 in a work

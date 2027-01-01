@@ -8,6 +8,13 @@
 
 Sekcja 1 British Nationality Act 1981 nadaje obywatelstwo brytyjskie osobie urodzonej w Zjednoczonym Królestwie po wejściu ustawy w życie, jeżeli rodzic był wtedy obywatelem lub miał tam stały pobyt. Podrzutek jest traktowany tak samo, chyba że przeprowadzono przeciwdowód. Które z dziesięciu osób mają obywatelstwo?
 
+## Intuicyjna odpowiedź
+
+Anna, Ben i Ewa na mocy tych reguł, a Gwen miała je już wcześniej. Obywatelstwo przekazuje się jak pochodnię. Farid
+był osiedlony, więc Anna ma obywatelstwo, a zatem i jej syn Ben. Ewę znaleziono jako niemowlę i nikt nie wykazał, że
+jest inaczej, więc wątpliwość przemawia na jej korzyść. W sprawie Finna to wykazano. Pozostałym czegoś brakuje:
+urodzenie przed wejściem ustawy w życie, urodzenie za granicą albo rodzic, który osiedlił się za późno.
+
 ## Tło historyczne
 
 Główne przepisy ustawy weszły w życie 1 stycznia 1983 roku. W 1986 roku Sergot, Sadri, Kowalski, Kriwaczek, Hammond i Cory opublikowali jej formalizację jako program logiczny. Przykład idzie za tą pracą w Logical English, rozwijanym przez Kowalskiego i jego współpracowników. [Home Office, history of nationality law](https://www.gov.uk/government/publications/historical-background-information-on-nationality/historical-background-information-on-nationality-accessible) · [The British Nationality Act as a Logic Program](https://doi.org/10.1145/5689.5920)

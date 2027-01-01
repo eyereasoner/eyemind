@@ -15,6 +15,14 @@ recorded. Requests arrive one by one, as RDF Messages in a
 
 ---
 
+## Intuitive answer
+
+One may go ahead, one has to wait and one is not covered. Each request is a letter that is opened and judged by
+itself, with the same rules lying next to it. "Wait" means that the evidence of attribution is missing. "Not covered"
+means that the purpose is not research at all.
+
+---
+
 ## Historical background
 
 In 2002 the first Creative Commons licences appeared, in a few standard

@@ -8,6 +8,12 @@
 
 Quale tesserino riceve ogni visitatore registrato? Chi ha il tesserino di Bob?
 
+## Risposta intuitiva
+
+Alice riceve il tesserino di Alice, e Bob quello di Bob. Il tesserino è fatto con il nome, come l’etichetta che si
+porta a un congresso. Ci si legge quindi di chi è, e due visitatori non ricevono mai lo stesso. Quello di Bob ce l’ha
+Bob e nessun altro.
+
 ## Contesto storico
 
 Il logico norvegese Thoralf Skolem pubblicò nel 1920 una dimostrazione

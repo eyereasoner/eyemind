@@ -11,6 +11,11 @@
 The beetle is a car, and every car is green or blue. Green things are
 beautiful, and blue things are beautiful. Is the beetle beautiful?
 
+## Intuitive answer
+
+Yes, whatever its colour. If it is green, it is beautiful. If it is blue, it is beautiful as well. So you need not go
+outside to look. That it is green is another matter, because it could just as well be blue.
+
 ## Historical background
 
 Proof by cases became an explicit inference rule in Gerhard Gentzen's 1935

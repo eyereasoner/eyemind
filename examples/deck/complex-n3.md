@@ -9,6 +9,12 @@
 What is the square root of -1, and what is i to the power i? And which angle
 has a sine of 2?
 
+## Intuitive answer
+
+The square root of −1 is i, and i to the power i is an ordinary number, about 0.2079. Think of arrows from the middle
+of a page. To multiply two of them, multiply the lengths and add the angles. Then i is a quarter turn, and two of
+these make the half turn that leads to −1. No real angle has a sine of 2, but a complex one does.
+
 ## Historical background
 
 In 1545 Gerolamo Cardano met square roots of negative numbers while solving

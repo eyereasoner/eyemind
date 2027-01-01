@@ -8,6 +8,12 @@
 
 Que ternos de comprimentos formam um triângulo e que área têm?
 
+## Resposta intuitiva
+
+A maioria, e 3, 4, 5 tem área 6. Pegue em três pauzinhos. Se os dois curtos juntos são mais compridos do que o
+comprido, formam um triângulo. Se são exatamente iguais, ficam deitados sobre ele e não há área. Se são mais curtos,
+nunca se encontram. Quando é um triângulo, só os comprimentos já dizem o tamanho dele.
+
 ## Contexto histórico
 
 Em Metrica I.8, Herão calcula a área a partir dos três lados. O exemplo retoma o seu triângulo de lados 7, 8 e 9. [Metrica I.8](https://geometor.github.io/heron/metrica/book_01/prop_08/)

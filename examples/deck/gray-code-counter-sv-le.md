@@ -8,6 +8,12 @@
 
 Vilka tillstånd besöker en trebitars Graykodsräknare? Vad händer vid klocksignalen noll?
 
+## Intuitivt svar
+
+Den går genom 001, 011, 010, 110, 111, 101, 100 och 000, och när klockan är noll står den kvar. Tänk på tre
+strömbrytare där man bara får ändra en i taget. Då är det aldrig två som är halvvägs, och ingen läser av fel tal. När
+klockan är noll rör ingen strömbrytarna.
+
 ## Historisk bakgrund
 
 Frank Gray beskrev en reflekterad binärkod där varje övergång till nästa tillstånd ändrar en bit. Kretsen i exemplet följer William F. Clocksins konstruktion. [Frank Gray, US 2632058](https://patents.google.com/patent/US2632058A/en)

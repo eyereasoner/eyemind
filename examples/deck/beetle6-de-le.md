@@ -8,6 +8,12 @@
 
 Welche Eigenschaften hat der Käfer, wenn kein Auto schön sein kann?
 
+## Intuitive Antwort
+
+Er ist grün und nett, und nicht hübsch. Streichen Sie durch, wie ein Detektiv es tut. Autos sind hier nicht schön.
+Blau würde ihn schön machen, also ist er nicht blau, und dann ist er grün. Ein grüner ist nett oder hübsch. Auch
+hübsch würde ihn schön machen, also ist er nett.
+
 ## Historischer Hintergrund
 
 Gentzen beschrieb, wie aus einer Disjunktion eine Aussage folgt, wenn sie sich in jedem Fall herleiten lässt. [Gerhard Gentzen (1935)](https://geodesic.mathdoc.fr/item/MZ_1935__39_168546/)

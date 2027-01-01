@@ -10,6 +10,12 @@ What do the integer divisions of −7 by 3 give, how does −2.5 round, what are
 the bit operations on 13 and 6, and what happens to integers too large for a
 float, such as 2⁵³ + 1 and 10²¹ + 1?
 
+## Intuitive answer
+
+They give −2 or −3, −2.5 rounds to −3 or −2, and large numbers stay exact. It depends on which way you round: towards
+zero or down. For −7 apples among 3 both can be defended, as long as quotient and remainder fit together. A float has
+only so many digits, so a very large number loses its last ones. A whole number does not.
+
 ## Historical background
 
 The IEEE 754 floating-point standard was established in 1985, with William

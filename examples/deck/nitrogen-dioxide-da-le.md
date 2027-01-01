@@ -15,6 +15,13 @@ ligger over timegrænseværdien på 200 µg/m³, hvor ofte sker det pr. station,
 hvad er den højeste timeværdi, og falder en manglende måling sammen med
 vedligeholdelse?
 
+## Intuitivt svar
+
+Stationsplein og Havenkade ligger over grænsen to gange hver, og Parkweg aldrig. Den højeste værdi er 231, ved
+Stationsplein. Gå timerne igennem, og sammenlign hver værdi med 200. En tom plads er ikke et nul. Den betyder, at vi
+ikke ved det. Ved hvert hul spørger man altså hvorfor: ved Stationsplein var der vedligeholdelse, og for Parkweg ved
+ingen det.
+
 ## Historisk baggrund
 
 Direktiv 2008/50/EF fastsætter for kvælstofdioxid en timegrænseværdi på

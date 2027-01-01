@@ -30,6 +30,15 @@ program, two people are cousins when they are in the *same generation* but a
 
 ---
 
+## Intuitive answer
+
+Dave and Eve are each a cousin of Frank and Grace, and Heidi and Ivan are each a cousin of Judy. Write down two things
+about everybody: how many steps below Adam they are, and whether they come from Bob or from Carol. Same number and
+another letter means cousins. So this definition also counts Heidi and Judy, whom many of us would call second
+cousins.
+
+---
+
 ## Historical background
 
 Kinship has long been measured by counting generations. Roman civil law

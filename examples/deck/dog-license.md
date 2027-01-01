@@ -19,6 +19,13 @@ person's dogs, and counting means being sure we saw every dog.
 
 ---
 
+## Intuitive answer
+
+Alice, because five is more than four. Counting looks easy, but it asks for something extra: you must be sure that you
+saw all the dogs. So eyemind first lets every fact about dogs come in, and only then counts.
+
+---
+
 ## Historical background
 
 In Great Britain the Dog Licences Act 1867 took effect in England and

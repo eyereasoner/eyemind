@@ -12,6 +12,12 @@ Una persona sola fittizia di 35 anni vive a Diemen. La pratica rientra
 nella categoria di condotta 2. Quanto valgono la riduzione e la
 prestazione in questo modello?
 
+## Risposta intuitiva
+
+La riduzione è del 30 per cento per un mese: 327,51 € in meno, e restano 764,20 €. La legge nazionale dice che ci deve
+essere una riduzione e lascia la misura al comune. Trovate quindi prima il comune, cercate poi la categoria nella sua
+regola, e solo allora calcolate. Un’altra categoria dà un’altra percentuale per la stessa via.
+
 ## Contesto storico
 
 La legge olandese sulla partecipazione (Participatiewet) fissa

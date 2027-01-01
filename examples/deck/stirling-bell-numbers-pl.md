@@ -11,6 +11,12 @@ distinct items into K nonempty, unordered groups; the Bell number B(N)
 counts the ways with any number of groups. What are S(10, 4), S(12, 5),
 B(10) and B(12)?
 
+## Intuitive answer
+
+They are 34105, 1379400, 115975 and 4213597. Think of guests at tables. One more guest arrives: seat this guest at a
+table that is there already, or open a new one. So each number grows out of smaller ones. With ten guests you can
+still do the sums by hand, but you could no longer draw all the seatings.
+
 ## Historical background
 
 James Stirling introduced the numbers named after him in *Methodus

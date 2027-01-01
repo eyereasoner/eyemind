@@ -8,6 +8,12 @@
 
 Une équipe de recherche fictive se demande si les toits réfléchissants abaissent les températures intérieures maximales. Un pilote rapporte un refroidissement, une réplication un effet incertain, et une correction de la réplication finalement un refroidissement. Comment l'évaluation change-t-elle, et quels rapports appuient chaque examen ?
 
+## Réponse intuitive
+
+Elle passe de « premier soutien » à « mitigé », puis à « soutien répété ». Un jugement appartient à une date. En mars,
+on ne pouvait rien savoir de la correction d’avril. Chaque évaluation ne regarde donc que ce qui existait alors. La
+correction prend la place de l’ancien rapport, mais ne l’efface pas. On voit encore pourquoi l’on doutait en mars.
+
 ## Contexte historique
 
 L'expression crise de la réplication est apparue au début des années 2010, lorsque les chercheurs ont constaté que de nombreux résultats publiés ne tenaient pas une fois répétés. En 2015, le Reproducibility Project: Psychology, coordonné par Brian Nosek, a répété 100 études ; sur 97 études originales aux effets significatifs, 36 % ont été répliquées avec succès. L'exemple raisonne de la même façon sur une étude fictive. [Replication crisis, Wikipedia](https://en.wikipedia.org/wiki/Replication_crisis)

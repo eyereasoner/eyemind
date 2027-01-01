@@ -11,6 +11,12 @@
 Que pontuações de mobilidade contém cada dossiê? Para que prestação é o
 dossiê elegível segundo as regras de demonstração? Que pontuação exigida falta?
 
+## Resposta intuitiva
+
+Cada dossiê tem as suas pontuações, e são elas que decidem que prestação serve. Uma prestação é uma lista de
+exigências, cada uma com um mínimo. Ponha o dossiê ao lado da lista. Se uma pontuação é demasiado baixa, a resposta é
+não. Se *falta* uma, não é um não mas «incompleto», e diz-se que pontuação ainda é precisa.
+
 ## Contexto histórico
 
 Uma recomendação da UE de 1998 lançou as bases do reconhecimento mútuo dos

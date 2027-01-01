@@ -12,6 +12,12 @@ Every car is green or blue. Green things are nice or pretty, and blue and
 pretty things are beautiful. Cars cannot be beautiful. Does it follow that
 the beetle is nice? Which properties does the beetle have?
 
+## Intuitive answer
+
+Yes. It is green and nice, and not pretty. Cross things out, as a detective does. Cars are not beautiful. Blue would
+make it beautiful, so it is not blue, and then it is green. A green one is nice or pretty. Pretty would make it
+beautiful too, so it is nice.
+
 ## Historical background
 
 The disjunctive syllogism is a classical inference pattern. Modern natural

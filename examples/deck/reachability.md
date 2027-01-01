@@ -25,6 +25,14 @@ A careless search could drive round the loop a → b → c → a forever.
 
 ---
 
+## Intuitive answer
+
+From a, b and c you can reach every place, and from d none. And yes, it stops. Keep a list of the trips you have found
+and add only new ones. Driving round the loop once more gives nothing new, and with four places there are only so many
+trips. When a round adds nothing, you are done.
+
+---
+
 ## Historical background
 
 Computing which nodes of a graph reach which is the transitive closure of

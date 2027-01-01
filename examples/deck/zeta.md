@@ -20,6 +20,15 @@ and evaluated at complex numbers.
 
 ---
 
+## Intuitive answer
+
+Some things exactly, such as ζ(2) = π²/6, and others to within a tiny error. At special points the endless series
+folds into a fraction or a power of π, and there is nothing to round. Elsewhere you add terms until the rest no longer
+matters. At three heights on the critical line the result is smaller than a millionth of a millionth. That points to a
+zero but does not prove it.
+
+---
+
 ## Historical background
 
 Euler studied reciprocal power sums, including the result ζ(2) = π²/6.

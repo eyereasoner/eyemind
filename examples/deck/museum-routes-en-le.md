@@ -13,6 +13,12 @@ courtyard or the gallery. Both can lead to the west hall, while the courtyard
 can also lead to the east hall and the gallery can also lead to the atrium.
 Does every possible route give Alex access to the exhibit?
 
+## Intuitive answer
+
+Yes, as long as all doors are open. Reason back from the exhibit. From all three rooms at the end you can go in. The
+courtyard and the gallery lead only to those rooms, so they are good as well. Then the entrance is good too, whichever
+way you turn. Close one door, and it is no longer certain: you *may* still get there, but it is not promised.
+
 ## Historical background
 
 The Stoic philosopher Chrysippus held that a dog can reason. When the scent

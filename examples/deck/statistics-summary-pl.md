@@ -9,6 +9,12 @@
 For the observations [2, 4, 4, 4, 5, 5, 7, 9], what are the count, the mean,
 the population variance and the population standard deviation?
 
+## Intuitive answer
+
+There are 8 of them, with a mean of 5, a variance of 4 and a standard deviation of 2. The mean is where a seesaw with
+these numbers would balance. Then ask how far each number is from that point. Square those distances, take their
+average, and take the root again. So "about 2 away from 5" sums it up.
+
 ## Historical background
 
 Karl Pearson first used the term "standard deviation" in writing in 1894,

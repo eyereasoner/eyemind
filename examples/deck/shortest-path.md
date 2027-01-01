@@ -7,6 +7,11 @@
 A small one-way network has five links, each with a cost. What does the
 cheapest route from `a` to `d` cost?
 
+## Intuitive answer
+
+It costs 6, by way of c and then b. The cheapest route is not the one with the fewest stops: going straight through b
+costs 7. List all routes, and keep the one for which no cheaper one exists.
+
 ## Historical background
 
 Dijkstra's 1959 shortest-path paper showed how to compute distances on a

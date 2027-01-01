@@ -8,6 +8,11 @@
 
 Hvilken graf indeholder hvilken gangscore for Milan?
 
+## Intuitivt svar
+
+4 står i den oprindelige rapport og 6 i rettelsen. Hver graf er en mappe med et navn på. eyemind læser scoren *og*
+navnet på den mappe, den lå i. De to tal støder altså ikke sammen: det er, hvad to dokumenter siger.
+
 ## Historisk baggrund
 
 W3C udgav TriG som anbefaling i 2014. I dette RDF-datasæt giver hver rapport navn til sin graf. [W3C TriG (2014)](https://www.w3.org/TR/2014/REC-trig-20140225/)

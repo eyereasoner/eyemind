@@ -8,6 +8,12 @@
 
 Które grafy mają własność diamentu po dodaniu pętli?
 
+## Intuicyjna odpowiedź
+
+Połączone rozgałęzienie i pojedyncza krawędź, ale nie otwarte rozgałęzienie. Dwoje przyjaciół rozstaje się na
+skrzyżowaniu. Czy mogą się spotkać po jeszcze jednym kroku każde? Z pętlą wolno też stać w miejscu. To pomaga, gdy
+była tylko jedna droga, bo kto już tam jest, może poczekać. Nie pomaga, gdy dwie drogi się rozchodzą.
+
 ## Tło historyczne
 
 Bezem sformalizował w Isabelle twierdzenie o zachowaniu własności diamentu przez domknięcie zwrotne. Tutaj sprawdzamy trzy konkretne grafy skończone. [Marc Bezem, Isabelle](https://isabelle.in.tum.de/library/HOL/HOL-Examples/Coherent.html)

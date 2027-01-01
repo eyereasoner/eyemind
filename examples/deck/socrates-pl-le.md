@@ -8,6 +8,12 @@
 
 Sokrates jest człowiekiem, a klasa ludzi jest podklasą istot śmiertelnych. Do jakich klas należy Sokrates? Wersje w Logic Script, Notation3 i SPARQL RL zadają to samo pytanie w tej samej strukturze: jedna ogólna reguła podąża za hierarchią klas.
 
+## Intuicyjna odpowiedź
+
+Do ludzi, jak napisano, a także do śmiertelnych. Wyobraź sobie pudełko w większym pudełku: co leży w małym, leży też w
+dużym. Sokrates jest w pudełku ludzi, a to pudełko jest w pudełku śmiertelnych. Jedno zdanie mówi to o czymkolwiek i o
+dowolnych dwóch pudełkach.
+
 ## Tło historyczne
 
 Arystoteles rozwinął systematyczną naukę o sylogizmach. Przykład z Sokratesem stosuje ogólną regułę do jednej osoby. [Arystoteles](https://plato.stanford.edu/entries/aristotle-logic/)

@@ -9,6 +9,12 @@ colleagues meet, even when nobody names the parent, the invoice or the
 meeting. How do rules state that such things exist without inventing too
 many of them, or merging ones that should stay apart?
 
+## Intuitive answer
+
+By giving the unknown one a placeholder. Everybody has a father and a mother, also when we do not know their names, so
+we write "the parent of Ann" on a card. Ann and Bob get different cards. Who already has a named parent needs none.
+And everybody who talks about the same meeting uses the same card.
+
 ## Historical background
 
 The chase grew out of work on database dependencies. In 1979 Maier,

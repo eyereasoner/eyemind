@@ -8,6 +8,12 @@
 
 Hvordan kan bonden få ulven, geden og kålen til venstre bred på syv overfarter?
 
+## Intuitivt svar
+
+Der er to måder. Problemet er geden, som hverken kan være alene med ulven eller med kålen. Derfor sejler den først.
+Tricket er at tage den med *tilbage* en gang, når den næste kommer frem. Om det er ulven eller kålen, er lige meget,
+og derfor er der to planer.
+
 ## Historisk baggrund
 
 Opgave 18 i den middelalderlige samling Propositiones ad acuendos iuvenes rummer gåden om ulven, geden og kålen. [Propositiones, 18](https://la.wikisource.org/wiki/Propositiones_ad_juvenes_acuendos)

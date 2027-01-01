@@ -8,6 +8,12 @@
 
 Welcher Graph enthält welchen Gehwert von Milan?
 
+## Intuitive Antwort
+
+Der ursprüngliche Bericht enthält die 4, die Korrektur die 6. Jeder Graph ist eine Mappe mit einem Namen darauf.
+eyemind liest den Wert *und* den Namen der Mappe, in der er lag. Die beiden Zahlen widersprechen sich also nicht: Es
+ist das, was zwei Dokumente sagen.
+
 ## Historischer Hintergrund
 
 Seit 2014 ist TriG eine W3C-Empfehlung. In diesem RDF-Datensatz trägt jeder benannte Graph den Namen seines Berichts. [W3C TriG (2014)](https://www.w3.org/TR/2014/REC-trig-20140225/)

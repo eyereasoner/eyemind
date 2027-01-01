@@ -8,6 +8,12 @@
 
 Un expediente trata de un árbol en la zona postal 1012. Un segundo expediente está en 1019. ¿Qué distancia mínima al lindero da el modelo, y qué datos hacen falta para las cuestiones posteriores?
 
+## Respuesta intuitiva
+
+Un metro para el árbol de 1012 y dos metros para el de 1019. La ley dice dos metros, salvo que una regla local diga
+otra cosa. La regla local de este ejemplo solo vale en 1012. Pregunte, pues, primero si se aplica la regla especial, y
+si no, vuelva a la general. Para las demás preguntas falta algo todavía, y cada expediente nombra lo primero.
+
 ## Contexto histórico
 
 Los Países Bajos tuvieron su propio Código Civil en 1838, con una fuerte

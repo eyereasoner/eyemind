@@ -21,6 +21,14 @@ This example takes one measurement, `meas47`, with four landmarks, and asks:
 
 ---
 
+## Intuitive answer
+
+The left leg is about 21.55 cm and the right one 23.46 cm. That is 1.91 cm apart, which is more than 1.25, so the
+alarm goes off. Each pair of landmarks gives a length, as with a ruler on a map. Subtract the two, compare with the
+limit, and say which side of it you are on.
+
+---
+
 ## Historical background
 
 Radiography made it possible to measure and compare bone lengths from images.

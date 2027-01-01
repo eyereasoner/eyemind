@@ -8,6 +8,12 @@ A bicycle is built from a frame assembly, two wheel assemblies, a
 drivetrain with a crankset, and a saddle. How many of each purchased part
 does one bicycle need, and what do the parts of each assembly cost?
 
+## Intuitive answer
+
+64 spokes and 9 bolts, for example, and all parts together cost 625.30. Unpack the bicycle box by box. A wheel has 32
+spokes and there are two wheels, so multiply on the way down. A bolt turns up in several boxes, so add these up. The
+costs work in the same way.
+
 ## Historical background
 
 A bill of materials lists the assemblies, components and parts of a

@@ -8,6 +8,12 @@
 
 O Carocha é belo quando as alternativas do verde voltam a ramificar-se?
 
+## Resposta intuitiva
+
+Sim. Imagine um caminho que se bifurca uma e outra vez. O azul leva logo a «belo». O lado verde divide-se três vezes e
+acaba em oito sítios, e todos se chamam «belo». Vire-se para onde se virar, chega-se lá. Não é preciso, pois, conhecer
+o caminho para conhecer o fim.
+
 ## Contexto histórico
 
 Gentzen descreveu como concluir a partir de uma disjunção e de uma prova em cada caso. [Gerhard Gentzen (1935)](https://geodesic.mathdoc.fr/item/MZ_1935__39_168546/)

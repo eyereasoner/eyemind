@@ -8,6 +8,11 @@
 
 Vilka begäranden ger tillträde till den önskade avdelningen?
 
+## Intuitivt svar
+
+Den första och den tredje. Varje begäran ses för sig. Har den här personen minst den nivå som den här dörren kräver?
+Om inte förblir dörren stängd. Vad en dörr kräver står på en lista på väggen, och den hänger kvar för varje begäran.
+
 ## Historisk bakgrund
 
 Den 14 augusti 1973 fick Charles A. Walton ett amerikanskt patent på ett

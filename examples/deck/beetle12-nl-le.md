@@ -8,6 +8,12 @@
 
 Is de Kever mooi als groen nog twee keer vertakt?
 
+## Intuïtief antwoord
+
+Ja. Stel je een pad voor dat zich telkens splitst. Blauw leidt meteen naar mooi. De groene kant splitst zich drie keer
+en komt op acht plaatsen uit, en elk daarvan heet mooi. Waar je ook afslaat, je komt er altijd uit. Je hoeft de weg
+dus niet te kennen om het einde te kennen.
+
 ## Historische achtergrond
 
 Gentzen beschreef regels om uit een disjunctie en een bewijs voor elk afzonderlijk geval een conclusie af te leiden. [Gerhard Gentzen (1935)](https://geodesic.mathdoc.fr/item/MZ_1935__39_168546/)

@@ -8,6 +8,13 @@
 
 A secção 1 da British Nationality Act 1981 dá a cidadania britânica a quem nasce no Reino Unido depois da entrada em vigor, se um progenitor era então cidadão ou aí residente. Uma criança exposta recém-nascida tem o mesmo tratamento, salvo prova em contrário. Quais das dez pessoas têm a cidadania?
 
+## Resposta intuitiva
+
+Anna, Ben e Eve por estas regras, e Gwen já o era. A cidadania passa-se como um facho. Farid estava estabelecido, por
+isso Anna é cidadã, e também o filho, Ben. Eve foi encontrada em bebé e ninguém mostrou o contrário, por isso tem o
+benefício da dúvida. No caso de Finn, mostrou-se. Aos outros falta alguma coisa: nasceram cedo demais, nasceram no
+estrangeiro, ou o progenitor estabeleceu-se tarde demais.
+
 ## Contexto histórico
 
 A lei produziu efeitos a 1 de janeiro de 1983. Em 1986, Sergot, Sadri, Kowalski, Kriwaczek, Hammond e Cory publicaram a sua formalização como programa lógico. Este exemplo segue esse trabalho em Logical English, desenvolvido por Kowalski e colegas. [Home Office, history of nationality law](https://www.gov.uk/government/publications/historical-background-information-on-nationality/historical-background-information-on-nationality-accessible) · [The British Nationality Act as a Logic Program](https://doi.org/10.1145/5689.5920)

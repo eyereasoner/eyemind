@@ -9,6 +9,12 @@
 Among fourteen words, which are anagrams of one another, made of the same
 letters in another order?
 
+## Intuitive answer
+
+There are four groups, such as *listen*, *silent* and *enlist*. Put the letters of each word in alphabetical order.
+All three become *eilnst*. So you need not compare every word with every other. Words with the same sorted letters
+belong together, like keys that fit the same lock.
+
 ## Historical background
 
 Anagrams can be traced back to the ancient Greeks. They are said to date

@@ -11,6 +11,12 @@ The data also records that Acme is the same company as Acme Corporation.
 What does the newsroom accept as fact, and what does it only know as
 somebody's claim?
 
+## Intuitive answer
+
+Only that Acme acquired WidgetCo, because the trusted wire says so. The blog confirms it, but what the blog adds about
+GadgetInc remains something the blog said. The newsroom keeps every claim between quotation marks and takes them off
+only for a source it trusts. So "someone leaked a memo" also stays what a tabloid wrote.
+
 ## Historical background
 
 Notation3 extended RDF with rules and with statements about graphs, written

@@ -10,6 +10,12 @@ Not every unit is in QUDT, let alone in eyemind's offline catalog, but most
 can be composed from units that are. Can readings in such units still be
 normalized to SI?
 
+## Intuitive answer
+
+Yes. A unit is put together like a word from syllables. Micrograms per cubic metre: you know "micro", you know "gram"
+and you know "cubic metre", so you can work it out without a table. A price in dollars is different. No fixed number
+turns dollars into a unit of physics, so eyemind only reports it.
+
 ## Historical background
 
 The International System of Units was published in 1960. One reason for

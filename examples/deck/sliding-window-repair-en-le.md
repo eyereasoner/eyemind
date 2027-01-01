@@ -12,6 +12,12 @@ A door monitor considers the last three numbered messages. Which readings
 enter and expire, when do they disagree, and what state can the monitor
 report?
 
+## Intuitive answer
+
+At message 4 it cannot say, and at 5 and 6 the door is closed. The monitor looks through a window that shows three
+messages. When a new one comes in, the oldest drops out. If two of them disagree, the one with the highest priority
+wins. If they are equally strong, the monitor does not guess. It says that it does not know yet.
+
 ## Historical background
 
 Data stream management systems, such as Aurora (SIGMOD 2003) and Stanford's

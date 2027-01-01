@@ -8,6 +8,12 @@
 
 Jaką masę molową ma każdy związek? Jaka część masy wody przypada na tlen?
 
+## Intuicyjna odpowiedź
+
+Woda ma 18,015 grama na mol, najcięższa jest glukoza z 180,156, a 89 procent wody to tlen. Wzór to lista zakupów: H2O
+to dwa razy wodór i raz tlen. Sprawdź, ile waży każdy z nich, i dodaj. Tlen jest ciężki. Dlatego daje prawie całą
+masę, choć jest tylko jednym atomem na trzy.
+
 ## Tło historyczne
 
 BIPM opisuje historię mola i skali mas atomowych. W przykładzie stosujemy zaokrąglone masy standardowe w miligramach na mol. [BIPM](https://www.bipm.org/en/history-si/mole)

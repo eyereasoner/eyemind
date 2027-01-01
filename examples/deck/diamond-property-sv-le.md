@@ -8,6 +8,12 @@
 
 Vilka grafer har diamantegenskapen när öglorna har lagts till?
 
+## Intuitivt svar
+
+Den förenade förgreningen och den ensamma kanten, men inte den öppna förgreningen. Två vänner skiljs åt i en korsning.
+Kan de mötas igen efter ett steg till var? Med en ögla får man också stå still. Det hjälper när det bara fanns en väg,
+för den som redan är framme kan vänta. Det hjälper inte när två vägar går isär.
+
 ## Historisk bakgrund
 
 Bezem formaliserade i Isabelle att diamantegenskapen bevaras av reflexiv slutning. Här kontrollerar vi tre ändliga grafer. [Marc Bezem, Isabelle](https://isabelle.in.tum.de/library/HOL/HOL-Examples/Coherent.html)

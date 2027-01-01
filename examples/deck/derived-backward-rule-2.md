@@ -19,6 +19,14 @@ mortal?**
 
 ---
 
+## Intuitive answer
+
+Yes, and yes. The first rule is like a teacher who writes two new sentences on the board: Socrates is human, and
+humans are mortal. The other rule does not care who wrote them or when. It reads them both and concludes that Socrates
+is mortal.
+
+---
+
 ## Historical background
 
 RDF Schema, a W3C Recommendation since 2004, states that if a class C is a

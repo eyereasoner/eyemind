@@ -8,6 +8,12 @@ A release has eleven tasks, each with a duration and the tasks that must
 finish before it starts. When does each task start and finish, how long
 does the release take, and which tasks would delay it if they slipped?
 
+## Intuitive answer
+
+The release takes 23 days, and seven tasks leave no room for delay. A task can start when the slowest task before it
+is done. So the longest chain decides the date. Tasks on that chain are critical: one day late there is one day late
+for all. The others have some slack.
+
 ## Historical background
 
 James E. Kelley Jr. and Morgan R. Walker presented critical-path planning

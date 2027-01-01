@@ -11,6 +11,11 @@
 A library keeps its loans as RDF. Which loan is overdue on 28 November 2026,
 and whom does the library remind?
 
+## Intuitive answer
+
+Loan 1 is overdue, and Ann gets the reminder. A loan is overdue when its due date has passed and the book is not back.
+The second book is back. The third one still has time. Only Ann's loan fails on both counts.
+
 ## Historical background
 
 Robert Kowalski and Marek Sergot applied logic programming to legal

@@ -8,6 +8,11 @@
 
 Wie hoch ist der Gesamtbetrag von Rechnung-A?
 
+## Intuitive Antwort
+
+Es sind 5,80 Euro: 2,35 und 2,35 und 1,10. Zwei Zeilen haben denselben Betrag, aber es sind zwei Zeilen. Schriebe man
+jeden Betrag nur einmal auf, käme zu wenig heraus. An der Kasse zahlt man zwei gleiche Brote auch zweimal.
+
 ## Historischer Hintergrund
 
 Peppol begann im Mai 2008 als europäisches Projekt von elf Ländern, damit

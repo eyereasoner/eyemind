@@ -7,6 +7,12 @@
 A Beetle is green or blue, and matte or glossy. Nobody knows which. What
 can we be sure of, and what would we have to look at the car for?
 
+## Intuitive answer
+
+That the car is new and must be inspected. An old car would be rusty, and this one is not, so it is new. And every
+combination of colour and finish leads to an inspection. For the paint test we do have to go and look, because a green
+and glossy car can do without.
+
 ## Historical background
 
 Gerhard Gentzen's natural deduction of 1935 has a rule for reasoning from

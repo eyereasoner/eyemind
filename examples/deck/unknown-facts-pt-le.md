@@ -12,6 +12,12 @@ O registo piloto confirma que não há decisão. A renda do requerente e
 a renda do parceiro ainda são desconhecidas. Que resultados podemos já
 calcular?
 
+## Resposta intuitiva
+
+Dois. «Falso e algo desconhecido» é falso, seja o que for o desconhecido. «Verdadeiro ou algo desconhecido» é
+verdadeiro. Os outros dez têm de esperar por uma renda, e cada um diz qual. A decisão que falta não é uma lacuna: o
+registo confirma que não existe, e isso sabemos.
+
 ## Contexto histórico
 
 Jan Łukasiewicz publicou em 1920 a primeira lógica trivalente explícita. Em

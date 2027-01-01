@@ -8,6 +8,12 @@
 
 ¿Qué propiedades tiene el Escarabajo si ningún coche puede ser bello?
 
+## Respuesta intuitiva
+
+Es verde y agradable, y no es bonito. Vaya tachando, como hace un detective. Aquí los coches no son bellos. El azul lo
+haría bello, así que no es azul, y entonces es verde. Uno verde es agradable o bonito. Bonito también lo haría bello,
+así que es agradable.
+
 ## Contexto histórico
 
 Gentzen describió cómo deducir una conclusión de una disyunción mediante una prueba en cada caso. [Gerhard Gentzen (1935)](https://geodesic.mathdoc.fr/item/MZ_1935__39_168546/)

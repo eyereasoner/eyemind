@@ -9,6 +9,12 @@
 Socrates is a human, and the class of humans is a subclass of the mortals.
 Written as triples with full IRIs, which things are of type Mortal?
 
+## Intuitive answer
+
+Socrates. The small box "humans" is inside the big box "mortals", so whatever is in the one is in the other too. That
+names are written here as long web addresses changes nothing. It only makes sure that everybody means the same
+Socrates.
+
 ## Historical background
 
 The Resource Description Framework became a W3C Recommendation on

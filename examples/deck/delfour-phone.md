@@ -6,6 +6,12 @@
 
 What can the phone share with the store scanner?
 
+## Intuitive answer
+
+That the household wants little sugar, and not why. It is like telling a waiter "no sugar, please". The waiter can
+help you and need not know about your health. The phone knows the reason, draws the conclusion, and only the
+conclusion leaves the phone.
+
 ## Historical background
 
 Ruben Verborgh’s 2025 Delfour scenario describes sharing a request for low-sugar shopping assistance derived from private household data. [Inside the Insight Economy](https://ruben.verborgh.org/blog/2025/08/12/inside-the-insight-economy/)

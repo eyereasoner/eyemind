@@ -12,6 +12,13 @@ Voor een fictieve kortingspas moet je op 1 juli 2026 ouder zijn dan 65 en
 in 2025 minder dan € 20.000 verdienen. Kun je dat aantonen met behoud van
 je privacy?
 
+## Intuïtief antwoord
+
+Ja. Je kunt iets op twee manieren aantonen: de gegevens op tafel leggen, of een bevestiging meebrengen van iemand die
+ze gezien heeft. Ada toont een geboortedatum en een inkomen. Bo toont alleen twee briefjes: “ouder dan 65” en “onder
+de grens”. Beiden komen in aanmerking, en meer weten we over Bo niet. De briefjes moeten natuurlijk wel voor Bo zijn,
+en voor deze voorwaarden.
+
 ## Historische achtergrond
 
 In 1982 vroeg Andrew Yao hoe twee miljonairs kunnen uitzoeken wie van hen de

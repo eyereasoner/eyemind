@@ -8,6 +8,12 @@
 
 Can two numeric spellings denote the same value, and can a range assertion make 129 a byte?
 
+## Intuitive answer
+
+Yes to the first and no to the second. "01" and "1.0" are two ways to write the same number, as "half a dozen" is
+another way to say six. But a byte goes no higher than 127. Saying that 129 is a byte does not make it one. It makes
+the data contradict itself.
+
 ## Historical background
 
 Werner Buchholz coined the word *byte* in June 1956, during the design of

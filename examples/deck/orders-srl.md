@@ -12,6 +12,13 @@ Do two identical order amounts create one invoice or two?
 
 ---
 
+## Intuitive answer
+
+Two. They look alike, but they are two orders, and each gets a sheet of its own. What counts is which order an invoice
+belongs to, and not what is written on it.
+
+---
+
 ## Historical background
 
 RDF blank nodes have no identifiers in the abstract syntax; RDF 1.1 lets

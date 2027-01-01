@@ -12,6 +12,12 @@ What questions could help review the schema of a research catalog?
 The ontology declares studies, replications, datasets and properties
 that link them.
 
+## Intuitive answer
+
+There are six, such as: what makes a replication different from a study? An ontology says which kinds of things there
+are and how they are linked. Each of these statements can be turned into a question. If you cannot answer one,
+something is missing or not clear. A good teacher does the same with a lesson.
+
 ## Historical background
 
 In 1995 Michael Grüninger and Mark Fox used competency questions to express

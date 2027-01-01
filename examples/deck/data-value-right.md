@@ -34,6 +34,14 @@ illustration, not legal advice.*
 
 ---
 
+## Intuitive answer
+
+Partly. Of its building blocks, two are in the law already, four can be read into it, and one is missing altogether: a
+share of the value. Each way to develop the right is held against the same list of demands. One that leaves something
+out, or treats personal data as merchandise, gets an objection. Only a right of its own gets none.
+
+---
+
 ## Historical background
 
 Article 8 of the EU Charter recognizes protection of personal data as a

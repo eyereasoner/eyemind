@@ -15,6 +15,12 @@ hora sem medição. Que horas ficam acima do valor-limite horário de
 200 µg/m³, quantas vezes isso acontece por estação, qual é o valor horário
 mais alto, e uma medição em falta coincide com a manutenção?
 
+## Resposta intuitiva
+
+Stationsplein e Havenkade passam o limite duas vezes cada uma, e Parkweg nunca. O valor mais alto é 231, em
+Stationsplein. Percorra as horas e compare cada valor com 200. Uma casa vazia não é um zero. Quer dizer que não
+sabemos. Por isso, em cada falha pergunta-se porquê: em Stationsplein havia manutenção, e de Parkweg ninguém sabe.
+
 ## Contexto histórico
 
 A Diretiva 2008/50/CE fixa para o dióxido de azoto um valor-limite horário

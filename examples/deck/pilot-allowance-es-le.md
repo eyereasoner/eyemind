@@ -8,6 +8,12 @@
 
 ¿Qué complemento se paga por debajo del límite de ingresos? ¿Qué ocurre justo en el límite?
 
+## Respuesta intuitiva
+
+Se paga lo que falta hasta el límite, aquí 12345,68 céntimos de euro, y justo en el límite, nada. Es como llenar un
+vaso hasta una raya: se echa lo que falta. Si el vaso ya llega a la raya, no hay nada que echar, y la solicitud se
+deniega. eyemind cuenta en centésimas de céntimo, para que no se pierda nada al redondear.
+
 ## Contexto histórico
 
 La ley neerlandesa de participación de 2015 prevé complementar los ingresos hasta un mínimo social. Este programa ficticio ilustra el cálculo con un límite fijo. [Participatiewet](https://nl.wikipedia.org/wiki/Participatiewet)

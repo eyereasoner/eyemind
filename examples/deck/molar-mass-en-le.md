@@ -18,6 +18,14 @@ heaviest, and which weigh less than water?
 
 ---
 
+## Intuitive answer
+
+Glucose is the heaviest, with 180.156 grams per mole, and methane and ammonia weigh less than water. A formula is a
+shopping list: H2O is two of hydrogen and one of oxygen. Look up what each weighs and add it up. Oxygen is a heavy
+one. So it makes up 89 percent of the weight of water, although it is only one atom in three.
+
+---
+
 ## Historical background
 
 The mole became an SI base unit in 1971. Since 2019 its definition has fixed

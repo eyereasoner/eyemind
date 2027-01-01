@@ -8,6 +8,12 @@
 
 Que mensagens entram ou saem da janela e quando se resolve o estado da porta?
 
+## Resposta intuitiva
+
+Entram as mensagens 5 e 6, saem a 2 e a 3, e a partir da 5 a porta está fechada. A janela mostra três mensagens.
+Quando chega uma nova, sai a mais antiga. Se se contradizem, ganha a de maior prioridade. Se empatam, como na 4, o
+sistema não adivinha. Diz que ainda não sabe.
+
 ## Contexto histórico
 
 Por volta de 2003 surgiram sistemas como o Aurora, que respondem a perguntas

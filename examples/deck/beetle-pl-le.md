@@ -8,6 +8,11 @@
 
 Czy Garbus jest piękny, jeśli piękno wynika z każdego z dwóch możliwych kolorów?
 
+## Intuicyjna odpowiedź
+
+Tak, bez względu na kolor. Jeśli jest zielony, jest piękny. Jeśli jest niebieski, też jest piękny. Nie trzeba więc
+wychodzić i sprawdzać. To, czy jest zielony, to inna sprawa, bo równie dobrze może być niebieski.
+
 ## Tło historyczne
 
 Gentzen opisał reguły wyprowadzania wniosku z alternatywy, gdy da się go dowieść dla każdego przypadku. [Gerhard Gentzen (1935)](https://geodesic.mathdoc.fr/item/MZ_1935__39_168546/)

@@ -9,6 +9,12 @@ is a kind of travel; that cycling matches biking exactly, and biking bike
 travel; that walking is related to cycling; and that an ordered collection
 lists cycling and walking. What does SKOS let us conclude?
 
+## Intuitive answer
+
+That cycling is a form of travel, that cycling, biking and bike travel are the same notion, and that walking is also
+related to cycling. A thesaurus says only the shortest steps. The rest you fill in: a kind of a kind is also a kind,
+and what matches one way also matches the other way.
+
 ## Historical background
 
 The W3C standardized SKOS in 2009 so thesauri, taxonomies, and similar

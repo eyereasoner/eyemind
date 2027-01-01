@@ -8,6 +8,12 @@
 
 Welke eigenschappen heeft de Kever als auto’s niet mooi kunnen zijn?
 
+## Intuïtief antwoord
+
+Hij is groen en leuk, en niet aardig. Streep weg, zoals een detective doet. Auto’s zijn hier niet mooi. Blauw zou hem
+mooi maken, dus hij is niet blauw, en dan is hij groen. Een groene is leuk of aardig. Ook aardig zou hem mooi maken,
+dus hij is leuk.
+
 ## Historische achtergrond
 
 Gentzen beschreef regels om uit een disjunctie en een bewijs voor elk afzonderlijk geval een conclusie af te leiden. [Gerhard Gentzen (1935)](https://geodesic.mathdoc.fr/item/MZ_1935__39_168546/)

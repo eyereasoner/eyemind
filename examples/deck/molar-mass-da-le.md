@@ -8,6 +8,12 @@
 
 Hvad er molarmassen for hver forbindelse? Hvor stor en del af vandets masse kommer fra ilt?
 
+## Intuitivt svar
+
+Vand har 18,015 gram per mol, glukose er tungest med 180,156, og 89 procent af vandet er ilt. En formel er en
+indkøbsseddel: H2O er to gange brint og en gang ilt. Slå op, hvad hver af dem vejer, og læg sammen. Ilt er tungt.
+Derfor står det for næsten hele vægten, selv om det kun er et atom ud af tre.
+
 ## Historisk baggrund
 
 BIPM beskriver historien om mol og udviklingen af atommasseskalaen. Eksemplet bruger afrundede standardværdier i milligram per mol. [BIPM](https://www.bipm.org/en/history-si/mole)

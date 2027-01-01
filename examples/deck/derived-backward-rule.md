@@ -18,6 +18,14 @@ find out who Bob's parent is?**
 
 ---
 
+## Intuitive answer
+
+Yes, and it finds Alice. You do the same when somebody says "parent of and child of are each other's opposite". From
+then on you can turn any such sentence around. eyemind makes a rule of it. Asked whether Bob is anyone's child, it
+turns "Alice is Bob's parent" around.
+
+---
+
 ## Historical background
 
 The Web Ontology Language OWL, a W3C Recommendation of 10 February 2004,

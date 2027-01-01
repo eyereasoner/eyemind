@@ -8,6 +8,13 @@
 
 La section 1 du British Nationality Act 1981 accorde la citoyenneté britannique à toute personne née au Royaume-Uni après l'entrée en vigueur, si un parent était alors citoyen ou établi dans le pays. Un enfant trouvé nouveau-né est traité de la même façon, sauf preuve contraire. Lesquelles des dix personnes ont la citoyenneté ?
 
+## Réponse intuitive
+
+Anna, Ben et Eve par ces règles, et Gwen l’était déjà. La citoyenneté se transmet, comme un flambeau. Farid était
+établi au pays, donc Anna est citoyenne, et son fils Ben aussi. Eve a été trouvée bébé et personne n’a montré le
+contraire, elle a donc le bénéfice du doute. Pour Finn, on l’a montré. Aux autres, il manque quelque chose : nés trop
+tôt, nés à l’étranger, ou un parent établi trop tard.
+
 ## Contexte historique
 
 Les principales dispositions de la loi ont pris effet le 1er janvier 1983. En 1986, Sergot, Sadri, Kowalski, Kriwaczek, Hammond et Cory ont publié sa formalisation comme programme logique. Cet exemple suit ce travail en Logical English, développé par Kowalski et ses collègues. [Home Office, history of nationality law](https://www.gov.uk/government/publications/historical-background-information-on-nationality/historical-background-information-on-nationality-accessible) · [The British Nationality Act as a Logic Program](https://doi.org/10.1145/5689.5920)

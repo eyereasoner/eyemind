@@ -13,6 +13,14 @@ record use the same name, while different orders get different records?
 
 ---
 
+## Intuitive answer
+
+By making the name out of the order itself. Put the order through a recipe that always gives the same result for the
+same input. Both statements about one record then use the same name, and another order gives another name. Nobody has
+to hand out numbers.
+
+---
+
 ## Historical background
 
 About 1750 BC a customer in Mesopotamia sent a clay tablet to the copper

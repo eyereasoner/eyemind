@@ -8,6 +8,12 @@
 
 ¿Qué solicitudes permiten acceder al departamento indicado?
 
+## Respuesta intuitiva
+
+La primera y la tercera. Cada solicitud se mira por sí sola. ¿Tiene esta persona al menos el nivel que pide esta
+puerta? Si no, la puerta sigue cerrada. Lo que pide una puerta está en una lista en la pared, y la lista sigue allí
+para cada solicitud.
+
 ## Contexto histórico
 
 El 14 de agosto de 1973 Charles A. Walton obtuvo una patente estadounidense

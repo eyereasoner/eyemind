@@ -19,6 +19,14 @@ the square root of −1.
 
 ---
 
+## Intuitive answer
+
+For 1, 2, 3 and 4, within a few billionths. The trick is to fold a hard equation into an easier one. A formula turns
+the fourth degree into a third, and that into a square root. So you climb down until you can solve it, and then back
+up. The square roots are rounded, and that is why you see 4.000000007.
+
+---
+
 ## Historical background
 
 Cardano published methods for cubics and quartics in *Ars Magna* in 1545, with

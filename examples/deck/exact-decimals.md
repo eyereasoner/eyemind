@@ -8,6 +8,12 @@ An invoice of 0.1 and 0.2 should total 0.3, also beyond the range where a
 double holds every integer, while two sensor readings of 0.1 and 0.2 are
 doubles. How do rules over JSON-LD data keep the two kinds of number apart?
 
+## Intuitive answer
+
+By leaving each number as it was meant. An amount of money is a decimal: 0.1 and 0.2 make exactly 0.3, as on paper. A
+sensor reading is a double, which cannot hold 0.1 exactly, just as you cannot write one third with a few digits. There
+the sum is 0.30000000000000004. The rules never mix the two.
+
 ## Historical background
 
 In 1585 Simon Stevin from Bruges published *De Thiende*, twenty-nine pages

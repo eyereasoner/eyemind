@@ -8,6 +8,11 @@
 
 I vilken graf finns respektive gångpoäng för Milan?
 
+## Intuitivt svar
+
+4 finns i den ursprungliga rapporten och 6 i rättelsen. Varje graf är en mapp med ett namn på. eyemind läser poängen
+*och* namnet på mappen den låg i. De två talen krockar alltså inte: det är vad två dokument säger.
+
 ## Historisk bakgrund
 
 W3C publicerade TriG som rekommendation 2014. I det här RDF-datasetet ger varje rapport namn åt sin graf. [W3C TriG (2014)](https://www.w3.org/TR/2014/REC-trig-20140225/)

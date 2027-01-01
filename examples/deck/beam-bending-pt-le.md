@@ -8,6 +8,12 @@
 
 Qual das quatro vigas ultrapassa o limite de tensão de flexão?
 
+## Resposta intuitiva
+
+A viga sobrecarregada, com 22500 kPa. Ponha uma régua sobre um vão e carregue. Deitada dobra facilmente; de lado,
+quase nada. A altura conta a dobrar. O dobro da carga dá o dobro da tensão, e por isso a viga sobrecarregada passa do
+limite. A mais alta, com 5000, fica muito abaixo.
+
 ## Contexto histórico
 
 A teoria de Euler e Bernoulli relaciona a flexão com a carga e a geometria da viga. O exemplo usa uma viga simplesmente apoiada com uma carga pontual no centro. [Euler–Bernoulli](https://en.wikipedia.org/wiki/Euler%E2%80%93Bernoulli_beam_theory)

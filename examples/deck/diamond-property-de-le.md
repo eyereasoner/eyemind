@@ -8,6 +8,13 @@
 
 Welche Graphen haben nach Hinzufügen der Schleifen die Diamanteigenschaft?
 
+## Intuitive Antwort
+
+Die vereinte Verzweigung und die einzelne Kante, die offene Verzweigung nicht. Zwei Freunde trennen sich an einer
+Kreuzung. Können sie sich nach je einem weiteren Schritt wieder treffen? Mit einer Schleife darf man auch stehen
+bleiben. Das hilft, wenn es nur einen Weg gab, denn wer schon da ist, kann warten. Es hilft nicht, wenn zwei Wege
+auseinanderlaufen.
+
 ## Historischer Hintergrund
 
 Bezem formalisierte in Isabelle, dass die reflexive Hülle die Diamanteigenschaft erhält. Hier prüfen wir drei konkrete endliche Graphen. [Marc Bezem, Isabelle](https://isabelle.in.tum.de/library/HOL/HOL-Examples/Coherent.html)

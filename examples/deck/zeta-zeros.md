@@ -16,6 +16,14 @@ exactly on Riemann's critical line Re(s) = ½?
 
 ---
 
+## Intuitive answer
+
+Yes, for the first three. On the critical line, ζ can be turned into an ordinary wavy curve. If the curve is below the
+axis at 14 and above it at 14.25, it must cross somewhere in between. You need not know where. You only need to be
+sure of the two signs, and eyemind encloses each value between two fractions that leave no doubt.
+
+---
+
 ## Historical background
 
 Alan Turing's 1953 paper reported computations that checked zeros of the zeta

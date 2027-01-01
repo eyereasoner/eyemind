@@ -8,6 +8,12 @@
 
 Sokrates ist ein Mensch, und die Klasse der Menschen ist eine Unterklasse der Sterblichen. Zu welchen Klassen gehört Sokrates? Die Fassungen in Logic Script, Notation3 und SPARQL RL stellen dieselbe Frage mit derselben Struktur: Eine allgemeine Regel folgt der Klassenhierarchie.
 
+## Intuitive Antwort
+
+Zu den Menschen, wie es dasteht, und auch zu den Sterblichen. Denken Sie an eine Schachtel in einer größeren: Was in
+der kleinen liegt, liegt auch in der großen. Sokrates liegt in der Schachtel der Menschen, und die liegt in der
+Schachtel der Sterblichen. Ein einziger Satz sagt das für alles und für je zwei Schachteln.
+
 ## Historischer Hintergrund
 
 Aristoteles entwickelte eine systematische Lehre der Syllogismen. Das Beispiel mit Sokrates wendet eine allgemeine Regel auf eine Person an. [Aristoteles](https://plato.stanford.edu/entries/aristotle-logic/)

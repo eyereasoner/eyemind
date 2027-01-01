@@ -21,6 +21,14 @@ launch.
 
 ---
 
+## Intuitive answer
+
+On day 23. A task can start when the slowest task before it is done, so the longest chain sets the date. It runs from
+the requirements over the database, the backend and the integration to the launch. One day late there is one day late
+for all. The other tasks, such as the frontend, have some slack.
+
+---
+
 ## Historical background
 
 Kelley and Walker's 1959 critical-path paper put task precedence and duration

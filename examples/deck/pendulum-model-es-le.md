@@ -8,6 +8,12 @@
 
 ¿Qué tolerancia respecto a dos segundos cumple un péndulo de 100 cm cuando oscila con poca amplitud?
 
+## Respuesta intuitiva
+
+La de una centésima de segundo, sí; la de una milésima, no. El péndulo se aparta unas seis milésimas. Convierta
+primero 100 centímetros en 1 metro, porque la fórmula quiere metros. Ponga después la longitud y la gravedad. Que sea
+«bastante bueno» depende de lo exigente que se sea, y no del péndulo.
+
 ## Contexto histórico
 
 En Horologium Oscillatorium (1673), Christiaan Huygens describió su reloj de péndulo para observaciones astronómicas. Estudió una trayectoria cicloidal para obtener períodos iguales con amplitudes distintas.

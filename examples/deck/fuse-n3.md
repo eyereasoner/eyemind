@@ -12,6 +12,14 @@ What happens when the same door is both locked and open?
 
 ---
 
+## Intuitive answer
+
+The run stops. A door cannot be locked and open, so the data cannot be right. A fuse in the house does the same: on a
+short circuit the power goes off, because going on would do more harm. eyemind reports what clashed, so you know where
+to look.
+
+---
+
 ## Historical background
 
 In the nineteenth century Louis Breguet advised telegraph stations to use a

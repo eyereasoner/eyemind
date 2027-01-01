@@ -7,6 +7,12 @@
 Alice is Bob's parent and Bob is Carol's. Who is a grandparent of whom,
 and who has which parent, when the data only states `parentOf`?
 
+## Intuitive answer
+
+Alice is Carol's grandparent, Bob has Alice as a parent and Carol has Bob. A link is a road you can use in two ways.
+Follow two of them, one after the other, and you are at a grandchild. Follow one backwards, and you go from child to
+parent.
+
 ## Historical background
 
 SPARQL 1.1 added property paths in 2013, so a pattern can follow several

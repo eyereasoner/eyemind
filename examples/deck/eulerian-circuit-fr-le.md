@@ -8,6 +8,12 @@
 
 Quels graphes admettent un parcours fermé qui emprunte chaque arête une fois ?
 
+## Réponse intuitive
+
+Seulement le premier. Chaque fois qu’on passe par un point, il faut une arête pour entrer et une pour sortir. Chaque
+point a donc besoin d’un nombre pair d’arêtes. La chaîne a des bouts libres, et on y reste coincé. Les deux triangles
+sont bons chacun de leur côté, mais aucun chemin ne mène de l’un à l’autre.
+
 ## Contexte historique
 
 Euler a étudié les parcours des ponts de Königsberg. Le degré d’un sommet compte les arêtes incidentes. [Leonhard Euler (1741)](https://scholarlycommons.pacific.edu/euler-works/53/)

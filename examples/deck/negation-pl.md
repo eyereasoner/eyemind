@@ -10,6 +10,12 @@ Milo, Luna and Rex are players, and Luna is tired. A tired player needs
 rest, and a player is ready when nothing says they need rest. Who is ready,
 and how many are?
 
+## Intuitive answer
+
+Milo and Rex, so two. Luna is tired and needs rest. Nobody is listed as "ready". You are ready when there is no reason
+to rest. So first find out who needs rest, all of them, and only then look who is left. In the other order you might
+send Luna onto the field.
+
 ## Historical background
 
 Negation as failure could already be implemented in Planner, but its

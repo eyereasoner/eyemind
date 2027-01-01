@@ -12,6 +12,13 @@ Where does an accepted claim belong when its source is a named graph?
 
 ---
 
+## Intuitive answer
+
+In that same graph. If a claim stands in the notebook of one source and we accept it, we write it in that notebook
+too. So it becomes a fact *according to that source*, and not a fact for everybody.
+
+---
+
 ## Historical background
 
 A name for a graph came before a compact name for a statement. Jeremy

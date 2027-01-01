@@ -8,6 +8,12 @@
 
 Welke van de drie grafen hebben een gesloten wandeling die elke kant één keer gebruikt?
 
+## Intuïtief antwoord
+
+Alleen de eerste. Telkens als je door een punt komt, gebruik je één kant om binnen te komen en één om weg te gaan. Elk
+punt heeft dus een even aantal kanten nodig. De keten heeft losse eindjes, en daar loop je vast. De twee driehoeken
+zijn elk in orde, maar er is geen weg van de ene naar de andere.
+
 ## Historische achtergrond
 
 Euler onderzocht welke wandelingen mogelijk waren over de bruggen van Koningsbergen. De graad van een knoop telt hoeveel kanten daar samenkomen. [Leonhard Euler (1741)](https://scholarlycommons.pacific.edu/euler-works/53/)

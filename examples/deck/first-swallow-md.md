@@ -9,6 +9,12 @@
 Three people write down when they see a swallow. When did the first one arrive, who
 saw it, and how long did the swallows stay?
 
+## Intuitive answer
+
+In 2026 Ada saw the first one, on 3 April, and the swallows stayed 178 days. The year before it was Bo, on 9 April.
+Lay the three lists side by side and look for the earliest date and the latest one. The time in between is the stay.
+One more observer could still find an earlier one, so you need all the lists.
+
 ## Historical background
 
 In 1736 Robert Marsham began to note the first signs of the year on an

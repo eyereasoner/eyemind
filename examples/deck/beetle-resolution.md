@@ -6,6 +6,12 @@
 
 How does ruling out beauty settle two successive choices?
 
+## Intuitive answer
+
+By crossing things out, as a detective does. The car is not beautiful. Blue cars are, so it is not blue, and then it
+must be green. A green car is nice or pretty. Pretty cars are beautiful too, so it is not pretty, and then it must be
+nice. One "no" settles both choices.
+
 ## Historical background
 
 The resolution principle described by Robinson in 1965 also works

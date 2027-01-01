@@ -12,6 +12,12 @@ gas mark that nobody described. When a unit is not in QUDT, or not under the
 name the data uses, can eyemind still normalize the readings with the unit
 descriptions the data itself gives?
 
+## Intuitive answer
+
+Yes, as long as the data explains its own words. "local-degF is just Fahrenheit" is enough. For Réaumur the data says
+how large a degree is and where the scale begins. Nobody explained the gas mark, and eyemind does not guess: it says
+that it does not know that unit.
+
 ## Historical background
 
 Before the modern SI, thermometer makers used several scales. Daniel Gabriel

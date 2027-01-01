@@ -13,6 +13,14 @@ deterministically and use the same names in later inferences?
 
 ---
 
+## Intuitive answer
+
+Yes. The name is made from the person: "the mother of Ann", put through a recipe that always gives the same result. So
+every rule that speaks about Ann's mother arrives at the same name, and Bob's mother gets another one. We still know
+nothing more about her than that she exists.
+
+---
+
 ## Historical background
 
 Thoralf Skolem published an influential proof about first-order logic in

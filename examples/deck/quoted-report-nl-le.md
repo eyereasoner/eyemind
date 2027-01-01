@@ -11,6 +11,12 @@
 Twee rapporten vermelden elk een andere loopscore voor Milan. Welk rapport
 vermeldt 4? Welke score is als meting geregistreerd?
 
+## Intuïtief antwoord
+
+Het oorspronkelijke rapport vermeldt 4, en gemeten is 6. Een rapport is een zin tussen aanhalingstekens. Je kunt lezen
+wat er staat zonder het te geloven. Kijk dus binnen het citaat voor wie wat beweert, en erbuiten voor wat
+geregistreerd is.
+
 ## Historische achtergrond
 
 Het dubbele aanhalingsteken begon in de kantlijn. In vijftiende-eeuwse

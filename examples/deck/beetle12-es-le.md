@@ -8,6 +8,12 @@
 
 ¿Es bello el Escarabajo si la rama verde se subdivide varias veces?
 
+## Respuesta intuitiva
+
+Sí. Imagine un camino que se bifurca una y otra vez. El azul lleva enseguida a «bello». El lado verde se divide tres
+veces y acaba en ocho sitios, y todos se llaman «bello». Gire donde gire, llega allí. Así que no hace falta conocer el
+camino para conocer el final.
+
 ## Contexto histórico
 
 Gentzen describió cómo deducir una conclusión de una disyunción mediante una prueba en cada caso. [Gerhard Gentzen (1935)](https://geodesic.mathdoc.fr/item/MZ_1935__39_168546/)

@@ -8,6 +8,12 @@
 
 Quali proprietà ha il Maggiolino se un’automobile non può essere bella?
 
+## Risposta intuitiva
+
+È verde e simpatico, e non è carino. Cancellate le possibilità, come fa un detective. Qui le automobili non sono
+belle. Il blu lo renderebbe bello, quindi non è blu, e allora è verde. Uno verde è simpatico o carino. Anche carino lo
+renderebbe bello, quindi è simpatico.
+
 ## Contesto storico
 
 Gentzen descrisse come ricavare una conclusione da una disgiunzione provandola in ciascun caso. [Gerhard Gentzen (1935)](https://geodesic.mathdoc.fr/item/MZ_1935__39_168546/)

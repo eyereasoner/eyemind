@@ -10,6 +10,12 @@ Euler's totient phi(N) counts the integers from 1 through N that share no
 common factor with N. What are phi(36), phi(97) and phi(84), and what is
 phi(1) + phi(2) + ... + phi(30)?
 
+## Intuitive answer
+
+They are 12, 96 and 24, and the sum is 278. Two numbers share nothing when they can be divided by the same number only
+if that is 1. Go through the numbers below 36 and cross out every multiple of 2 and of 3. Twelve are left. For a prime
+such as 97 there is nothing to cross out but the number itself.
+
 ## Historical background
 
 Euclid gave the remainder algorithm for the greatest common divisor in

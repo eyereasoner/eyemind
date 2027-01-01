@@ -7,6 +7,11 @@
 Joe is described as "good cobbler", kept together as one ordered list. How
 can a rule read the trade out of that list, and classify Joe by it?
 
+## Intuitive answer
+
+By holding up a template: "good", and then a blank. "Good cobbler" fits, and the blank turns out to be cobbler. So the
+rule reads that Joe is a cobbler. The order matters, and that is why the two words stay together in one list.
+
 ## Historical background
 
 Peter Geach's 1956 essay "Good and Evil" used the dependence of "good" on

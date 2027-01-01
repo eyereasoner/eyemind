@@ -8,6 +8,13 @@
 
 Ein Dossier betrifft einen Baum im Postleitzahlgebiet 1012. Ein zweites Dossier liegt in 1019. Welchen Mindestabstand zur Grundstücksgrenze ergibt das Modell, und welche Angaben brauchen die Folgefragen?
 
+## Intuitive Antwort
+
+Ein Meter für den Baum in 1012 und zwei Meter für den in 1019. Das Gesetz verlangt zwei Meter, es sei denn, eine
+örtliche Regel sagt etwas anderes. Die örtliche Regel in diesem Beispiel gilt nur in 1012. Fragen Sie also zuerst, ob
+die besondere Regel gilt, und greifen Sie sonst auf die allgemeine zurück. Für die weiteren Fragen fehlt noch etwas,
+und jedes Dossier nennt das Erste davon.
+
 ## Historischer Hintergrund
 
 Die Niederlande erhielten 1838 ein eigenes Bürgerliches Gesetzbuch mit

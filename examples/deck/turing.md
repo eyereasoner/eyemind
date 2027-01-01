@@ -18,6 +18,14 @@ In binary, 101001 is 41, so the answer should be 42, written 101010.
 
 ---
 
+## Intuitive answer
+
+It is 101010, and yes, each move is there. You do the same when you add one to 999. Start at the right, turn each 1
+into a 0 and carry, until you meet a 0 that can become a 1. The machine can do no more than read a cell, write it and
+take a step, and that is enough.
+
+---
+
 ## Historical background
 
 Turing introduced his tape machines in a 1936 paper to make effective

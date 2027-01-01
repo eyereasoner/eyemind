@@ -8,6 +8,13 @@
 
 Quels graphes ont la propriété du diamant quand on leur ajoute les boucles réflexives ?
 
+## Réponse intuitive
+
+La bifurcation jointe et l’arc isolé, mais pas la bifurcation ouverte. Deux amis se séparent à un carrefour.
+Peuvent-ils se retrouver après un pas de plus chacun ? Avec une boucle, on a aussi le droit de rester sur place. Cela
+aide quand il n’y avait qu’un chemin, car celui qui est déjà là peut attendre. Cela n’aide pas quand deux chemins
+s’éloignent.
+
 ## Contexte historique
 
 Bezem a formalisé dans Isabelle la préservation de la propriété du diamant par fermeture réflexive. Ici, on vérifie trois graphes finis précis. [Marc Bezem, Isabelle](https://isabelle.in.tum.de/library/HOL/HOL-Examples/Coherent.html)

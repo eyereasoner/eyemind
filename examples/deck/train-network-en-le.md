@@ -8,6 +8,11 @@
 
 Which cities can you reach from Amsterdam? Can a trip return to Amsterdam?
 
+## Intuitive answer
+
+Brussels, Paris and Lyon, and yes, you can also return to Amsterdam. Follow the trains and tick off every city you
+visit. When no train leads to a new city, you are done. London has no tick, so you cannot get there.
+
 ## Historical background
 
 The first railway in the Netherlands opened in 1839 on the short stretch

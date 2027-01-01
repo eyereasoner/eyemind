@@ -7,6 +7,12 @@
 What are F(10), F(100) and F(300), exactly? And does Cassini's identity,
 F(n+1) F(n-1) − F(n)² = (−1)ⁿ, hold at n = 300?
 
+## Intuitive answer
+
+F(10) is 55, F(100) has 21 digits and F(300) has 63, and eyemind writes every one of them. The identity holds too.
+Each number is the sum of the two before it. Done carelessly, you calculate the same numbers over and over. eyemind
+writes each one down the first time and looks it up afterwards, so 300 steps are enough.
+
 ## Historical background
 
 Leonardo of Pisa included the rabbit population problem in *Liber Abaci*,

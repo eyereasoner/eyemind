@@ -8,6 +8,12 @@
 
 Hvilke tripler danner trekanter, og hvad er deres areal?
 
+## Intuitivt svar
+
+De fleste, og 3, 4, 5 har arealet 6. Tag tre pinde. Er de to korte tilsammen længere end den lange, danner de en
+trekant. Er de præcis lige så lange, ligger de fladt oven på den, og der er intet areal. Er de kortere, mødes de
+aldrig. Når det er en trekant, siger længderne alene, hvor stor den er.
+
 ## Historisk baggrund
 
 I Metrica I.8 beregner Heron arealet ud fra de tre sider. Hans trekant med siderne 7, 8 og 9 indgår også her. [Metrica I.8](https://geometor.github.io/heron/metrica/book_01/prop_08/)

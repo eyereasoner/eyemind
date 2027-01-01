@@ -18,6 +18,14 @@ Alice and Carol are editors, Bob is a viewer, and Carol is suspended.
 
 ---
 
+## Intuitive answer
+
+Alice may read and write, Bob may read, and Carol may do nothing. Look at the role first, and then at the list of
+suspended people. Carol has the right role, but her name is on that list. For Alice and Bob it is the *absence* of
+their name that counts, so the list has to be complete.
+
+---
+
 ## Historical background
 
 David Ferraiolo and Richard Kuhn presented role-based access control in

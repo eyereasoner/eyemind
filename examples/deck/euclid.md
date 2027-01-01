@@ -8,6 +8,13 @@ What are the greatest common divisor and the least common multiple of 1071
 and 462, of 35 and 64, and of 48 and 180? Which of these pairs are
 coprime, and what are 84/126, 1071/462, 17/51 and 10/7 in lowest terms?
 
+## Intuitive answer
+
+The divisors are 21, 1 and 12, so only 35 and 64 are coprime. Picture a floor of 1071 by 462, to be covered with the
+largest square tiles that fit. Cut off squares of 462 until a strip is left, and do the same with the strip. The last
+square that fits exactly is your tile: 21. Divide a fraction by this number above and below, and it is in lowest
+terms: 84/126 becomes 2/3.
+
 ## Historical background
 
 Book VII of Euclid's Elements, from about 300 BC, finds the greatest common

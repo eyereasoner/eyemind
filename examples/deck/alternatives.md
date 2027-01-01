@@ -22,6 +22,14 @@ Questions about choices come in different shapes:
 
 ---
 
+## Intuitive answer
+
+To the first: Brussels and Lille. To the second: yes, because the train goes, and one is enough. To the third:
+Brussels, the first one it finds. It is the difference between asking for the whole menu, asking whether there is
+anything to eat, and saying "just bring me something".
+
+---
+
 ## Historical background
 
 Prolog was created around 1972 by Alain Colmerauer with Philippe Roussel in

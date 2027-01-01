@@ -8,6 +8,12 @@ A submission qualifies if it meets at least three of five checklist
 criteria. Some records also contain criteria outside the checklist. Which
 submissions qualify, and how many checklist criteria does each one meet?
 
+## Intuitive answer
+
+The sample qualifies with 3 and the complete submission with 5. The near miss has 2, and the empty one has 0. Take the
+checklist and count the ticks. Only what is on the list counts, so the extra criteria of the sample are nice but give
+no points.
+
 ## Historical background
 
 Warren McCulloch and Walter Pitts proposed the artificial neuron in their

@@ -8,6 +8,12 @@
 
 Vilken av de fyra balkarna överskrider gränsen för böjspänning?
 
+## Intuitivt svar
+
+Den överlastade, med 22500 kPa. Lägg en linjal över ett glapp och tryck. Platt böjer den sig lätt, på högkant nästan
+inte alls. Höjden räknas dubbelt. Dubbel last ger dubbel spänning, och därför går den överlastade balken över gränsen.
+Den högre, med 5000, ligger långt under.
+
 ## Historisk bakgrund
 
 Euler och Bernoullis balkteori knyter böjningen till lasten och balkens geometri. Här bär en fritt upplagd balk en punktlast i mitten. [Euler–Bernoulli](https://en.wikipedia.org/wiki/Euler%E2%80%93Bernoulli_beam_theory)

@@ -6,6 +6,12 @@
 
 May the store scanner use the shared insight, and what should it display?
 
+## Intuitive answer
+
+Yes, for help with shopping. It should show that the Classic Tea Biscuits are high in sugar, and suggest the low-sugar
+ones in aisle 7. The scanner first checks the note it received: is it meant for this purpose, and is it still valid?
+Then it compares the sugar of the product with the limit, and looks for one with less.
+
 ## Historical background
 
 Ruben Verborgh’s 2025 Delfour scenario uses a scoped shopping insight derived on the customer’s device. The example models a scanner that uses the insight to display sugar content and suggest a substitute. [Inside the Insight Economy](https://ruben.verborgh.org/blog/2025/08/12/inside-the-insight-economy/)

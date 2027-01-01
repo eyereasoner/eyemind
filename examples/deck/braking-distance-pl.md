@@ -11,6 +11,12 @@ constant friction and no air resistance. In four scenarios, at city speed
 (13.9 m/s) on dry, wet and icy roads and at highway speed (27.8 m/s) with a
 short gap, is the gap ahead long enough to stop?
 
+## Intuitive answer
+
+In the city on a dry and on a wet road it is. On ice and on the highway it is not. First you drive on for a second
+before your foot is on the brake. Then the braking begins. Twice the speed takes four times as long a way to stop, and
+on ice the tyres have hardly any grip. Add the two and lay the sum next to the gap.
+
 ## Historical background
 
 The first edition of the UK Highway Code was published on 14 April 1931,

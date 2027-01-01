@@ -12,6 +12,13 @@ Een drie-bits teller start in `000`. Welke toestanden doorloopt hij bij
 negen hoge kloksignalen, en welke bij de reeks `1, 0, 1, 0, 1`? Verandert
 elke stap precies één bit, ook bij de overgang terug naar het begin?
 
+## Intuïtief antwoord
+
+Hij gaat langs 001, 011, 010, 110, 111, 101, 100 en terug naar 000, en dan weer 001. Ja, elke stap verandert precies
+één bit, ook de laatste. Denk aan drie lichtschakelaars waarvan je er telkens maar één mag omzetten. Zo zijn er nooit
+twee tegelijk halverwege, en leest niemand een verkeerd getal. Is de klok laag, dan blijft iedereen van de schakelaars
+af, en blijft de stand gelijk.
+
 ## Historische achtergrond
 
 Het octrooi van Frank Gray uit 1953 over pulscodecommunicatie beschrijft de

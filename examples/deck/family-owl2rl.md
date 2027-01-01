@@ -12,6 +12,12 @@ Charlie are different individuals.
 
 Which relationships follow, and which assertions conflict?
 
+## Intuitive answer
+
+Charles and Charlie must be one and the same, and the data says that they are not. That is the conflict. You can have
+only one father, so two names for him must point at the same man. If nobody had said that they differ, there would be
+no problem: one man can have two names. Before it stops, eyemind also finds Alice's grandparents.
+
 ## Historical background
 
 Not every ontology can be handled by rules alone. When W3C published OWL 2

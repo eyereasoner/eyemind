@@ -8,6 +8,12 @@
 
 Czy z biletem całodziennym Alex dotrze do wystawy każdą trasą?
 
+## Intuicyjna odpowiedź
+
+Tak, dopóki wszystkie drzwi są otwarte. Rozumuj wstecz od wystawy. Z każdej z trzech sal na końcu można wejść.
+Dziedziniec i galeria prowadzą tylko do tych sal, więc też są dobre. Wtedy dobre jest i wejście, gdziekolwiek się
+skręci. Zamknij jedne drzwi, a pewności już nie ma: może się uda, ale nikt tego nie obiecuje.
+
 ## Tło historyczne
 
 Gentzen sformalizował dowód przez rozpatrywanie przypadków. Tutaj dostęp jest zapewniony, jeśli każda gałąź trasy prowadzi na wystawę. [Gerhard Gentzen (1935)](https://geodesic.mathdoc.fr/item/MZ_1935__39_168546/)

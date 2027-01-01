@@ -11,6 +11,12 @@ comes with a signature, and with the purpose it may be used for. The branch has 
 signature. Head office has one, and says that it checked. Who gets in, and can
 Mallory simply claim that a message was checked?
 
+## Intuitive answer
+
+Alice and Carol get in, and no, Mallory cannot. The branch cannot check the partner's signature itself, but it trusts
+head office, and head office *signed* that it did. The report also names exactly which message it is about. If Mallory
+writes "this was checked", it is only Mallory who says so.
+
 ## Historical background
 
 In 1991 Butler Lampson, Martín Abadi, Michael Burrows and Edward Wobber published

@@ -18,6 +18,15 @@ of eight people are citizens under these two subsections?
 
 ---
 
+## Intuitive answer
+
+Anna, Ben and Eve. Citizenship is handed on, like a torch. Farid was settled, so Anna is a citizen, and so her son Ben
+is one too. Eve was found as a baby, and nobody has shown that the conditions fail, so she gets the benefit of the
+doubt. For Finn somebody has. The others miss something: born too early, born abroad, or a parent who settled too
+late.
+
+---
+
 ## Historical background
 
 The British Nationality Act 1981 came into force on 1 January 1983. Sergot,

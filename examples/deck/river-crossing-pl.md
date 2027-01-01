@@ -10,6 +10,12 @@ A farmer must take a wolf, a goat and a cabbage across a river in a boat that
 holds the farmer and at most one of them. The wolf must never be left alone
 with the goat, nor the goat with the cabbage. What are the shortest plans?
 
+## Intuitive answer
+
+There are two, of seven crossings each. The goat is the trouble, because it can stay with neither the wolf nor the
+cabbage. So it goes first. The trick is to bring it *back* once, when the next one arrives. Whether that is the wolf
+or the cabbage makes no difference, and hence two plans.
+
 ## Historical background
 
 The wolf, goat and cabbage appear in problem 18 of the medieval collection

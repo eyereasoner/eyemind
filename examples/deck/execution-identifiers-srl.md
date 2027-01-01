@@ -12,6 +12,14 @@ Do two orders share a recording time while keeping separate identifiers?
 
 ---
 
+## Intuitive answer
+
+Yes. The clock is read once, at the start, so both orders get the same time. For the identifiers the dice are rolled
+again each time, so each order gets its own. To be able to repeat the run exactly, eyemind notes down the time and how
+the dice were started.
+
+---
+
 ## Historical background
 
 RFC 4122 documented UUID formats in 2005. SPARQL 1.1 later provided functions

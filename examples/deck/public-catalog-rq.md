@@ -14,6 +14,14 @@ URL of its online copy.
 
 ---
 
+## Intuitive answer
+
+Two items qualify, the harbor map and the dockside interview, and only the map gets a link. Think of a card to be
+filled in for each public item. The title is always there. The web address is filled in if there is one, and otherwise
+that line is left out. A missing address is no reason to drop the card.
+
+---
+
 ## Historical background
 
 The first SPARQL Query Language Recommendation in 2008 included CONSTRUCT, a

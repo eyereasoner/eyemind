@@ -8,6 +8,13 @@
 
 Comment la distribution évolue-t-elle en trois étapes ? Que se passe-t-il si une ligne ne totalise que 99 pour cent ?
 
+## Réponse intuitive
+
+Alpha passe de 60 à environ 47 pour cent, bêta de 30 à 35 et gamma de 10 à 17. Pensez à trois réservoirs d’eau reliés
+par des tuyaux. À chaque étape, une part fixe de chaque réservoir coule vers les autres. Le tout reste à 100 pour
+cent. Si une ligne ne fait que 99, il y a une fuite quelque part. Le plan n’est pas bon, et eyemind ne calcule pas
+plus loin.
+
 ## Contexte historique
 
 En 1913, Markov a étudié la dépendance entre lettres successives dans Eugène Onéguine. Dans cette chaîne, les probabilités de la prochaine étape dépendent de l’état courant. [Andrei Markov (1913)](https://doi.org/10.1017/s0269889706001074)

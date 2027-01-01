@@ -8,6 +8,12 @@
 
 Hvilken rapport giver Milan gangscoren 4? Hvilken score blev registreret?
 
+## Intuitivt svar
+
+Den oprindelige rapport angiver 4, og den registrerede score er 6. En rapport er en sætning i anførselstegn. Man kan
+læse, hvad den siger, uden at tro på den. Se altså inde i citatet for at finde ud af, hvem der påstår hvad, og uden
+for det for at se, hvad der blev registreret.
+
 ## Historisk baggrund
 
 Det dobbelte citationstegn begyndte i margenen. I håndskrifter fra

@@ -8,6 +8,12 @@
 
 ¿Cuál de las cuatro vigas supera el límite de tensión de flexión?
 
+## Respuesta intuitiva
+
+La viga sobrecargada, con 22500 kPa. Ponga una regla sobre un hueco y apriete. Tumbada se dobla con facilidad; de
+canto, casi nada. La altura cuenta doble. El doble de carga da el doble de tensión, y por eso la viga sobrecargada
+pasa del límite. La más alta, con 5000, queda muy por debajo.
+
 ## Contexto histórico
 
 La teoría de Euler y Bernoulli relaciona la flexión con la carga y la geometría de la viga. El ejemplo usa una viga simplemente apoyada con una carga puntual centrada. [Euler–Bernoulli](https://en.wikipedia.org/wiki/Euler%E2%80%93Bernoulli_beam_theory)

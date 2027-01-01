@@ -8,6 +8,11 @@
 
 W którym grafie zapisano każdy wynik chodu Milana?
 
+## Intuicyjna odpowiedź
+
+Wynik 4 jest w pierwotnym raporcie, a 6 w poprawce. Każdy graf to teczka z nazwą. eyemind czyta wynik *i* nazwę
+teczki, w której leżał. Te dwie liczby nie kłócą się więc ze sobą: to jest to, co mówią dwa dokumenty.
+
 ## Tło historyczne
 
 W3C opublikowało TriG jako rekomendację w 2014 roku. W tym zbiorze danych RDF każdy raport nadaje nazwę swojemu grafowi. [W3C TriG (2014)](https://www.w3.org/TR/2014/REC-trig-20140225/)

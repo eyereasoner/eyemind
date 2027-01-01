@@ -29,6 +29,14 @@ The weights and values are illustrative scores, not real measurements.
 
 ---
 
+## Intuitive answer
+
+The atlas, battery, camera, medkit and sensor. They weigh exactly 15 and are worth 40. Each item goes in or stays out,
+so eight items make 256 packs. Throw out those that are too heavy, and 113 are left. The best of these is the best
+there is. The laptop looks tempting, but the battery and the camera weigh as much as it does and are worth more.
+
+---
+
 ## Historical background
 
 Work on packing a knapsack goes back to 1897. In 1957 George Dantzig

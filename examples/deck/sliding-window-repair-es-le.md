@@ -8,6 +8,12 @@
 
 ¿Qué mensajes entran o salen de la ventana y cuándo se resuelve el estado de la puerta?
 
+## Respuesta intuitiva
+
+Entran los mensajes 5 y 6, salen el 2 y el 3, y desde el 5 la puerta está cerrada. La ventana muestra tres mensajes.
+Cuando llega uno nuevo, sale el más antiguo. Si se contradicen, gana el de mayor prioridad. Si empatan, como en el 4,
+el sistema no adivina. Dice que todavía no lo sabe.
+
 ## Contexto histórico
 
 Hacia 2003 aparecieron sistemas como Aurora, que responden preguntas sobre

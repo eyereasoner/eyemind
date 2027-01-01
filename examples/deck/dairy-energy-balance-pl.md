@@ -12,6 +12,12 @@ body weight and milk 3.2 MJ per kg. Does each ration cover the cow's needs,
 and how much milk could it support after maintenance? A balance from −10
 through 10 MJ/day counts as near balance.
 
+## Intuitive answer
+
+For two of the four it does not quite, and one of these is far short: the cow in early lactation lacks 43.5 MJ a day.
+Think of a household budget. The feed is the income, staying alive is the rent, and milk is what you spend the rest
+on. She gives 40 kg, while her ration pays for 26. The other shortage is so small that it counts as balanced.
+
 ## Historical background
 
 Calorimetry research at the USDA's Energy Metabolism Unit in Beltsville,

@@ -8,6 +8,12 @@
 
 Quelle tolérance autour de deux secondes respecte un pendule de 100 cm aux petites oscillations ?
 
+## Réponse intuitive
+
+Celle d’un centième de seconde, oui ; celle d’un millième, non. Le pendule est à environ six millièmes du but.
+Transformez d’abord 100 centimètres en 1 mètre, car la formule veut des mètres. Mettez-y ensuite la longueur et la
+pesanteur. Que ce soit « assez bon » dépend de votre sévérité, et non du pendule.
+
 ## Contexte historique
 
 Dans Horologium Oscillatorium (1673), Christiaan Huygens présente son horloge à pendule pour les observations astronomiques. Il étudie une trajectoire cycloïdale pour obtenir des périodes égales à différentes amplitudes.

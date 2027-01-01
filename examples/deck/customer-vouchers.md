@@ -8,6 +8,11 @@ A shop gives every customer who spent at least 10 and is not blocked a
 voucher of their own. Ada bought a book for 12 and a pen for 3; Bea, who is
 blocked, bought a map for 7. Who gets a voucher, and for what total?
 
+## Intuitive answer
+
+Ada, for a total of 15. Add up what each customer spent: 12 and 3 for Ada, 7 for Bea. Ada is above 10 and nobody
+blocked her. Bea misses on both counts. The voucher is made for Ada and her total, so it is hers alone.
+
 ## Historical background
 
 Skolem normal form, named after the Norwegian mathematician Thoralf Skolem,

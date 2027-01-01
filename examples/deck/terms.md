@@ -21,6 +21,14 @@ what does it conclude about the quoted graph?**
 
 ---
 
+## Intuitive answer
+
+Yes. Everything is made of the same building blocks: a name, a text with its language, a statement, and even a whole
+group of statements between quotation marks. The rule looks inside the quotation and finds the statement there. It
+reports that it found it, and does not say that it is true.
+
+---
+
 ## Historical background
 
 The RDF Recommendation of 1999 could describe the web with three-part

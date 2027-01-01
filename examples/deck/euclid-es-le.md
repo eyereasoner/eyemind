@@ -8,6 +8,13 @@
 
 ¿Cuál es el máximo común divisor de 1071 y 462? ¿Cómo se simplifica 84/126?
 
+## Respuesta intuitiva
+
+El divisor es 21, y 84/126 se convierte en 2/3. Imagine un suelo de 1071 por 462 que quiere cubrir con las baldosas
+cuadradas más grandes posibles. Quite cuadrados de 462 hasta que quede una tira, y haga lo mismo con la tira. El
+último cuadrado que encaja justo es su baldosa: 21. Divida una fracción arriba y abajo por un número así, y queda lo
+más simple posible.
+
 ## Contexto histórico
 
 En el libro VII de los Elementos, Euclides halla la mayor medida común mediante restas sucesivas. El ejemplo usa el resto de la división para agrupar esas restas. [Elements VII.2](https://mathcs.clarku.edu/~djoyce/elements/bookVII/propVII2.html)

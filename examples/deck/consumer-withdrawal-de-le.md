@@ -8,6 +8,13 @@
 
 Nach der EU-Verbraucherrechterichtlinie kann widerrufen, wer im Fernabsatz kauft, binnen 14 Tagen ohne Angabe von Gründen. Ein Onlineshop erhält sieben Widerrufe. Wann endet jede Frist, welche Widerrufe zählen, welche Bestellungen haben kein Widerrufsrecht, und was muss der Shop bis wann erstatten?
 
+## Intuitive Antwort
+
+Drei Widerrufe zählen, die Jacke kommt zwei Tage zu spät, und bei drei Bestellungen gibt es kein Widerrufsrecht.
+Denken Sie an eine Eieruhr von 14 Tagen. Bei Waren läuft sie ab der Ankunft. Bei der Kaffeemaschine lief sie länger,
+weil der Shop erst im April über das Recht informierte. Einen gravierten Ring, eine geöffnete Gesichtscreme und eine
+fertige Reparatur kann man nicht noch einmal verkaufen. Dort beginnt die Uhr also nie.
+
 ## Historischer Hintergrund
 
 Die Richtlinie von 2011 fasste die Regeln für Fernabsatz und außerhalb von Geschäftsräumen geschlossene Verträge in einem Rechtsakt zusammen und hob die Richtlinien 97/7/EG und 85/577/EWG auf. Ihre Widerrufsregelung liefert die Fristen, Ausnahmen und Erstattungspflichten des Beispiels. [Directive 2011/83/EU](https://eur-lex.europa.eu/eli/dir/2011/83/oj)

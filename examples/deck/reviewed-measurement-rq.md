@@ -13,6 +13,14 @@ them. Is there an accepted review of a recorded north-station temperature?
 
 ---
 
+## Intuitive answer
+
+Yes, the one of 18 °C. A review says "this reading is fine", and it quotes the reading. But whoever quotes something
+does not prove that it was ever measured. So look for a reading that is in the log *and* is quoted by an accepted
+review. The review of 19 °C quotes a reading that the log does not have.
+
+---
+
 ## Historical background
 
 The first record of an editor having papers judged before publication dates

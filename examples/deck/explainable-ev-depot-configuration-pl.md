@@ -10,6 +10,12 @@ A depot has 60 kW of site power, needs charging at 22 kW, and has a ccs2
 connector and a three-phase supply. Which charger from a catalog of four
 should it buy, why do the others not fit, and what would make one fit?
 
+## Intuitive answer
+
+The fleet22. Hold each charger against the depot and write down what gets in the way. One has the wrong plug, one asks
+more power than the site has, and one is too slow. With nothing in the way, it fits. The list also says what would
+help: 20 kW more for the rapid50, while more power does nothing for a slow charger.
+
 ## Historical background
 
 Configuring equipment from a catalog against a customer's requirements is a

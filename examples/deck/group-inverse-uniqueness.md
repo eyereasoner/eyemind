@@ -28,6 +28,14 @@ equal.
 
 ---
 
+## Intuitive answer
+
+Yes, they are the same. Suppose i and j both undo x. Look at i · x · j. Take the first two together: i undoes x, and j
+is left. Take the last two together: j undoes x, and i is left. It is the same product, and brackets do not matter. So
+i and j must be equal.
+
+---
+
 ## Historical background
 
 Arthur Cayley's 1854 paper on groups was an early attempt to state the laws of

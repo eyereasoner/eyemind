@@ -18,6 +18,14 @@ which reports support each review?
 
 ---
 
+## Intuitive answer
+
+It goes from "first support" to "mixed" and then to "support that was repeated". A judgement belongs to a date. In
+March you could not know about the correction of April. So each review looks only at what was there at the time. The
+correction takes the place of the old report, but it does not erase it. You can still see why people doubted in March.
+
+---
+
 ## Historical background
 
 The term replication crisis was coined in the early 2010s, as researchers

@@ -17,6 +17,14 @@ A consent written in one record must not count for another.
 
 ---
 
+## Intuitive answer
+
+Alice gave consent in the approved record, and Bob needs review in the incomplete one. Treat the records as two closed
+folders. Open one, look for an editor, and look for consent *in that same folder*. What the other folder says does not
+count.
+
+---
+
 ## Historical background
 
 The word *audit* comes from the Latin *audire*, to hear. In medieval Britain

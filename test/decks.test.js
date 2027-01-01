@@ -46,16 +46,16 @@ const answers = (name) => output(name).map((term) => write(term));
 
 // A deck for a localized LE program uses its language for the section titles.
 const HEADINGS = {
-  en: ['The question', 'Historical background', 'What we tell eyemind', 'What eyemind concludes', 'What the proof establishes', 'Try it'],
-  nl: ['De vraag', 'Historische achtergrond', 'Wat we eyemind vertellen', 'Wat eyemind besluit', 'Wat het bewijs vaststelt', 'Probeer het'],
-  pt: ['A pergunta', 'Contexto histórico', 'O que dizemos ao eyemind', 'O que o eyemind conclui', 'O que a prova estabelece', 'Experimente'],
-  es: ['La pregunta', 'Contexto histórico', 'Qué le decimos a eyemind', 'Qué concluye eyemind', 'Qué establece la prueba', 'Pruébalo'],
-  fr: ['La question', 'Contexte historique', 'Ce que nous indiquons à eyemind', 'Ce qu’eyemind conclut', 'Ce que la preuve établit', 'Essayez'],
-  it: ['La domanda', 'Contesto storico', 'Che cosa diciamo a eyemind', 'Che cosa conclude eyemind', 'Che cosa stabilisce la prova', 'Provalo'],
-  de: ['Die Frage', 'Historischer Hintergrund', 'Was wir eyemind mitteilen', 'Was eyemind folgert', 'Was der Beweis zeigt', 'Ausprobieren'],
-  sv: ['Frågan', 'Historisk bakgrund', 'Vad vi berättar för eyemind', 'Vad eyemind drar för slutsats', 'Vad beviset visar', 'Prova själv'],
-  da: ['Spørgsmålet', 'Historisk baggrund', 'Hvad vi fortæller eyemind', 'Hvad eyemind konkluderer', 'Hvad beviset viser', 'Prøv selv'],
-  pl: ['Pytanie', 'Tło historyczne', 'Co mówimy eyemind', 'Co wnioskuje eyemind', 'Co ustala dowód', 'Wypróbuj'],
+  en: ['The question', 'Intuitive answer', 'Historical background', 'What we tell eyemind', 'What eyemind concludes', 'What the proof establishes', 'Try it'],
+  nl: ['De vraag', 'Intuïtief antwoord', 'Historische achtergrond', 'Wat we eyemind vertellen', 'Wat eyemind besluit', 'Wat het bewijs vaststelt', 'Probeer het'],
+  pt: ['A pergunta', 'Resposta intuitiva', 'Contexto histórico', 'O que dizemos ao eyemind', 'O que o eyemind conclui', 'O que a prova estabelece', 'Experimente'],
+  es: ['La pregunta', 'Respuesta intuitiva', 'Contexto histórico', 'Qué le decimos a eyemind', 'Qué concluye eyemind', 'Qué establece la prueba', 'Pruébalo'],
+  fr: ['La question', 'Réponse intuitive', 'Contexte historique', 'Ce que nous indiquons à eyemind', 'Ce qu’eyemind conclut', 'Ce que la preuve établit', 'Essayez'],
+  it: ['La domanda', 'Risposta intuitiva', 'Contesto storico', 'Che cosa diciamo a eyemind', 'Che cosa conclude eyemind', 'Che cosa stabilisce la prova', 'Provalo'],
+  de: ['Die Frage', 'Intuitive Antwort', 'Historischer Hintergrund', 'Was wir eyemind mitteilen', 'Was eyemind folgert', 'Was der Beweis zeigt', 'Ausprobieren'],
+  sv: ['Frågan', 'Intuitivt svar', 'Historisk bakgrund', 'Vad vi berättar för eyemind', 'Vad eyemind drar för slutsats', 'Vad beviset visar', 'Prova själv'],
+  da: ['Spørgsmålet', 'Intuitivt svar', 'Historisk baggrund', 'Hvad vi fortæller eyemind', 'Hvad eyemind konkluderer', 'Hvad beviset viser', 'Prøv selv'],
+  pl: ['Pytanie', 'Intuicyjna odpowiedź', 'Tło historyczne', 'Co mówimy eyemind', 'Co wnioskuje eyemind', 'Co ustala dowód', 'Wypróbuj'],
 };
 const headingsFor = (heading) => Object.values(HEADINGS).map((headings) => headings[HEADINGS.en.indexOf(heading)]).filter(Boolean);
 const languageOf = (entry) => {
@@ -276,7 +276,8 @@ export const tests = {
     assert.throws(() => checkSnippets('symbolic-derivative', ["derivative('square', sub(…, …))"]), /symbolic-derivative/);
   },
 
-  'every deck tells its historical background, with sources, right after its question'() {
+  'every deck gives an intuitive answer right after its question, and then its historical background, with sources'() {
+    const unanswered = [];
     const missing = [];
     const unsourced = [];
     for (const entry of MANIFEST) {
@@ -285,18 +286,21 @@ export const tests = {
       const headings = [...text.matchAll(/^## (.+)$/gm)];
       const language = languageOf(entry);
       if (language !== 'en') {
-        const titles = HEADINGS[language].filter((_, index) => index !== 4 || artifactKinds(entry).includes('proof'));
+        const titles = HEADINGS[language].filter((_, index) => index !== 5 || artifactKinds(entry).includes('proof'));
         for (const title of titles) assert.ok(headings.some((m) => m[1] === title), `${name}: missing ${title}`);
       }
-      const at = headings.findIndex((match) => match[1] === HEADINGS[language][1]);
-      if (at !== 1) {
+      const at = headings.findIndex((match) => match[1] === HEADINGS[language][2]);
+      const answer = text.slice(headings[1].index + headings[1][0].length, headings[2].index).replace(/^---$/gm, '').trim();
+      if (headings[1][1] !== HEADINGS[language][1] || !answer) unanswered.push(name);
+      if (at !== 2) {
         missing.push(name);
         continue;
       }
       const section = text.slice(headings[at].index, headings[at + 1]?.index ?? text.length);
       if (!/\]\(https?:\/\/[^)]+\)/.test(section)) unsourced.push(name);
     }
-    assert.deepEqual(missing, [], 'decks without a historical background section right after their question');
+    assert.deepEqual(unanswered, [], 'decks without an intuitive answer right after their question');
+    assert.deepEqual(missing, [], 'decks without a historical background section right after their intuitive answer');
     assert.deepEqual(unsourced, [], 'decks whose historical background links no source');
   },
 

@@ -15,6 +15,13 @@ measurement. Which hours are above the hourly limit value of 200 µg/m³, how
 often does that happen per station, what is the highest hourly value, and
 does a missing measurement coincide with maintenance?
 
+## Intuitive answer
+
+Stationsplein and Havenkade are each above the limit twice, and Parkweg never. The highest value is 231, at
+Stationsplein. Go along the row of hours and hold each value next to 200. An empty place is not a zero. It means that
+we do not know. So for each gap the next question is why: at Stationsplein there was maintenance, and at Parkweg
+nobody knows.
+
 ## Historical background
 
 Directive 2008/50/EC sets an hourly limit value of 200 µg/m³ for nitrogen

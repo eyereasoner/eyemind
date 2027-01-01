@@ -8,6 +8,12 @@
 
 Sócrates es un ser humano, y la clase de los humanos es una subclase de los mortales. ¿A qué clases pertenece Sócrates? Las versiones en Logic Script, Notation3 y SPARQL RL hacen la misma pregunta con la misma estructura: una regla general sigue la jerarquía de clases.
 
+## Respuesta intuitiva
+
+A los humanos, como está escrito, y también a los mortales. Piense en una caja dentro de otra mayor: lo que está en la
+pequeña está también en la grande. Sócrates está en la caja de los humanos, y esa caja está en la de los mortales. Una
+sola frase lo dice para cualquier cosa y para dos cajas cualesquiera.
+
 ## Contexto histórico
 
 Aristóteles sistematizó el estudio de los silogismos. El ejemplo de Sócrates aplica una regla general a una persona. [Aristóteles](https://plato.stanford.edu/entries/aristotle-logic/)

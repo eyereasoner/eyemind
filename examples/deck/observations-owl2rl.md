@@ -22,6 +22,14 @@ Colpaert's [rdfjs-inference-engine](https://github.com/pietercolpaert/rdfjs-infe
 
 ---
 
+## Intuitive answer
+
+For each message seven facts: which observation, which sensor, what it looked at, when, and the value. The ontology is
+a dictionary from the short words of the sensor to the words of SOSA. The contract is an order list: bring me these
+and nothing else. So what nobody ordered is not made at all. That saves work with every message.
+
+---
+
 ## Historical background
 
 The 2017 Semantic Sensor Network Recommendation introduced SOSA as a

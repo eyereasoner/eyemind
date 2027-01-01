@@ -12,6 +12,14 @@ Which quoted graph describes social links, and whom does each quoted graph menti
 
 ---
 
+## Intuitive answer
+
+Graph g1 does, and it mentions Alice, Bob and Carol. Graph g2 mentions Alice and tea. Each graph is a bundle of quoted
+sentences, threaded on a string. Follow the string, read each sentence, and note who is in it. When a sentence says
+"knows", the bundle is about social links.
+
+---
+
 ## Historical background
 
 In 1931 Kurt Gödel gave every formula of arithmetic a number, so that

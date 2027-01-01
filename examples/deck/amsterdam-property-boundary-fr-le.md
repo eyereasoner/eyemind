@@ -8,6 +8,13 @@
 
 Un dossier concerne un arbre de la zone postale 1012. Un second dossier se trouve en 1019. Quelle distance minimale à la limite de propriété le modèle donne-t-il, et quelles données faut-il pour les questions suivantes ?
 
+## Réponse intuitive
+
+Un mètre pour l’arbre en 1012 et deux mètres pour celui en 1019. La loi dit deux mètres, sauf si une règle locale en
+décide autrement. La règle locale de cet exemple ne vaut qu’en 1012. Demandez donc d’abord si la règle particulière
+s’applique, et sinon revenez à la règle générale. Pour la suite, il manque encore quelque chose, et chaque dossier
+nomme le premier élément.
+
 ## Contexte historique
 
 Les Pays-Bas ont reçu leur propre Code civil en 1838, sous une forte

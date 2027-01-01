@@ -8,6 +8,13 @@
 
 Vilken är den största gemensamma delaren för 1071 och 462? Hur förkortas 84/126?
 
+## Intuitivt svar
+
+Delaren är 21, och 84/126 blir 2/3. Tänk dig ett golv på 1071 gånger 462 som ska täckas med så stora kvadratiska
+plattor som möjligt. Ta bort kvadrater på 462 tills en remsa blir kvar, och gör likadant med remsan. Den sista
+kvadraten som passar precis är din platta: 21. Dela ett bråk uppe och nere med ett sådant tal, och det blir så enkelt
+som det kan bli.
+
 ## Historisk bakgrund
 
 I bok VII av Elementa använder Euklides upprepad subtraktion för att hitta det största gemensamma måttet. Här ersätts de upprepade subtraktionerna med resten vid heltalsdivision. [Elements VII.2](https://mathcs.clarku.edu/~djoyce/elements/bookVII/propVII2.html)

@@ -8,6 +8,12 @@
 
 Hvor stort er tillægget under indkomstgrænsen? Hvad sker der ved selve grænsen?
 
+## Intuitivt svar
+
+Man får det, der mangler op til grænsen, her 12345,68 eurocent, og præcis ved grænsen ingenting. Det er som at fylde
+et glas op til en streg: man hælder det i, der mangler. Er glasset allerede fyldt til stregen, er der ikke noget at
+hælde, og ansøgningen afvises. eyemind regner i hundrededele af en cent, så intet går tabt ved afrunding.
+
 ## Historisk baggrund
 
 Den nederlandske deltagelseslov fra 2015 giver mulighed for at supplere indkomsten op til et socialt minimum. Det fiktive eksempel viser beregningen med en fast grænse. [Participatiewet](https://nl.wikipedia.org/wiki/Participatiewet)

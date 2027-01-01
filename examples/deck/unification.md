@@ -26,6 +26,14 @@ each blank was filled?**
 
 ---
 
+## Intuitive answer
+
+The list splits in three ways, the pair fits the pattern, and the first item is `'a'` with the rest behind it. Hold
+the form against the filled-in copy and fill in each blank. A blank that occurs twice must get the same value both
+times. And when the blanks can be filled in several ways, eyemind gives them all.
+
+---
+
 ## Historical background
 
 J. Alan Robinson made unification a central operation in his 1965 presentation

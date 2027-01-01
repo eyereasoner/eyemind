@@ -8,6 +8,11 @@
 
 ¿En qué grafo se registró cada puntuación de marcha de Milan?
 
+## Respuesta intuitiva
+
+El 4 está en el informe original y el 6 en la corrección. Cada grafo es una carpeta con un nombre. eyemind lee la
+puntuación *y* el nombre de la carpeta donde estaba. Así los dos números no chocan: son lo que dicen dos documentos.
+
 ## Contexto histórico
 
 El W3C publicó TriG como recomendación en 2014. En este conjunto de datos RDF, cada informe da nombre a su grafo. [W3C TriG (2014)](https://www.w3.org/TR/2014/REC-trig-20140225/)

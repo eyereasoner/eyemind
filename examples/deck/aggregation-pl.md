@@ -11,6 +11,12 @@ scored 7, Luna 7 and Rex 10, and Luna's score is stated twice. How many
 players and team members are there, and what are the sum, the minimum and
 the maximum of the scores?
 
+## Intuitive answer
+
+Three players, three team members, a sum of 24, a minimum of 7 and a maximum of 10. Luna's score is written down
+twice, but saying something twice does not make it true twice. So it counts once. That Milo also has 7 is another
+fact, and it counts too.
+
 ## Historical background
 
 Edgar F. Codd first described the relational model in 1969. In it, the

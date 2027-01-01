@@ -20,6 +20,14 @@ clues follow (the first is simply "there are five houses"), such as:
 
 ---
 
+## Intuitive answer
+
+The Norwegian drinks water and the Japanese owns the zebra. Draw five empty houses and fill in the clues. Each clue
+leaves fewer places for the next. When two clues clash, go back and put one elsewhere. In the end there is only one
+way to fill the street.
+
+---
+
 ## Historical background
 
 This puzzle, often called *Einstein's riddle*, appeared in *Life International*

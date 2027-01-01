@@ -9,6 +9,12 @@
 A tiny program runs x = &object_a, z = &object_b, y = x, *y = z, q = *x and
 r = q. Which objects may each variable point to?
 
+## Intuitive answer
+
+The variables x and y may point to object_a, and z, q and r to object_b. Pointers are like notes with an address on
+them. Copying a note gives you the same address. y and x have the same address. So what is put there by way of y, you
+find again by way of x. Follow all notes until nothing new turns up.
+
 ## Historical background
 
 Lars Ole Andersen described inclusion-based points-to analysis for C in his

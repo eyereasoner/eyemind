@@ -8,6 +8,11 @@
 
 Hvilket bibliotekslån er forsinket 28. november 2026, og hvem får en påmindelse?
 
+## Intuitivt svar
+
+Lån 1 er forsinket, og Ann får påmindelsen. Et lån er forsinket, når datoen er passeret, og bogen ikke er kommet
+tilbage. Den anden bog er tilbage. Den tredje har stadig tid. Kun for Anns lån gælder begge dele.
+
 ## Historisk baggrund
 
 Robert Kowalski udviklede Logical English til at skrive læsbare regler. Her bruger reglerne udlånsdata i RDF. [Robert Kowalski](https://en.wikipedia.org/wiki/Robert_Kowalski)

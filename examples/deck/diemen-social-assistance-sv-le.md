@@ -12,6 +12,12 @@ En fiktiv ensamstående person på 35 år bor i Diemen. Ärendet hör till
 beteendekategori 2. Hur stora är sänkningen och bidraget i den här
 modellen?
 
+## Intuitivt svar
+
+Sänkningen är 30 procent under en månad: 327,51 € mindre, och 764,20 € blir kvar. Den nationella lagen säger att det
+ska bli en sänkning och överlåter storleken åt kommunen. Ta alltså först reda på vilken kommun det är, slå sedan upp
+kategorin i dess egen regel, och räkna först därefter. En annan kategori ger en annan procentsats på samma väg.
+
 ## Historisk bakgrund
 
 Den nederländska deltagandelagen (Participatiewet) fastställer i

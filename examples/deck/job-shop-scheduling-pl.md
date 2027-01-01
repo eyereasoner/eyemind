@@ -12,6 +12,12 @@ A machine handles one operation at a time, and an operation may start the
 moment another ends. With start times from 0 to 6, what is the earliest
 time all jobs can be finished, and which schedules reach it?
 
+## Intuitive answer
+
+At time 9, and 11 schedules reach it. The mill alone has 3 + 4 + 2 = 9 hours of work, so it can never be earlier. And
+it can be done in 9 if the mill never stands still. So look for the busiest machine: that one sets the pace, and the
+other work is fitted around it.
+
 ## Historical background
 
 In the job-shop problem each job is a sequence of operations, each needing a

@@ -11,6 +11,12 @@ minute, with a cell imbalance of 0.19 volts, and a current of 32 amperes
 through 0.015625 ohms against 12 watts of cooling. A redundant sensor reads
 76 degrees. What is the diagnosis, and what should be done?
 
+## Intuitive answer
+
+It is an early sign of thermal runaway, and the pack should be isolated and cooled. It is 18 degrees too hot, it makes
+16 watts of heat while only 12 can leave, and it warms up fast. It is a bath that fills faster than it drains. A
+second sensor says the same, so it is not just a broken thermometer.
+
 ## Historical background
 
 On 2 November 2006 NASA's Mars Global Surveyor turned to an angle that

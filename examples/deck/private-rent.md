@@ -12,6 +12,13 @@ payslip and a statement of debts, sent to every agency in town. Can a tenant
 show that the flat is affordable without telling the wage, the repayments
 or a name, and without agencies recognizing the same tenant by the evidence?
 
+## Intuitive answer
+
+Yes. The agency learns only that it is enough. The wage and the repayments each stay in a sealed envelope. Such
+envelopes can be calculated with while they are closed: wage less repayments less three times the rent, and the result
+is not below zero. And for each agency there is a fresh key. So two agencies that compare their papers cannot see that
+it was the same person.
+
 ## Historical background
 
 In 1985 David Chaum described how computers could be used to infer people's

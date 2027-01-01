@@ -8,6 +8,13 @@
 
 Selon la directive de l'UE relative aux droits des consommateurs, qui achète à distance peut se rétracter dans les 14 jours sans motif. Une boutique en ligne reçoit sept rétractations. Quand chaque délai expire-t-il, quelles rétractations comptent, quelles commandes n'ont pas de droit de rétractation, et que doit rembourser la boutique, et pour quand ?
 
+## Réponse intuitive
+
+Trois rétractations comptent, la veste arrive deux jours trop tard, et trois commandes n’ouvrent aucun droit. Pensez à
+un minuteur de 14 jours. Pour un objet, il démarre à la livraison. Pour la machine à café, il a duré plus longtemps,
+car la boutique n’a parlé de ce droit qu’en avril. Une bague gravée, une crème ouverte et une réparation terminée ne
+peuvent pas être revendues. Là, le minuteur ne démarre jamais.
+
 ## Contexte historique
 
 La directive de 2011 a réuni en un seul instrument les règles de la vente à distance et hors établissement, abrogeant les directives 97/7/CE et 85/577/CEE. Son régime de rétractation fournit à l'exemple les délais, les exceptions et les obligations de remboursement. [Directive 2011/83/EU](https://eur-lex.europa.eu/eli/dir/2011/83/oj)

@@ -12,6 +12,14 @@ How much stock does each product have, and across how many locations?
 
 ---
 
+## Intuitive answer
+
+Bolts lie in two places, 80 and 120 of them, so 200 in all. Nuts lie in one place, 500 of them. It is like sorting the
+stock cards into one pile per product and then counting each pile. For gears there is no card, so there is no pile and
+nothing to report.
+
+---
+
 ## Historical background
 
 SPARQL 1.1 added grouping and aggregates to RDF querying in 2013. That made

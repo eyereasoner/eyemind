@@ -12,6 +12,12 @@ micromolar, with Ki 5 micromolar, competes for the active site. By how much
 does it lower the rate, and is that decrease above the significance threshold
 of 0.25?
 
+## Intuitive answer
+
+The rate falls from 75 to about 43, so by 3/7, and that is more than 0.25. Think of a car park with cars that want to
+get in and others that only block the entrance. The blockers do no harm to the car park itself. But you now need many
+more cars to keep it busy. Here the inhibitor makes it look as if the enzyme needs three times as much substrate.
+
 ## Historical background
 
 Leonor Michaelis and Maud Menten measured how the rate of invertase depends

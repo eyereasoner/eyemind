@@ -12,6 +12,14 @@ What follows from a human and a subclass relation in a DATA block?
 
 ---
 
+## Intuitive answer
+
+That Socrates is mortal. Think of a box in a bigger box: what is in the small one is also in the big one. Socrates is
+in the box of humans, and that box is in the box of mortals. One rule says this for anything and for any two boxes, so
+eyemind can do the same with cats and animals.
+
+---
+
 ## Historical background
 
 In *The Laws of Thought* of 1854 George Boole turned Aristotle's logic into

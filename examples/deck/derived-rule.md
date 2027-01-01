@@ -8,6 +8,11 @@ Minka is a cat and Charly is a dog. Once some cat is known, a new rule
 should come into force: whenever some dog is known, the test holds. Does
 the test hold?
 
+## Intuitive answer
+
+Yes. The first rule is a switch: when it sees a cat, it turns on a second rule. That one waits for a dog. Minka turns
+on the switch, and Charly does the rest. If there were no cat, the dog would change nothing.
+
 ## Historical background
 
 Tim Berners-Lee and Dan Connolly published Notation3 as a W3C Team

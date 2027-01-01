@@ -8,6 +8,11 @@
 
 Hur stort är totalbeloppet för Faktura-A?
 
+## Intuitivt svar
+
+Det är 5,80 euro: 2,35 och 2,35 och 1,10. Två rader har samma belopp, men det är två rader. Skrev man upp varje belopp
+bara en gång skulle summan bli för låg. I kassan betalar man också två likadana bröd två gånger.
+
 ## Historisk bakgrund
 
 Peppol började i maj 2008 som ett europeiskt projekt mellan elva länder, så

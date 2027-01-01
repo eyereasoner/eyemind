@@ -9,6 +9,12 @@
 Two black umbrellas came in on the same day. Nora, Omar and Lea each lost one.
 Who can collect theirs, and where does somebody have to look closer?
 
+## Intuitive answer
+
+Nora can collect hers. For the one with the torn edge somebody has to look closer, because both Omar and Lea could
+have lost it. You give something back when it fits one person and nobody else. The two black umbrellas look alike on
+paper. So each has its own label, and then they are never confused.
+
 ## Historical background
 
 The first modern [lost and found office](https://en.wikipedia.org/wiki/Lost_and_found)

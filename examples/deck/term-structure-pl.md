@@ -11,6 +11,12 @@ A batch holds `temperature(room, 21)`, `location(sensor, north, 3)`,
 temperature with two arguments and location with three. Which records are
 accepted, which are rejected, and what receipt does each accepted one get?
 
+## Intuitive answer
+
+The temperature and the location with three values are accepted, and the other two are rejected. It is a counter with
+forms. Look at the title and count the boxes. A location with two boxes filled in is not complete, and nobody knows a
+form called "unexpected". Each good form gets a receipt with what was on it.
+
 ## Historical background
 
 The DECsystem-10 Prolog User's Manual of the University of Edinburgh,

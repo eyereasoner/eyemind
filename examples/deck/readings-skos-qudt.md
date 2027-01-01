@@ -17,6 +17,14 @@ concepts lie above each station code?
 
 ---
 
+## Intuitive answer
+
+The first one, for example, is 21.5 °C, and that is 294.65 kelvin. Two small jobs are done for each reading. One is to
+convert the unit, as with a currency. The other is to climb from the code of the station to what it measures: air
+temperature, temperature, weather. So readings from different stations can be laid side by side.
+
+---
+
 ## Historical background
 
 Weather services had to agree on what they measure before they could share

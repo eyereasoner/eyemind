@@ -12,6 +12,13 @@ Which relationship follows when a claim about who knows whom is accepted?
 
 ---
 
+## Intuitive answer
+
+That Bob knows Carol. At first it is only something that was claimed, like a sentence between quotation marks.
+Accepting the claim takes the marks away, and then the sentence stands as a fact.
+
+---
+
 ## Historical background
 
 RDF could talk about its own statements from the start. The 1999

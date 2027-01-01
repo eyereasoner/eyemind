@@ -8,6 +8,12 @@
 
 Welche Zustände durchläuft ein Graycode-Zähler mit drei Bits? Was geschieht beim Taktsignal null?
 
+## Intuitive Antwort
+
+Er durchläuft 001, 011, 010, 110, 111, 101, 100 und 000, und bei null bleibt er stehen, wo er ist. Denken Sie an drei
+Lichtschalter, von denen man immer nur einen umlegen darf. So sind nie zwei zugleich auf halbem Weg, und niemand liest
+eine falsche Zahl. Ist der Takt null, rührt niemand die Schalter an.
+
 ## Historischer Hintergrund
 
 Frank Gray beschrieb einen reflektierten Binärcode, bei dem sich beim Übergang zum nächsten Zustand genau ein Bit ändert. Die Schaltung folgt William F. Clocksin. [Frank Gray, US 2632058](https://patents.google.com/patent/US2632058A/en)

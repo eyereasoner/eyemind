@@ -8,6 +8,13 @@
 
 Welche Fragen kann der Forschungskatalog beantworten?
 
+## Intuitive Antwort
+
+Es sind sechs, zum Beispiel: Worin unterscheidet sich eine Replikation von einer Studie? Eine Ontologie sagt, welche
+Arten von Dingen es gibt und wie sie zusammenhängen. Aus jeder dieser Aussagen lässt sich eine Frage machen. Kann man
+eine nicht beantworten, fehlt etwas oder ist etwas unklar. Gute Lehrkräfte machen das mit einer Unterrichtsstunde
+genauso.
+
 ## Historischer Hintergrund
 
 Grüninger und Fox beschrieben Kompetenzfragen als Vorgabe dafür, was eine Ontologie beantworten soll. Aus RDF-Deklarationen entstehen hier Beispiele für solche Fragen. [Michael Grüninger & Mark S. Fox (1995)](https://eil.mie.utoronto.ca/wp-content/uploads/enterprise-modelling/papers/gruninger-ijcai95.pdf)

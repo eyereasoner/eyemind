@@ -8,6 +8,12 @@
 
 Wie hoch ist der Zuschuss unterhalb der Einkommensgrenze? Was passiert genau an der Grenze?
 
+## Intuitive Antwort
+
+Man bekommt, was bis zur Grenze fehlt, hier 12345,68 Eurocent, und an der Grenze nichts. Es ist, als füllte man ein
+Glas bis zu einem Strich: Was fehlt, gießt man nach. Ist das Glas schon bis zum Strich voll, gibt es nichts zu gießen,
+und der Antrag wird abgelehnt. eyemind rechnet in Hundertsteln eines Cents, damit beim Runden nichts verloren geht.
+
 ## Historischer Hintergrund
 
 Das niederländische Teilhabegesetz von 2015 sieht eine Aufstockung des Einkommens bis zum sozialen Minimum vor. Das fiktive Programm veranschaulicht die Rechnung mit einer festen Grenze. [Participatiewet](https://nl.wikipedia.org/wiki/Participatiewet)

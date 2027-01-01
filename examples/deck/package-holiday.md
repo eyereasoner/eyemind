@@ -24,6 +24,15 @@ what does the revision change?**
 
 ---
 
+## Intuitive answer
+
+For six of the eight nothing changes. The great difference is for David, who was kept home by floods at the airport of
+departure. Today that costs €2,100, and under the revision nothing. Ask two things of each request: may you cancel
+under the operator's terms, and does the law let you off the fee? The revision also counts trouble at the place you
+leave from.
+
+---
+
 ## Historical background
 
 The 2015 Package Travel Directive replaced the 1990 framework and addressed

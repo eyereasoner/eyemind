@@ -9,6 +9,12 @@
 What are the real roots of x² − 5x + 6 = 0 and 2x² − 4x − 6 = 0, by the
 quadratic formula x = (−B ± √(B² − 4AC)) / 2A?
 
+## Intuitive answer
+
+For the first 2 and 3, and for the second 3 and −1. The curve of such an equation is a bowl, and its two sides are
+mirror images. So start in the middle, at −B/2A, and go equally far left and right. How far is what the square root
+says. Put each root back into the equation, and it gives 0.
+
 ## Historical background
 
 Brahmagupta stated a rule for a root of a quadratic equation in words in his

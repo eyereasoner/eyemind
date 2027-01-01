@@ -12,6 +12,13 @@ Who reported a sensor whose reading lives inside a named graph?
 
 ---
 
+## Intuitive answer
+
+Station 7. Think of an envelope. On the outside it says who sent it, and inside is the reading of the sensor. To
+answer the question you need both, so the rule reads the outside, opens the envelope, and puts the two together.
+
+---
+
 ## Historical background
 
 Named-graph research used graph identifiers to connect a graph with facts

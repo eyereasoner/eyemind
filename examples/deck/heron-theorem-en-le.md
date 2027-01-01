@@ -12,6 +12,12 @@ Given three proposed side lengths, can they form a triangle, and what
 area do they enclose? What happens when the sides just meet on a straight
 line or the longest side cannot be reached by the other two?
 
+## Intuitive answer
+
+Most can, and 3, 4, 5 encloses an area of 6. Take three sticks. If the two short ones together are longer than the
+long one, they make a triangle. If they are exactly as long, they lie flat on it and there is no area. If they are
+shorter, they never meet. When it is a triangle, the lengths alone tell you how large it is.
+
 ## Historical background
 
 Proposition 8 in Book I of Heron of Alexandria's *Metrica* gives an area

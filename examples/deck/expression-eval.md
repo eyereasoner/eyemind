@@ -25,6 +25,13 @@ computed?**
 
 ---
 
+## Intuitive answer
+
+It is 12. Start at the bottom of the tree: 2 × 3 is 6, and 10 − 4 is 6 as well. Each answer moves up one branch, and
+at the top 6 + 6 remains. Every part waits for the parts below it.
+
+---
+
 ## Historical background
 
 John McCarthy described Lisp in "Recursive Functions of Symbolic Expressions

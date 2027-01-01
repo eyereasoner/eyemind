@@ -8,6 +8,11 @@
 
 Er Boblen smuk, hvis begge mulige farver er smukke?
 
+## Intuitivt svar
+
+Ja, hvilken farve den end har. Er den grøn, er den smuk. Er den blå, er den også smuk. Man behøver altså ikke gå ud og
+se efter. At den er grøn, er en anden sag, for den kan lige så godt være blå.
+
 ## Historisk baggrund
 
 Gentzen beskrev, hvordan man kan slutte fra en disjunktion ved at bevise konklusionen for hvert tilfælde. [Gerhard Gentzen (1935)](https://geodesic.mathdoc.fr/item/MZ_1935__39_168546/)

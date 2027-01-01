@@ -8,6 +8,12 @@
 
 Quelles demandes donnent accès au service demandé ?
 
+## Réponse intuitive
+
+La première et la troisième. Chaque demande est examinée pour elle-même. Cette personne a-t-elle au moins le niveau
+que cette porte exige ? Sinon, la porte reste fermée. Ce que demande une porte est écrit sur une liste au mur, et la
+liste y reste pour chaque demande.
+
 ## Contexte historique
 
 Le 14 août 1973, Charles A. Walton obtint un brevet américain pour un

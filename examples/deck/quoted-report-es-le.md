@@ -8,6 +8,12 @@
 
 ¿Qué informe atribuye a Milan una puntuación de marcha de 4? ¿Qué puntuación se registró?
 
+## Respuesta intuitiva
+
+El informe original dice 4, y la puntuación registrada es 6. Un informe es una frase entre comillas. Se puede leer lo
+que dice sin creerlo. Mire, pues, dentro de la cita para saber quién afirma qué, y fuera de ella para saber qué se
+registró.
+
 ## Contexto histórico
 
 Las comillas dobles empezaron en el margen. En los manuscritos del siglo XV,

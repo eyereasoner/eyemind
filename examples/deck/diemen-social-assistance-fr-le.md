@@ -12,6 +12,12 @@ Une personne isolée fictive de 35 ans habite à Diemen. Le dossier
 relève de la catégorie de comportement 2. Quels sont le montant de la
 réduction et celui de la prestation dans ce modèle ?
 
+## Réponse intuitive
+
+La réduction est de 30 pour cent pendant un mois : 327,51 € de moins, et il reste 764,20 €. La loi nationale dit qu’il
+faut une réduction et laisse le montant à la commune. Trouvez donc d’abord la commune, cherchez ensuite la catégorie
+dans sa propre règle, et calculez enfin. Une autre catégorie donne un autre pourcentage par le même chemin.
+
 ## Contexte historique
 
 La loi néerlandaise sur la participation (Participatiewet) fixe à

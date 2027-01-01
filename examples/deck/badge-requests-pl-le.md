@@ -8,6 +8,12 @@
 
 Które wnioski dają dostęp do wskazanego działu?
 
+## Intuicyjna odpowiedź
+
+Pierwszy i trzeci. Każdy wniosek rozpatruje się osobno. Czy ta osoba ma co najmniej taki poziom, jakiego wymagają te
+drzwi? Jeśli nie, drzwi pozostają zamknięte. To, czego wymagają drzwi, zapisano na liście na ścianie, a lista wisi tam
+przy każdym wniosku.
+
 ## Tło historyczne
 
 14 sierpnia 1973 roku Charles A. Walton otrzymał amerykański patent na

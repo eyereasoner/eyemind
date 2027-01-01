@@ -8,6 +8,12 @@
 
 Welke meldingen komen bij de schuivende grens binnen of vallen weg, en wanneer beslist het systeem over de deur?
 
+## Intuïtief antwoord
+
+Bericht 5 en 6 komen binnen, 2 en 3 vallen weg, en vanaf 5 is de deur dicht. Het systeem kijkt door een venster waarin
+drie berichten passen. Komt er een bij, dan valt het oudste eruit. Spreken ze elkaar tegen, dan wint het bericht met
+de hoogste prioriteit. Zijn ze even sterk, zoals bij 4, dan gokt het systeem niet. Het zegt dat het dat nog niet weet.
+
 ## Historische achtergrond
 
 Rond 2003 ontstonden systemen zoals Aurora, die vragen beantwoorden over

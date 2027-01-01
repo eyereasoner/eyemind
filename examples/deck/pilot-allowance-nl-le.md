@@ -12,6 +12,12 @@ Een fictieve tegemoetkoming vult het opgegeven inkomen aan tot
 200000 eurocent. Hoeveel krijgt een dossier met 187654,32 eurocent?
 Wat gebeurt er op de grens?
 
+## Intuïtief antwoord
+
+Het dossier krijgt wat er ontbreekt, 12345,68 eurocent, en op de grens is er niets. Het is als een glas vullen tot aan
+een streep: wat eraan ontbreekt, schenk je bij. Staat het glas al tot aan de streep, dan valt er niets te schenken, en
+wordt de aanvraag afgewezen. eyemind rekent in honderdsten van een cent, zodat er door afronden niets verloren gaat.
+
 ## Historische achtergrond
 
 De Participatiewet geldt sinds 1 januari 2015 en verving de Wet werk en

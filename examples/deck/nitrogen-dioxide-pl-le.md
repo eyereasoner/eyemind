@@ -15,6 +15,13 @@ pomiaru. Które godziny są powyżej godzinowej wartości dopuszczalnej
 200 µg/m³, jak często zdarza się to na każdej stacji, jaka jest najwyższa
 wartość godzinowa i czy brakujący pomiar zbiega się z konserwacją?
 
+## Intuicyjna odpowiedź
+
+Stationsplein i Havenkade przekraczają granicę po dwa razy, a Parkweg nigdy. Najwyższa wartość to 231, na stacji
+Stationsplein. Przejdź po kolei przez godziny i porównaj każdą wartość z 200. Puste miejsce to nie zero. Znaczy ono,
+że nie wiemy. Przy każdej luce pyta się więc, dlaczego: na Stationsplein trwała konserwacja, a w przypadku Parkweg
+nikt nie wie.
+
 ## Tło historyczne
 
 Dyrektywa 2008/50/WE ustala dla dwutlenku azotu godzinową wartość

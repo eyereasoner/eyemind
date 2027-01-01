@@ -8,6 +8,12 @@
 
 Zero jest osiągalne i następnik każdej osiągalnej liczby też jest osiągalny. Czy liczba 3 jest osiągalna?
 
+## Intuicyjna odpowiedź
+
+Tak: 3 wynika z 2, 2 z 1, a 1 z 0. To jak drabina. Stoi się na najniższym szczeblu, a z każdego szczebla sięga się
+następnego. Trudność leży w tym, jak pyta reguła. Pyta o *jakąkolwiek* osiągalną liczbę, a tych nie ma końca. eyemind
+pamięta, co już znalazł, i zatrzymuje się, gdy tylko ma 3.
+
 ## Tło historyczne
 
 W 1986 roku Tamaki i Sato opisali sposób zapisywania odpowiedzi w tablicach podczas wyszukiwania. Przykład stosuje tę metodę w rekurencyjnym zapytaniu o liczby naturalne. [Taisuke Sato, Program Transformation and OLDT](https://dtai.cs.kuleuven.be/projects/ALP/newsletter/nov06/content/Historical/content.html)

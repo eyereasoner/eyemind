@@ -8,6 +8,12 @@
 
 Hvilke anmodninger giver adgang til den ønskede afdeling?
 
+## Intuitivt svar
+
+Den første og den tredje. Hver anmodning ses for sig. Har denne person mindst det niveau, som denne dør kræver? Hvis
+ikke, forbliver døren lukket. Hvad en dør kræver, står på en liste på væggen, og den bliver hængende for hver
+anmodning.
+
 ## Historisk baggrund
 
 Den 14. august 1973 fik Charles A. Walton et amerikansk patent på et system,

@@ -8,6 +8,12 @@
 
 Do których miast można dojechać pociągiem z Amsterdamu? Czy można wrócić do miasta początkowego?
 
+## Intuicyjna odpowiedź
+
+Do Brukseli, Paryża i Lyonu, i tak, można też wrócić do Amsterdamu. Idź śladem pociągów i odhaczaj każde miasto, do
+którego docierasz. Gdy żaden pociąg nie prowadzi już do nowego miasta, to koniec. Londyn nie jest odhaczony, więc tam
+się nie dojedzie.
+
 ## Tło historyczne
 
 Pierwszą kolej w Niderlandach otwarto w 1839 roku na krótkim odcinku między

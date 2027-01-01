@@ -20,6 +20,14 @@ traditional name for computing the date of Easter.
 
 ---
 
+## Intuitive answer
+
+It differs from year to year: 5 April in 2026, for instance, and as late as 25 April in 2038. Easter follows the moon
+and the week, and both repeat in fixed cycles. So you can read the date off the year, by dividing and keeping the
+remainders. The recipe looks odd, but each step is school arithmetic.
+
+---
+
 ## Historical background
 
 The Gregorian calendar reform of 1582 changed the tables used to calculate

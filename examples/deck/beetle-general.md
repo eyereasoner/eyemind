@@ -6,6 +6,12 @@
 
 Can we tell whether the Beetle is beautiful and visible without knowing its colour?
 
+## Intuitive answer
+
+Yes, both. Whichever colour it has, the road leads to beautiful and to visible. Only the roads differ. It is like two
+paths up the same hill: you need not know which one somebody took to know where they arrive. "Nice" is another matter,
+because only the green path passes there.
+
 ## Historical background
 
 Gentzen’s natural deduction in 1935 gave disjunction an elimination

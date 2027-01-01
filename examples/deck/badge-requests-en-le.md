@@ -16,6 +16,14 @@ granted, and which refused?
 
 ---
 
+## Intuitive answer
+
+Alice gets in, and Bob does not. Each request is looked at by itself. Is the clearance of this person at least as high
+as this door asks? Bob has 2, and finance asks for 3. What a door asks is on a list on the wall, which stays there for
+every request.
+
+---
+
 ## Historical background
 
 On 14 August 1973 Charles A. Walton received a United States patent for an

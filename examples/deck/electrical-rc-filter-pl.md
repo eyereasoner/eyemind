@@ -10,6 +10,12 @@ A low-pass filter is made from a 10 kΩ resistor and a 1 µF capacitor. Its
 time constant τ is R·C seconds, and its cutoff frequency is 1/(2πRC) hertz.
 Assuming ideal components and no load, what are τ and the cutoff?
 
+## Intuitive answer
+
+The time constant is 0.01 seconds and the cutoff about 15.9 hertz. Think of a bucket that is filled through a narrow
+hose. A large bucket or a narrow hose makes it slow. Slow ups and downs come through, and quick ones are smoothed out
+before the bucket notices. The cutoff is roughly where slow turns into quick.
+
 ## Historical background
 
 RC and RL single-pole filters, built from a resistor with a capacitor or an

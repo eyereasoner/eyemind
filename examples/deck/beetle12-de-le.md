@@ -8,6 +8,12 @@
 
 Ist der Käfer schön, wenn sich der grüne Zweig weiter aufteilt?
 
+## Intuitive Antwort
+
+Ja. Stellen Sie sich einen Weg vor, der sich immer wieder gabelt. Blau führt sofort zu schön. Die grüne Seite gabelt
+sich dreimal und endet an acht Stellen, und jede davon heißt schön. Wo man auch abbiegt, man kommt dort an. Man muss
+also den Weg nicht kennen, um das Ziel zu kennen.
+
 ## Historischer Hintergrund
 
 Gentzen beschrieb, wie aus einer Disjunktion eine Aussage folgt, wenn sie sich in jedem Fall herleiten lässt. [Gerhard Gentzen (1935)](https://geodesic.mathdoc.fr/item/MZ_1935__39_168546/)

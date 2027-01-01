@@ -8,6 +8,11 @@
 
 Qual dos grafos regista cada pontuação de marcha de Milan?
 
+## Resposta intuitiva
+
+O 4 está no relatório original e o 6 na correção. Cada grafo é uma pasta com um nome. O eyemind lê a pontuação *e* o
+nome da pasta onde ela estava. Assim os dois números não chocam: são o que dizem dois documentos.
+
 ## Contexto histórico
 
 O W3C publicou TriG como recomendação em 2014. Cada relatório do exemplo dá nome ao seu grafo no conjunto de dados RDF. [W3C TriG (2014)](https://www.w3.org/TR/2014/REC-trig-20140225/)

@@ -8,6 +8,11 @@
 
 ¿A qué ciudades se puede llegar en tren desde Ámsterdam? ¿Se puede volver al origen?
 
+## Respuesta intuitiva
+
+A Bruselas, París y Lyon, y sí, también se puede volver a Ámsterdam. Siga los trenes y marque cada ciudad a la que
+llegue. Cuando ningún tren lleva a una ciudad nueva, ha terminado. Londres no tiene marca, así que allí no se llega.
+
 ## Contexto histórico
 
 El primer ferrocarril de los Países Bajos se abrió en 1839 en el corto

@@ -12,6 +12,12 @@ Fikcyjna osoba samotna w wieku 35 lat mieszka w Diemen. Sprawa należy
 do kategorii zachowania 2. Ile wynoszą obniżenie i świadczenie w tym
 modelu?
 
+## Intuicyjna odpowiedź
+
+Obniżenie wynosi 30 procent przez jeden miesiąc: o 327,51 € mniej, a zostaje 764,20 €. Ustawa krajowa mówi, że
+obniżenie musi być, a jego wysokość pozostawia gminie. Najpierw więc ustal gminę, potem znajdź kategorię w jej
+przepisie, a dopiero na końcu licz. Inna kategoria tą samą drogą daje inny procent.
+
 ## Tło historyczne
 
 Niderlandzka ustawa o partycypacji (Participatiewet) ustala w

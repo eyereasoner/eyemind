@@ -12,6 +12,12 @@ En fiktiv enlig person på 35 år bor i Diemen. Sagen hører under
 adfærdskategori 2. Hvor store er nedsættelsen og ydelsen i denne
 model?
 
+## Intuitivt svar
+
+Nedsættelsen er 30 procent i en måned: 327,51 € mindre, og der er 764,20 € tilbage. Den nationale lov siger, at der
+skal være en nedsættelse, og overlader størrelsen til kommunen. Find altså først kommunen, slå så kategorien op i dens
+egen regel, og regn først derefter. En anden kategori giver en anden procentsats ad samme vej.
+
 ## Historisk baggrund
 
 Den nederlandske deltagelseslov (Participatiewet) fastsætter i

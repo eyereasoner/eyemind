@@ -9,6 +9,12 @@
 The night watch wants to know which doors are safe. One sensor says that the front door is locked, and another
 that it is open. What should the page answer?
 
+## Intuitive answer
+
+Nothing, except that something is wrong. A door cannot be locked and open, so one of the sensors is mistaken, and
+nobody knows which. Would you still trust the other readings of that night? eyemind works like a fuse in the house: on
+a short circuit everything goes off, until somebody has looked.
+
 ## Historical background
 
 In the nineteenth century Louis Breguet advised telegraph stations to use a stretch of thinner wire. When lightning

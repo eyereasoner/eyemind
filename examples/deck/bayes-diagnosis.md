@@ -18,6 +18,19 @@ every number it used?**
 
 ---
 
+## Intuitive answer
+
+Most likely it is a real paper jam, with a chance of almost one in two. To see why, imagine 1000 broken printers and count.
+
+- 200 of them have a real paper jam. Most of these report a jam, but few go offline. About 18 show both symptoms.
+- 300 lost the network. Nearly all are offline, but few report a jam. About 14 show both.
+- 500 have a power problem. Nearly all are offline, and hardly any reports a jam. About 5 show both.
+
+So about 37 printers look like ours, and 18 of them have a paper jam. That is almost one in two. Power problems are
+the most common fault, but they rarely look like *this*. eyemind does the same count with exact numbers and shows each step.
+
+---
+
 ## Historical background
 
 Thomas Bayes's essay on inverse probability was published in 1763 after his

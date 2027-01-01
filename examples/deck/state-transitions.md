@@ -8,6 +8,11 @@ An account opens with 100. Its log then records a deposit of 25, a
 withdrawal of 40 and a withdrawal of 20, in that order. What is the
 balance?
 
+## Intuitive answer
+
+65. Walk through the log: 100, then 125, then 85, then 65. To know the balance after an event, take the one before it
+and apply the event. Nothing is overwritten, so you can still look up each balance along the way.
+
 ## Historical background
 
 The merchant Amatino Manucci kept the ledger of the firm of Giovannino

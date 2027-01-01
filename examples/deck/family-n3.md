@@ -17,6 +17,13 @@ it compiles.
 
 ---
 
+## Intuitive answer
+
+Bob and Cara. Bob is Ann's child, and Cara is a child of Bob. A descendant is a child, or a descendant of a child.
+With that one sentence you can walk down a family of any size, one step at a time.
+
+---
+
 ## Historical background
 
 Notation3 was described in a W3C Team Submission by Tim Berners-Lee and Dan

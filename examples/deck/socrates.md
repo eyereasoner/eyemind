@@ -7,6 +7,12 @@
 Socrates is human and every human is mortal. What new class membership
 follows from those two facts?
 
+## Intuitive answer
+
+That Socrates is mortal. Think of a box in a bigger box: what is in the small one is also in the big one. Socrates is
+in the box of humans, and that box is in the box of mortals. One rule says this for anything and for any two boxes, so
+eyemind can do the same with cats and animals.
+
 ## Historical background
 
 The W3C standardized RDF Schema in 2004 and republished it with RDF 1.1 in

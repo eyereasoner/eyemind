@@ -8,6 +8,12 @@ Everyone but the director reports to one manager, and the people under a
 manager report to them directly or through others. How many people are
 under each manager, and who are they?
 
+## Intuitive answer
+
+Ada has all six others under her, Grace three, and Alan and Linus one each. "Under" works like a family tree: those
+who report to you, and those who report to them, all the way down. First find all these pairs, and then count them for
+each manager.
+
 ## Historical background
 
 The 2013 SPARQL 1.1 Recommendation added property paths and aggregates to

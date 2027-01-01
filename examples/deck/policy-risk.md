@@ -21,6 +21,14 @@ would fix each one?**
 
 ---
 
+## Intuitive answer
+
+Four of the six clauses are risky, and c1 comes first: your account can be removed without any notice. Give each
+clause points for how bad it could be, and take points off for each safeguard. Then sort. What is missing in a clause
+also tells you how to repair it.
+
+---
+
 ## Historical background
 
 Terms of Service; Didn't Read was founded in June 2012 by Hugo Roy,

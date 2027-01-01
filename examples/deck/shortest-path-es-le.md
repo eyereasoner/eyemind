@@ -8,6 +8,12 @@
 
 ¿Cuáles son las rutas más rápidas del atrio al puerto?
 
+## Respuesta intuitiva
+
+Hay dos empatadas: por la biblioteca y por el jardín, diez minutos cada una. El camino directo parece más corto, pero
+tarda quince. Compare todas las rutas y quédese con las que ninguna otra supera. El camino de vuelta no importa,
+porque dar vueltas nunca ahorra tiempo.
+
 ## Contexto histórico
 
 En 1959 Dijkstra estudió los caminos mínimos en grafos ponderados. El límite pequeño de este ejemplo permite enumerar los recorridos posibles. [Edsger W. Dijkstra (1959)](https://www.cs.utexas.edu/~EWD/ewd08xx/EWD841a.PDF)

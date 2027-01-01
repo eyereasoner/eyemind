@@ -8,6 +8,12 @@
 
 Ein fiktives Forschungsteam fragt, ob reflektierende Dächer die höchsten Innentemperaturen senken. Ein Pilot meldet Abkühlung, eine Replikation einen unklaren Effekt, und eine Korrektur der Replikation schließlich Abkühlung. Wie ändert sich die Bewertung, und welche Berichte stützen jede Prüfung?
 
+## Intuitive Antwort
+
+Von „vorläufig gestützt“ über „gemischt“ zu „wiederholt gestützt“. Ein Urteil gehört zu einem Datum. Im März konnte
+man von der Korrektur im April nichts wissen. Jede Bewertung schaut also nur auf das, was damals da war. Die Korrektur
+tritt an die Stelle des alten Berichts, löscht ihn aber nicht. Man sieht noch immer, warum man im März zweifelte.
+
 ## Historischer Hintergrund
 
 Der Begriff Replikationskrise entstand Anfang der 2010er Jahre, als Forschende bemerkten, dass viele veröffentlichte Ergebnisse einer Wiederholung nicht standhielten. 2015 wiederholte das Reproducibility Project: Psychology unter der Koordination von Brian Nosek 100 Studien; von 97 Originalstudien mit signifikanten Effekten wurden 36 % erfolgreich repliziert. Das Beispiel schließt ebenso über eine fiktive Studie. [Replication crisis, Wikipedia](https://en.wikipedia.org/wiki/Replication_crisis)

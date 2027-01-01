@@ -18,6 +18,14 @@ Which studies may go ahead?
 
 ---
 
+## Intuitive answer
+
+The cohort study may, the sponsored study may not, and the third has to wait for its attribution. The partner uses its
+own words, so first translate them into the words of the policy. The sponsored study turns out to be research *and*
+marketing. It is allowed for the one and forbidden for the other, and a prohibition wins.
+
+---
+
 ## Historical background
 
 ODRL 2.2 standardized a vocabulary for expressing permissions and duties in

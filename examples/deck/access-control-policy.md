@@ -8,6 +8,12 @@ The request `test1` carries the attributes A, B and C and asks for PolicyX.
 PolicyX requires all of A and B, at least one of C, and none of D. Does it
 accept the request, and which of its tests pass?
 
+## Intuitive answer
+
+Yes, and all three tests pass. Think of a doorman with three lists. You must have everything on the first, so he looks
+for something you lack. You need one thing from the second. And you may have nothing from the third. The request has
+A, B and C, and no D, so the door opens.
+
 ## Historical background
 
 Attribute-based access control decides a request by evaluating attributes

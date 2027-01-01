@@ -8,6 +8,12 @@
 
 Vilken tolerans kring två sekunder uppfyller en pendel på 100 cm vid små svängningar?
 
+## Intuitivt svar
+
+Den på en hundradels sekund, men inte den på en tusendel. Pendeln är ungefär sex tusendelar fel. Gör först om 100
+centimeter till 1 meter, för formeln vill ha meter. Sätt sedan in längden och tyngdkraften. Om det är ”bra nog” beror
+på hur sträng man är, och inte på pendeln.
+
 ## Historisk bakgrund
 
 I Horologium Oscillatorium (1673) beskrev Christiaan Huygens sin pendelklocka för astronomiska observationer. Han undersökte en cykloidbana för att få lika perioder vid olika amplituder.

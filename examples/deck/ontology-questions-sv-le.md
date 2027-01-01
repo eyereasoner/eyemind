@@ -8,6 +8,12 @@
 
 Vilka frågor kan forskningskatalogen svara på?
 
+## Intuitivt svar
+
+Det är sex, till exempel: vad skiljer en replikering från en studie? En ontologi säger vilka sorters saker som finns
+och hur de hänger ihop. Av varje sådan mening kan man göra en fråga. Kan man inte svara, så saknas något eller så är
+något oklart. En bra lärare gör likadant med en lektion.
+
 ## Historisk bakgrund
 
 Grüninger och Fox använde kompetensfrågor för att ange vad en ontologi ska kunna svara på. Här ger RDF-deklarationer exempel på sådana frågor. [Michael Grüninger & Mark S. Fox (1995)](https://eil.mie.utoronto.ca/wp-content/uploads/enterprise-modelling/papers/gruninger-ijcai95.pdf)

@@ -8,6 +8,11 @@
 
 Vilka ansökningar uppfyller minst tre av de fem kriterierna?
 
+## Intuitivt svar
+
+Exemplet med 3 och den kompletta med 5. Den som nästan når fram har 2, och den tomma har 0. Ta listan och räkna
+bockarna. Bara det som står på listan räknas: något extra är trevligt men ger inga poäng.
+
 ## Historisk bakgrund
 
 McCulloch och Pitts beskrev 1943 en nervcell som aktiveras när ett tröskelvärde nås. Här räknar en regel de giltiga kriterierna och använder tre som tröskel. [Warren McCulloch & Walter Pitts (1943)](https://doi.org/10.1007/BF02478259)

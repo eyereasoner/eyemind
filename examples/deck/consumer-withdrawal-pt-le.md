@@ -8,6 +8,13 @@
 
 Segundo a Diretiva da UE relativa aos direitos dos consumidores, quem compra à distância pode retratar-se no prazo de 14 dias sem indicar motivo. Uma loja online recebe sete retratações. Quando termina cada prazo, que retratações contam, que encomendas não têm direito de retratação, e o que deve a loja reembolsar e até quando?
 
+## Resposta intuitiva
+
+Três retratações contam, a do casaco chega dois dias tarde, e três encomendas não dão direito nenhum. Pense num
+temporizador de 14 dias. Com as coisas, começa quando chegam. Com a máquina de café durou mais, porque a loja só falou
+deste direito em abril. Um anel gravado, um creme aberto e uma reparação acabada não se podem voltar a vender. Aí o
+temporizador nunca começa.
+
 ## Contexto histórico
 
 A diretiva de 2011 reuniu num só instrumento as regras da venda à distância e fora do estabelecimento, revogando as Diretivas 97/7/CE e 85/577/CEE. O seu regime de retratação dá ao exemplo os prazos, exceções e obrigações de reembolso. [Directive 2011/83/EU](https://eur-lex.europa.eu/eli/dir/2011/83/oj)

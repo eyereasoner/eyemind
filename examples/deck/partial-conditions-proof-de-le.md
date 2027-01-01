@@ -10,6 +10,13 @@ Für einen fiktiven Ermäßigungspass muss man am 1. Juli 2026 älter als 65
 sein und 2025 weniger als 20.000 € verdient haben. Kann man das nachweisen
 und dabei seine Privatsphäre wahren?
 
+## Intuitive Antwort
+
+Ja. Man kann etwas auf zwei Arten nachweisen: die Daten auf den Tisch legen oder eine Bestätigung von jemandem
+mitbringen, der sie gesehen hat. Ada zeigt ein Geburtsdatum und ein Einkommen. Bo zeigt nur zwei Zettel: „älter als
+65“ und „unter der Grenze“. Beide sind berechtigt, und mehr wissen wir über Bo nicht. Die Zettel müssen natürlich für
+Bo sein und zu diesen Bedingungen gehören.
+
 ## Historischer Hintergrund
 
 1982 fragte Andrew Yao, wie zwei Millionäre herausfinden können, wer von

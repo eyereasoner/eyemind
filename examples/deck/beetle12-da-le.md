@@ -8,6 +8,12 @@
 
 Er Boblen smuk, når den grønne gren forgrener sig flere gange?
 
+## Intuitivt svar
+
+Ja. Forestil dig en sti, der deler sig igen og igen. Blå fører straks til “smuk”. Den grønne side deler sig tre gange
+og ender otte steder, og de hedder alle “smuk”. Hvordan man end drejer, kommer man dertil. Man behøver altså ikke
+kende vejen for at kende enden.
+
 ## Historisk baggrund
 
 Gentzen beskrev, hvordan man kan slutte fra en disjunktion ved at bevise konklusionen for hvert tilfælde. [Gerhard Gentzen (1935)](https://geodesic.mathdoc.fr/item/MZ_1935__39_168546/)

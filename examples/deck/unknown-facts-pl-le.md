@@ -11,6 +11,12 @@
 Rejestr pilotażowy potwierdza, że nie ma decyzji. Czynsz wnioskodawcy
 i czynsz partnera są wciąż nieznane. Jakie wyniki możemy już obliczyć?
 
+## Intuicyjna odpowiedź
+
+Dwa. „Fałsz i coś nieznanego” to fałsz, czymkolwiek okaże się to nieznane. „Prawda lub coś nieznanego” to prawda.
+Pozostałe dziesięć musi czekać na czynsz, a przy każdym podano, na który. Brak decyzji nie jest luką: rejestr
+potwierdza, że jej nie ma, a to już wiemy.
+
 ## Tło historyczne
 
 Jan Łukasiewicz opublikował w 1920 roku pierwszą jawnie sformułowaną logikę

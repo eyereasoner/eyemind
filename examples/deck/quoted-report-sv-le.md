@@ -8,6 +8,12 @@
 
 Vilken rapport ger Milan gångpoängen 4? Vilken poäng registrerades?
 
+## Intuitivt svar
+
+Den ursprungliga rapporten anger 4, och den registrerade poängen är 6. En rapport är en mening inom citattecken. Man
+kan läsa vad den säger utan att tro på den. Titta alltså i citatet för att se vem som påstår vad, och utanför för att
+se vad som registrerades.
+
 ## Historisk bakgrund
 
 Det dubbla citattecknet började i marginalen. I handskrifter från 1400-talet

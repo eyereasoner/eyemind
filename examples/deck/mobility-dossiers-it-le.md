@@ -12,6 +12,12 @@ Quali punteggi di mobilità contiene ogni fascicolo? Per quale prestazione il
 fascicolo è idoneo secondo le regole dimostrative? Quale punteggio richiesto
 manca?
 
+## Risposta intuitiva
+
+Ogni fascicolo ha i suoi punteggi, e sono loro a decidere quale prestazione è adatta. Una prestazione è un elenco di
+requisiti, ciascuno con un minimo. Mettete il fascicolo accanto all’elenco. Se un punteggio è troppo basso, la
+risposta è no. Se ne *manca* uno, non è un no ma «incompleto», e si dice quale punteggio serve ancora.
+
 ## Contesto storico
 
 Una raccomandazione dell’UE del 1998 ha posto le basi per il riconoscimento

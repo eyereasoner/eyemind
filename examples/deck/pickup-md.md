@@ -9,6 +9,12 @@
 After-school care closes at six. What's the latest train I can take
 from work to pick up my daughter? I have to change to a bus at Central.
 
+## Intuitive answer
+
+The 17:12. It feels as if the 17:20 should do, but reason backwards from six o'clock. The Express gets you there in
+time, and it leaves at 17:35. With the 17:12 you reach the stop one minute before. With the 17:20 you see it drive
+off, and the next bus is three minutes too late.
+
 ## Historical background
 
 In 2005, [Portland's TriMet and Google](https://en.wikipedia.org/wiki/GTFS)

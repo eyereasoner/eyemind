@@ -8,6 +8,12 @@
 
 Vilka tripplar bildar trianglar och vilka areor har de?
 
+## Intuitivt svar
+
+De flesta, och 3, 4, 5 har arean 6. Ta tre pinnar. Är de två korta tillsammans längre än den långa, bildar de en
+triangel. Är de precis lika långa, ligger de platt på den och det blir ingen area. Är de kortare, möts de aldrig. När
+det är en triangel säger längderna ensamma hur stor den är.
+
 ## Historisk bakgrund
 
 I Metrica I.8 beräknar Heron arean från tre sidlängder. Hans triangel med sidorna 7, 8 och 9 finns också här. [Metrica I.8](https://geometor.github.io/heron/metrica/book_01/prop_08/)

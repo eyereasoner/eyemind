@@ -8,6 +8,12 @@
 
 Które komunikaty wchodzą do okna lub z niego wypadają i kiedy stan drzwi staje się jednoznaczny?
 
+## Intuicyjna odpowiedź
+
+Komunikaty 5 i 6 wchodzą, 2 i 3 wypadają, a od 5 drzwi są zamknięte. Okno pokazuje trzy komunikaty. Gdy przychodzi
+nowy, najstarszy wypada. Jeśli sobie przeczą, wygrywa ten o najwyższym priorytecie. Jeśli są równie ważne, jak przy 4,
+system nie zgaduje. Mówi, że jeszcze nie wie.
+
 ## Tło historyczne
 
 Około 2003 roku pojawiły się systemy takie jak Aurora, które odpowiadają na

@@ -6,6 +6,12 @@
 
 Which grant decisions depend on a self-declared income?
 
+## Intuitive answer
+
+Cara's grant, and Dan's grant and top-up. Each decision has a proof, and the proof names the facts it rests on. So
+walk back from the decision to its facts and see who supplied them. If it is a declaration by the applicants
+themselves, and not a payslip, the decision gets a mark.
+
 ## Historical background
 
 Andrew Appel and Edward Felten described a system in 1999 in which a request carries a proof for the recipient to check. This example uses a checked proof as input to a second reasoning run. [Proof-Carrying Authentication](https://www.cs.princeton.edu/~appel/papers/says.pdf)

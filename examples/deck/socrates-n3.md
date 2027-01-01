@@ -12,6 +12,14 @@ What follows when Socrates is human and humans are mortal?
 
 ---
 
+## Intuitive answer
+
+That Socrates is mortal. Think of a box in a bigger box: what is in the small one is also in the big one. Socrates is
+in the box of humans, and that box is in the box of mortals. One rule says this for anything and for any two boxes, so
+eyemind can do the same with cats and animals.
+
+---
+
 ## Historical background
 
 John Stuart Mill was not impressed by the argument about the mortal

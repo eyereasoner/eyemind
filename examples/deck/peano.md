@@ -18,6 +18,14 @@ defined by a few rules, with no calculator at all.
 
 ---
 
+## Intuitive answer
+
+Three splits into two numbers in four ways. And (1 × 2) + 3 is 5, whose factorial is 120. Think of numbers as rows of
+strokes. Adding is moving the strokes of one row to the other, one by one. Read backwards, the same rule takes a row
+of three apart in every possible way.
+
+---
+
 ## Historical background
 
 Giuseppe Peano's 1889 Arithmetices principia presented axioms for arithmetic

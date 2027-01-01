@@ -8,6 +8,12 @@
 
 Qual tolerância em torno de dois segundos satisfaz um pêndulo de 100 cm com pequenas oscilações?
 
+## Resposta intuitiva
+
+A de um centésimo de segundo, sim; a de um milésimo, não. O pêndulo falha por cerca de seis milésimos. Transforme
+primeiro 100 centímetros em 1 metro, porque a fórmula quer metros. Ponha depois o comprimento e a gravidade. Se é
+«suficientemente bom» depende do rigor de quem mede, e não do pêndulo.
+
 ## Contexto histórico
 
 Em Horologium Oscillatorium (1673), Christiaan Huygens descreveu seu relógio de pêndulo para observações astronômicas. Investigou a trajetória cicloidal para obter períodos iguais em amplitudes diferentes.

@@ -8,6 +8,11 @@
 
 Welche Ausleihe ist am 28. November 2026 überfällig und wer erhält eine Erinnerung?
 
+## Intuitive Antwort
+
+Ausleihe 1 ist überfällig, und Ann erhält die Erinnerung. Eine Ausleihe ist überfällig, wenn die Frist vorbei und das
+Buch nicht zurück ist. Das zweite Buch ist zurück. Das dritte hat noch Zeit. Nur bei Ann trifft beides zu.
+
 ## Historischer Hintergrund
 
 Robert Kowalski entwickelte Logical English für gut lesbare Regeln. Hier verwenden die Regeln Ausleihdaten im RDF-Format. [Robert Kowalski](https://en.wikipedia.org/wiki/Robert_Kowalski)

@@ -20,6 +20,14 @@ the computer show each row?**
 
 ---
 
+## Intuitive answer
+
+Yes, for numbers of any size. Say you buy 13 bags of 238. Take 13 apart as 8 + 4 + 1. Those are just the doublings 1,
+2, 4 and 8, without the 2. Halving shows which ones you need: the odd rows. So doubling and adding is enough, and each
+row can be shown.
+
+---
+
 ## Historical background
 
 The Rhind Mathematical Papyrus, written about 1550 BC, preserves Egyptian

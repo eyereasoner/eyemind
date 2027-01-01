@@ -8,6 +8,12 @@
 
 Come cambia la distribuzione in tre passi? Che cosa accade se una riga totalizza solo il 99 per cento?
 
+## Risposta intuitiva
+
+Alfa passa dal 60 a circa il 47 per cento, beta dal 30 al 35 e gamma dal 10 al 17. Pensate a tre serbatoi d’acqua
+uniti da tubi. A ogni passo una parte fissa di ogni serbatoio scorre negli altri. In tutto resta il 100 per cento. Se
+una riga fa solo 99, da qualche parte c’è una perdita. Il piano non è giusto, ed eyemind non calcola oltre.
+
 ## Contesto storico
 
 Nel 1913 Markov studiò la dipendenza tra lettere consecutive nell’Eugenio Onegin. In questa catena le probabilità del passo successivo dipendono dallo stato corrente. [Andrei Markov (1913)](https://doi.org/10.1017/s0269889706001074)

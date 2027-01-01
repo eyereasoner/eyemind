@@ -8,6 +8,12 @@
 
 Welche Städte sind von Amsterdam aus mit der Bahn erreichbar? Ist auch die Rückkehr nach Amsterdam möglich?
 
+## Intuitive Antwort
+
+Brüssel, Paris und Lyon, und ja, man kommt auch wieder nach Amsterdam zurück. Folgen Sie den Zügen und haken Sie jede
+Stadt ab, in die Sie kommen. Führt kein Zug mehr in eine neue Stadt, sind Sie fertig. London hat keinen Haken, also
+kommt man dort nicht hin.
+
 ## Historischer Hintergrund
 
 Die erste Eisenbahn der Niederlande fuhr 1839 auf der kurzen Strecke

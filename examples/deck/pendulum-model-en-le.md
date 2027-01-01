@@ -11,6 +11,12 @@
 A pendulum is 100 cm long and swings through a small angle. With an
 acceleration of `9.81 m/s^2`, how close is its period to two seconds?
 
+## Intuitive answer
+
+Within about 6 thousandths of a second. So it passes the test of a hundredth and fails that of a thousandth. First
+turn 100 centimetres into 1 metre, because the formula wants metres. Then fill in the length and the gravity. Whether
+it is "good enough" depends on how strict you are, and not on the pendulum.
+
 ## Historical background
 
 Christiaan Huygens's *Horologium Oscillatorium* (1673) describes a pendulum

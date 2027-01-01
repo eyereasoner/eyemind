@@ -8,6 +8,13 @@
 
 Avsnitt 1 i British Nationality Act 1981 gör den som föds i Storbritannien efter ikraftträdandet till brittisk medborgare, om en förälder då var medborgare eller bosatt där. Ett nyfött hittebarn behandlas likadant, om inte motsatsen visas. Vilka av de tio personerna är medborgare?
 
+## Intuitivt svar
+
+Anna, Ben och Eve genom de här reglerna, och Gwen var det redan. Medborgarskapet förs vidare som en fackla. Farid var
+bosatt i landet, så Anna är medborgare, och då även hennes son Ben. Eve hittades som spädbarn och ingen har visat
+motsatsen, så det räknas till hennes fördel. För Finn har man visat det. De andra saknar något: födda för tidigt,
+födda utomlands, eller en förälder som bosatte sig för sent.
+
 ## Historisk bakgrund
 
 Lagens huvudsakliga bestämmelser trädde i kraft den 1 januari 1983. År 1986 publicerade Sergot, Sadri, Kowalski, Kriwaczek, Hammond och Cory dess formalisering som logikprogram. Exemplet följer det arbetet i Logical English, utvecklat av Kowalski och hans kolleger. [Home Office, history of nationality law](https://www.gov.uk/government/publications/historical-background-information-on-nationality/historical-background-information-on-nationality-accessible) · [The British Nationality Act as a Logic Program](https://doi.org/10.1145/5689.5920)

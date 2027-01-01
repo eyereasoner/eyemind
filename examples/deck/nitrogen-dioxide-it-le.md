@@ -15,6 +15,12 @@ un’ora senza misurazione. Quali ore superano il valore limite orario di
 200 µg/m³, quante volte succede per stazione, qual è il valore orario più
 alto, e una misurazione mancante coincide con la manutenzione?
 
+## Risposta intuitiva
+
+Stationsplein e Havenkade superano il limite due volte ciascuna, e Parkweg mai. Il valore più alto è 231, a
+Stationsplein. Scorrete le ore e confrontate ogni valore con 200. Una casella vuota non è uno zero. Vuol dire che non
+lo sappiamo. Perciò a ogni buco si chiede perché: a Stationsplein c’era manutenzione, e per Parkweg non lo sa nessuno.
+
 ## Contesto storico
 
 La direttiva 2008/50/CE fissa per il biossido di azoto un valore limite

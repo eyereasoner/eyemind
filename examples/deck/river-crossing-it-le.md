@@ -8,6 +8,12 @@
 
 Come può il contadino portare il lupo, la capra e il cavolo sulla riva sinistra in sette traversate?
 
+## Risposta intuitiva
+
+Ci sono due modi. Il problema è la capra, che non può restare né con il lupo né con il cavolo. Perciò passa per prima.
+Il trucco è riportarla *indietro* una volta, quando arriva il successivo. Che sia il lupo o il cavolo non cambia
+nulla, ed ecco perché i piani sono due.
+
 ## Contesto storico
 
 Il problema 18 della raccolta medievale Propositiones ad acuendos iuvenes contiene l’enigma del lupo, della capra e del cavolo. [Propositiones, 18](https://la.wikisource.org/wiki/Propositiones_ad_juvenes_acuendos)

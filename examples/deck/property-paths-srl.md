@@ -12,6 +12,13 @@ How can the same two parent edges give both a grandparent relation and child-to-
 
 ---
 
+## Intuitive answer
+
+By walking along them in different ways. Take two "parent of" steps in a row, and you are at a grandchild. Take one
+step backwards, and you go from child to parent. So nobody has to write down the other relations.
+
+---
+
 ## Historical background
 
 SPARQL 1.1 added property paths in 2013 so a pattern could follow several

@@ -8,6 +8,12 @@
 
 Quanto paga o complemento abaixo do limite de rendimento? O que acontece no limite?
 
+## Resposta intuitiva
+
+Paga o que falta até ao limite, aqui 12345,68 cêntimos de euro, e mesmo no limite, nada. É como encher um copo até um
+risco: deita-se o que falta. Se o copo já chega ao risco, não há nada a deitar, e o pedido é recusado. O eyemind conta
+em centésimos de cêntimo, para que nada se perca a arredondar.
+
 ## Contexto histórico
 
 A lei neerlandesa de participação de 2015 prevê um complemento até ao mínimo social. O programa fictício ilustra o cálculo com um limite fixo. [Participatiewet](https://nl.wikipedia.org/wiki/Participatiewet)

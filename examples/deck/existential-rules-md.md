@@ -9,6 +9,11 @@
 Every person has a parent, and every customer who ordered has an invoice.
 How can a rule say so when nobody has named the parent or the invoice?
 
+## Intuitive answer
+
+By giving the unknown one a placeholder, such as "parent 1". It says that there is somebody, and no more. Each person
+gets a placeholder of their own. Dan and Fay do not need one, because we know that Eve is their parent.
+
 ## Historical background
 
 The chase grew out of work on database dependencies. In 1979 Maier,

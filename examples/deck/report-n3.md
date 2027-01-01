@@ -12,6 +12,14 @@ How can numeric calculations become an ordered text report?
 
 ---
 
+## Intuitive answer
+
+Calculate first and write afterwards. Each product gives a line: six times 0.50 is 3.00. Put a number on each line
+that says where it belongs, like page numbers on loose sheets. It no longer matters in which order the lines are
+found, because they are sorted at the end.
+
+---
+
 ## Historical background
 
 Notation3 is the product of Tim Berners-Lee; the W3C Team Submission by

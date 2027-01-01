@@ -10,6 +10,12 @@ A wall 0.2 meters thick, with an area of 12 square meters and a
 conductivity of 0.8 W/(m K), separates a room at 21 degrees Celsius from the
 outside at -4. How much heat does it lose, and is that above 1000 watts?
 
+## Intuitive answer
+
+It loses 1200 watts, so yes. Heat leaks through a wall as water through a dike. The higher the difference between the
+two sides and the larger the wall, the more gets through. The thicker the wall, the less. Here it is 25 degrees warmer
+inside, and the wall is large and not very thick.
+
 ## Historical background
 
 Joseph Fourier stated that the heat flow through a body is proportional to

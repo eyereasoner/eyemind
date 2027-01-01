@@ -13,6 +13,14 @@ give each a deterministically named mother?
 
 ---
 
+## Intuitive answer
+
+By making the name out of the person. "The mother of Tom" goes through a recipe that always gives the same result, so
+whoever asks again gets the same name. Ann is another person, so her mother gets another name. We know no more about
+the two than that they exist.
+
+---
+
 ## Historical background
 
 The signs of logic are younger than its ideas. Giuseppe Peano wrote ∃x for

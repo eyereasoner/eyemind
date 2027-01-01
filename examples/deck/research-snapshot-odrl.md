@@ -16,6 +16,14 @@ Which requests can go ahead, and what is still missing for the others?
 
 ---
 
+## Intuitive answer
+
+The first one can go ahead. The second did the same research, but nowhere does it say that attribution was recorded,
+so it has to wait. That is not a no: as soon as the evidence is there, it may become a yes. The third is for
+marketing, and that falls outside the permission.
+
+---
+
 ## Historical background
 
 W3C's 2018 ODRL Recommendation made logical constraints and duties part of the

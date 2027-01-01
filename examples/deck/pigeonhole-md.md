@@ -10,6 +10,15 @@ Five pigeons come home to a loft with four holes, and we do not see who goes
 where. Is some hole crowded? You know the answer at once. How does a program
 prove it without trying every arrangement?
 
+## Intuitive answer
+
+By counting, as you do. Five pigeons need five places and there are only four, so two of them have to share. You see that without
+placing a single pigeon.
+
+A program that tries every arrangement has 4 × 4 × 4 × 4 × 4 = 1024 of them to go through, and with more pigeons it soon never
+ends. This page lets eyemind count as you do. Suppose no hole is crowded. Then the four holes together hold at most four pigeons, and yet
+five came home. That cannot be, so some hole is crowded, and nobody had to ask who sleeps where.
+
 ## Historical background
 
 The idea appears in a book by Jean Leurechon in 1622. It is often named after

@@ -8,6 +8,12 @@
 
 Når Alex med en dagsbiljett utställningen oavsett väg?
 
+## Intuitivt svar
+
+Ja, så länge alla dörrar är öppna. Tänk baklänges från utställningen. Från vart och ett av de tre rummen i slutet
+kommer man in. Gården och galleriet leder bara till de rummen, så de duger också. Då duger även entrén, hur man än
+svänger. Stäng en dörr, och det är inte längre säkert: kanske kommer man fram, men det är inte utlovat.
+
 ## Historisk bakgrund
 
 Gentzen formaliserade bevis genom uppdelning i fall. Här är tillgången säker när varje gren av vägen leder till utställningen. [Gerhard Gentzen (1935)](https://geodesic.mathdoc.fr/item/MZ_1935__39_168546/)

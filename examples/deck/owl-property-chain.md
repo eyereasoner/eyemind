@@ -21,6 +21,14 @@ this kind of declaration, not the rest of OWL.
 
 ---
 
+## Intuitive answer
+
+Alice is Carol's grandparent and Bob is Dave's. Take two steps in a row, each from parent to child, and you are at a
+grandchild. The chain says just that: first this step, then that one. Alice and Dave are three steps apart, so they do
+not count.
+
+---
+
 ## Historical background
 
 A brother of a parent is an uncle. The word stands for one relationship made

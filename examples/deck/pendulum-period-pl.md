@@ -10,6 +10,12 @@ A pendulum one meter long swings in a gravity of pi squared meters per
 second squared. For small swings, is its period within 0.01 seconds of two
 seconds?
 
+## Intuitive answer
+
+Yes, it is exactly two seconds, as far as the floats can tell. A longer pendulum is slower, and stronger gravity makes
+it faster. Here gravity was chosen so that π falls away: 2π divided by π is 2. On Earth it is just a little different,
+and so a pendulum of one metre ticks almost in seconds.
+
 ## Historical background
 
 Christiaan Huygens, in *Horologium Oscillatorium* (1673), gave the relation

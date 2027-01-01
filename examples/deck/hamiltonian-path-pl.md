@@ -10,6 +10,12 @@ An undirected graph has six vertices, v1 to v6, and eleven edges. How many
 paths visit every vertex exactly once, following an edge at every step, and
 how does the path that starts v5, v1, v2, v3, v6 end?
 
+## Intuitive answer
+
+There are 120, and the path ends in v4. Think of a postman who has to visit six houses once each. At every house, go
+on along a street to a house where you have not been yet. Stuck before all six are done? Then that route does not
+count. Each route can also be walked backwards, so there are really 60.
+
 ## Historical background
 
 William Rowan Hamilton devised the Icosian game in 1857: find a cycle along

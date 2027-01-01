@@ -11,6 +11,12 @@ proposition p becomes known on the left and q on the right, and what is known
 stays known. Which of these hold at root: p implies p or q, the double
 negation of p or q, p or q itself, and excluded middle, p or not p?
 
+## Intuitive answer
+
+The first two hold, and the last two do not. Here "true" means "we know it now". At the root we do not know yet
+whether the road goes left or right, so we cannot say that p or q holds. But we do know that it can never be ruled
+out. That is a weaker claim, and it does hold.
+
 ## Historical background
 
 Saul Kripke gave intuitionistic logic a semantics of growing information in

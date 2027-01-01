@@ -10,6 +10,12 @@ The continued fraction of √2 is [1; 2, 2, 2, ...], with the convergents 1/1,
 3/2, 7/5, 17/12, ... What are the convergents at index 10 and 15, and does
 every convergent P/Q up to index 15 satisfy P² − 2Q² = ±1?
 
+## Intuitive answer
+
+At index 10 it is 8119/5741 and at index 15 it is 665857/470832, and yes, all sixteen do. √2 itself is never a
+fraction, but fractions can creep up to it, one too low, the next too high. P² − 2Q² measures by how much you miss. It
+is always one single unit, and you cannot come closer with whole numbers.
+
 ## Historical background
 
 Theon of Smyrna, in the second century, described the side and diagonal

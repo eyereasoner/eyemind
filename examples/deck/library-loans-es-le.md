@@ -8,6 +8,11 @@
 
 ¿Qué préstamo está atrasado el 28 de noviembre de 2026 y quién recibe el aviso?
 
+## Respuesta intuitiva
+
+El préstamo 1 está atrasado, y Ann recibe el aviso. Un préstamo está atrasado cuando la fecha ha pasado y el libro no
+ha vuelto. El segundo libro ha vuelto. El tercero todavía tiene tiempo. Solo el de Ann cumple las dos cosas.
+
 ## Contexto histórico
 
 Robert Kowalski desarrolló Logical English para escribir reglas legibles. Aquí las reglas usan registros de préstamos en RDF. [Robert Kowalski](https://en.wikipedia.org/wiki/Robert_Kowalski)

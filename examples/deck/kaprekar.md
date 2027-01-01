@@ -25,6 +25,14 @@ D. R. Kaprekar noticed that every starting number ends up at **6174**.
 
 ---
 
+## Intuitive answer
+
+Yes. The order of the digits does not matter, because you sort them anyway. So 1234 and 4321 are the same case, and of
+some nine thousand numbers only 705 cases are left. eyemind follows each of them and looks for one that is not at 6174
+after seven steps. There is none.
+
+---
+
 ## Historical background
 
 D. R. Kaprekar described the special role of 6174 in four-digit rearrangement

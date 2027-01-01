@@ -8,6 +8,12 @@
 
 Que grafos têm a propriedade do diamante depois de acrescentar laços?
 
+## Resposta intuitiva
+
+A bifurcação unida e a aresta isolada, mas não a bifurcação aberta. Dois amigos separam-se num cruzamento. Podem
+reencontrar-se depois de mais um passo cada um? Com um laço também se pode ficar parado. Isso ajuda quando só havia um
+caminho, porque quem já lá está pode esperar. Não ajuda quando dois caminhos se afastam.
+
 ## Contexto histórico
 
 Bezem formalizou em Isabelle a preservação da propriedade do diamante no fecho reflexivo. Aqui verificamos três grafos finitos concretos. [Marc Bezem, Isabelle](https://isabelle.in.tum.de/library/HOL/HOL-Examples/Coherent.html)

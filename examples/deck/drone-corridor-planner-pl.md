@@ -13,6 +13,12 @@ cost, a belief that it succeeds and a comfort score, all illustrative. With
 at most seven actions, which plans have a belief above 0.94 and a cost
 below 0.03?
 
+## Intuitive answer
+
+There are 17. Each plan carries an account along. With every step the time and the cost go up, and the chance that it
+all succeeds goes down a little. The simplest plan flies to Brugge and then follows the public coastline. All plans
+that stay within the two limits are on the list. Choosing among them is left to you.
+
 ## Historical background
 
 Richard Fikes and Nils Nilsson developed STRIPS at SRI International in

@@ -12,6 +12,14 @@ Do separate rule heads create distinct witnesses when they have the same premise
 
 ---
 
+## Intuitive answer
+
+Yes. One rule says "there is a cat" and the other "there is a British Shorthair". Both speak of an animal without a
+name, and each makes a placeholder of its own. The two might be the same animal, but nobody said so. So there are two
+placeholders, and as names they differ.
+
+---
+
 ## Historical background
 
 What does a node without a name mean? The RDF Semantics of 2004, edited by

@@ -8,6 +8,12 @@
 
 Hvilke grafer har diamantegenskaben, når løkkerne er tilføjet?
 
+## Intuitivt svar
+
+Den samlede forgrening og den enlige kant, men ikke den åbne forgrening. To venner skilles i et kryds. Kan de mødes
+igen efter et skridt mere hver? Med en løkke må man også blive stående. Det hjælper, når der kun var en vej, for den,
+der allerede er der, kan vente. Det hjælper ikke, når to veje går hver sin vej.
+
 ## Historisk baggrund
 
 Bezem formaliserede i Isabelle, at refleksiv lukning bevarer diamantegenskaben. Her kontrollerer vi tre konkrete endelige grafer. [Marc Bezem, Isabelle](https://isabelle.in.tum.de/library/HOL/HOL-Examples/Coherent.html)

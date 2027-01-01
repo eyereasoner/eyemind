@@ -8,6 +8,13 @@
 
 Un gruppo di ricerca fittizio si chiede se i tetti riflettenti abbassino le temperature interne massime. Un pilota registra un raffreddamento, una replica un effetto incerto, e una correzione della replica registra infine un raffreddamento. Come cambia la valutazione, e quali rapporti sostengono ogni revisione?
 
+## Risposta intuitiva
+
+Passa da «sostegno preliminare» a «risultati misti», e poi a «sostegno ripetuto». Un giudizio appartiene a una data.
+In marzo non si poteva sapere niente della correzione di aprile. Ogni valutazione guarda quindi solo ciò che c’era
+allora. La correzione prende il posto del vecchio rapporto, ma non lo cancella. Si vede ancora perché in marzo si
+dubitava.
+
 ## Contesto storico
 
 L'espressione crisi della replicazione nacque all'inizio degli anni 2010, quando i ricercatori si accorsero che molti risultati pubblicati non reggevano alla ripetizione. Nel 2015 il Reproducibility Project: Psychology, coordinato da Brian Nosek, ripeté 100 studi; dei 97 studi originali con effetti significativi, il 36% fu replicato con successo. L'esempio ragiona allo stesso modo su uno studio fittizio. [Replication crisis, Wikipedia](https://en.wikipedia.org/wiki/Replication_crisis)

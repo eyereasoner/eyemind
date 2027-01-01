@@ -15,6 +15,11 @@ trein. Welke steden bereikt Amsterdam, en welke niet? Het is het
 [treinnetwerk](https://eyereasoner.github.io/eyemind/examples/deck/train-network)
 van het Logic Script-voorbeeld, nu in het Nederlands.
 
+## Intuïtief antwoord
+
+Brussel, Parijs en Lyon, en je kunt ook weer terug naar Amsterdam. Volg de treinen en vink elke stad af waar je komt.
+Brengt geen enkele trein je nog ergens nieuw, dan ben je klaar. Londen heeft geen vinkje, dus daar kom je niet.
+
 ## Historische achtergrond
 
 Bereikbaarheid in een graaf is de transitieve afsluiting van zijn

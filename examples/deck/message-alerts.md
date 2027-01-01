@@ -7,6 +7,12 @@
 A sensor reports 21, 29 and 22 degrees in three RDF Messages of one log.
 Which message raises an overheat alert, when the whole log is read at once?
 
+## Intuitive answer
+
+The second, with 29 degrees. Each message is looked at by itself and held against the limit of 25. The one before it
+and the one after it stay below. Since every reading stays in its own message, the alert also knows which sensor and
+which moment it is about.
+
 ## Historical background
 
 The RDF Messages living document of the W3C RSP Community Group, dated

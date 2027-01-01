@@ -8,6 +8,12 @@ Every person gets a record that is owned by that person. How can one rule
 give each person a record of their own, with a name that anyone can
 recompute, rather than a blank node?
 
+## Intuitive answer
+
+By making the name out of the person's own name, as in "record of Alice". Anyone who knows Alice can work out what her
+record is called, and it can never be Bob's. So both statements about one record use the same name, and nobody has to
+hand out numbers.
+
 ## Historical background
 
 How can two computers name the same thing without asking each other? Apollo

@@ -12,6 +12,13 @@ Who descends from Ann along a chain of three parent links?
 
 ---
 
+## Intuitive answer
+
+Of Bob, Cat and Dan. Bob is Ann's child. To find the others, ask the same question again, one generation down: who
+descends from Bob? Each answer is one of Ann's descendants too. It stops at Dan, because Dan has no children.
+
+---
+
 ## Historical background
 
 Reasoning backward from a goal goes back to Robert Kowalski's "Predicate

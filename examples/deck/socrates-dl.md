@@ -8,6 +8,12 @@
 
 Which classes contain Socrates if every human is mortal and every mortal is a living being?
 
+## Intuitive answer
+
+Three classes: the humans, the mortals and the living beings. Think of boxes in boxes. Socrates is in the box of
+humans, that box is in the box of mortals, and that one in the box of living beings. So he is in all three. One rule
+takes him out to the next box, and eyemind repeats it until there is no bigger box.
+
 ## Historical background
 
 The 2014 [RDF Schema recommendation](https://www.w3.org/TR/2014/REC-rdf-schema-20140225/#ch_subclassof)

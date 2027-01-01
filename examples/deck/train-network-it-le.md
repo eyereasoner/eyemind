@@ -8,6 +8,12 @@
 
 Quali città si raggiungono in treno da Amsterdam? Si può tornare al punto di partenza?
 
+## Risposta intuitiva
+
+Bruxelles, Parigi e Lione, e sì, si può anche tornare ad Amsterdam. Seguite i treni e spuntate ogni città in cui
+arrivate. Quando nessun treno porta in una città nuova, avete finito. Londra non ha la spunta, quindi lì non si
+arriva.
+
 ## Contesto storico
 
 La prima ferrovia dei Paesi Bassi aprì nel 1839 sul breve tratto tra

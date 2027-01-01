@@ -8,6 +8,13 @@
 
 Hur förändras fördelningen under tre steg? Vad händer om en rad bara summerar till 99 procent?
 
+## Intuitivt svar
+
+Alfa går från 60 till ungefär 47 procent, beta från 30 till 35 och gamma från 10 till 17. Tänk på tre vattentankar med
+rör emellan. I varje steg rinner en fast del av varje tank över till de andra. Tillsammans är det fortfarande 100
+procent. Summerar en rad bara till 99 finns en läcka någonstans. Då stämmer inte planen, och eyemind räknar inte
+vidare.
+
 ## Historisk bakgrund
 
 Markov undersökte 1913 beroendet mellan på varandra följande bokstäver i Eugen Onegin. I den här kedjan avgör det aktuella tillståndet sannolikheterna för nästa steg. [Andrei Markov (1913)](https://doi.org/10.1017/s0269889706001074)

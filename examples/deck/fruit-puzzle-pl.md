@@ -18,6 +18,12 @@ values and their three pair sums are integers from −22 to 22. Require
 must be nonzero.
 [Puzzle image](https://github.com/user-attachments/assets/deab9a05-f76b-483e-acbc-d96c4a52277b)
 
+## Intuitive answer
+
+There are four ways, such as −1, 4 and 11. With only positive numbers you find nothing within these bounds, so you
+have to allow negative ones as well. eyemind tries all combinations within the limits and calculates with exact
+fractions. So 4 really is four, and not 3.9999. Outside the limits there may be others.
+
 ## Historical background
 
 In 2014, Andrew Bremner and Allan Macleod studied the equation with 4

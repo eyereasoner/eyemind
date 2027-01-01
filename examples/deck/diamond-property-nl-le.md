@@ -8,6 +8,12 @@
 
 Welke graaf behoudt of krijgt de diamanteigenschap na toevoeging van lussen?
 
+## Intuïtief antwoord
+
+De gesloten vork behoudt ze, de losse pijl krijgt ze, en de open vork niet. Jij en een vriend gaan op een kruispunt
+uit elkaar. Kunnen jullie elkaar na nog één stap terugvinden? Met een lus mag je ook blijven staan. Dat helpt als er
+maar één weg was, want wie er al is, kan wachten. Het helpt niet als twee wegen uit elkaar lopen.
+
 ## Historische achtergrond
 
 Bezem formaliseerde het behoud van de diamanteigenschap bij reflexieve afsluiting in Isabelle. Hier onderzoeken we drie afzonderlijke eindige grafen. [Marc Bezem, Isabelle](https://isabelle.in.tum.de/library/HOL/HOL-Examples/Coherent.html)

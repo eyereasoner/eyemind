@@ -8,6 +8,12 @@
 
 One file concerns a tree in postcode area 1012. A second file lies in 1019. Which minimum distance to the property boundary does the model give, and which data are needed for the follow-up questions?
 
+## Intuitive answer
+
+One metre for the tree in 1012 and two metres for the one in 1019. The law gives two metres, unless a local rule says
+otherwise. The local rule in this example holds only in 1012. So first ask whether the special rule applies, and fall
+back on the general one if not. For the follow-up questions something is missing, and each file names the first item.
+
 ## Historical background
 
 The Netherlands got its own Civil Code in 1838, with a strong French

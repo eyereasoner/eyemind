@@ -8,6 +8,12 @@
 
 Can both Eli and Finn descend from Alice even though Ben is an ancestor of only one of them?
 
+## Intuitive answer
+
+Yes, each through another child. Two branches leave Alice, and Eli and Finn are at the end of different ones. Ben is
+on one branch only, so he is an ancestor of one of the two. Start at Alice, go down along every branch, and you meet
+them both.
+
 ## Historical background
 
 Counting descendants is harder than counting ancestors, since nobody knows

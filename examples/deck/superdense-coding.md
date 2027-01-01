@@ -21,6 +21,14 @@ over just one qubit**.
 
 ---
 
+## Intuitive answer
+
+Yes, always. Think of waves that strengthen or cancel each other. In this simple model a reading counts only when it
+can be reached in an odd number of ways. The right message can be reached in one way. A wrong one is reached in two
+ways, which cancel, or in none at all.
+
+---
+
 ## Historical background
 
 Charles Bennett and Stephen Wiesner described superdense coding in 1992.

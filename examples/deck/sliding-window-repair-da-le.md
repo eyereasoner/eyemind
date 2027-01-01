@@ -8,6 +8,12 @@
 
 Hvilke beskeder kommer ind i eller falder ud af vinduet? Hvornår er dørens tilstand afgjort?
 
+## Intuitivt svar
+
+Besked 5 og 6 kommer ind, 2 og 3 falder ud, og fra 5 er døren lukket. Vinduet viser tre beskeder. Når der kommer en
+ny, falder den ældste ud. Modsiger de hinanden, vinder den med højest prioritet. Er de lige stærke, som ved 4, gætter
+systemet ikke. Det siger, at det ikke ved det endnu.
+
 ## Historisk baggrund
 
 Omkring 2003 opstod systemer som Aurora, der besvarer spørgsmål om data, som

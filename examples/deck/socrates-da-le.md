@@ -8,6 +8,12 @@
 
 Sokrates er et menneske, og klassen af mennesker er en underklasse af de dødelige. Hvilke klasser tilhører Sokrates? Versionerne i Logic Script, Notation3 og SPARQL RL stiller det samme spørgsmål med den samme struktur: en generel regel følger klassehierarkiet.
 
+## Intuitivt svar
+
+Til menneskene, som der står, og også til de dødelige. Tænk på en æske i en større æske: det, der ligger i den lille,
+ligger også i den store. Sokrates ligger i menneskenes æske, og den ligger i de dødeliges æske. En enkelt sætning
+siger det om hvad som helst og om hvilke som helst to æsker.
+
 ## Historisk baggrund
 
 Aristoteles udviklede en systematisk lære om syllogismer. Eksemplet med Sokrates anvender en generel regel på en person. [Aristoteles](https://plato.stanford.edu/entries/aristotle-logic/)

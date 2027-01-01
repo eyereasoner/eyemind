@@ -9,6 +9,12 @@
 A shopper wants help to buy less sugar, and the supermarket wants to sell. The reason is private. What
 can the shop's scanner do when it knows the need and not the reason?
 
+## Intuitive answer
+
+It can warn about a product and point to a better one: the low-sugar biscuits in aisle 7. It is like telling a waiter
+"no sugar, please". That is enough to help you, and the waiter need not know why. And when the shop asks to use the
+note for marketing, the answer is no.
+
 ## Historical background
 
 In August 2025 Ruben Verborgh described this case in

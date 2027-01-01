@@ -9,6 +9,12 @@
 A stall sold bread, cheese and honey on two days. Does the money in the till agree
 with the sales?
 
+## Intuitive answer
+
+On Saturday it does, and on Sunday half a euro is missing. Multiply what was sold by its price, add it up per day, and
+lay the money from the till next to it. Everything is counted to the cent, so the half euro is a real gap and not a
+matter of rounding.
+
 ## Historical background
 
 Merchants in northern Italy compared their totals long before there were

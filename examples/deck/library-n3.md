@@ -13,6 +13,14 @@ has borrowed which title, and which loans are overdue on 28 November 2026?
 
 ---
 
+## Intuitive answer
+
+Ada borrowed *Dune* and *Good Omens*, and both are overdue. Grace borrowed *Solaris*, which has time until December.
+The loans know only the number of a book, and the catalog knows the title that goes with the number. Lay the two side
+by side, and the number joins them. It does not matter that one file is XML and the other JSON.
+
+---
+
 ## Historical background
 
 RDF's original W3C Recommendation in 1999 paired the graph model with an XML

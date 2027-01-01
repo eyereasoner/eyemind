@@ -10,6 +10,12 @@ Ada follows Ben, Ben follows Cara, and Cara follows Ada. Every link is a
 route, and a route extends by one more link when that link ends at Ada. Who
 reaches Ada?
 
+## Intuitive answer
+
+Cara and Ben. Cara follows Ada directly, and Ben does by way of Cara. They stand in a circle, so you would expect that
+Ada reaches herself too. But a route grows here only by a last step that ends at Ada. Ada gets to Ben, and Ben does
+not follow Ada directly, so there it ends.
+
 ## Historical background
 
 Datalog became a separate area around 1977, when Hervé Gallaire and Jack

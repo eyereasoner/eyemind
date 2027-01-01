@@ -8,6 +8,12 @@
 
 Il Maggiolino è bello quando il ramo verde si divide più volte?
 
+## Risposta intuitiva
+
+Sì. Immaginate un sentiero che si biforca di continuo. Il blu porta subito a «bello». Il lato verde si divide tre
+volte e finisce in otto posti, e tutti si chiamano «bello». Ovunque giriate, arrivate lì. Non occorre quindi conoscere
+la strada per conoscere la fine.
+
 ## Contesto storico
 
 Gentzen descrisse come ricavare una conclusione da una disgiunzione provandola in ciascun caso. [Gerhard Gentzen (1935)](https://geodesic.mathdoc.fr/item/MZ_1935__39_168546/)

@@ -8,6 +8,12 @@
 
 Czy Garbus jest piękny, jeśli zielona gałąź rozdziela się na kolejne?
 
+## Intuicyjna odpowiedź
+
+Tak. Wyobraź sobie ścieżkę, która wciąż się rozwidla. Niebieski od razu prowadzi do „piękny”. Zielona strona rozwidla
+się trzy razy i kończy w ośmiu miejscach, a każde nazywa się „piękny”. Gdziekolwiek się skręci, dochodzi się tam. Nie
+trzeba więc znać drogi, żeby znać jej koniec.
+
 ## Tło historyczne
 
 Gentzen opisał reguły wyprowadzania wniosku z alternatywy, gdy da się go dowieść dla każdego przypadku. [Gerhard Gentzen (1935)](https://geodesic.mathdoc.fr/item/MZ_1935__39_168546/)

@@ -16,6 +16,14 @@ level 3, the tools team below it?
 
 ---
 
+## Intuitive answer
+
+Ada and Linus. Hold the list against the demands and strike out whoever fails one: one is on leave, one does not know
+Rust and one does not know it well enough. Ada is at level 3, so she joins the platform team under Grace. Linus joins
+the tools team. He has no manager on record, and that is no reason to drop him.
+
+---
+
 ## Historical background
 
 The first SPARQL Recommendation, of 15 January 2008, already had optional

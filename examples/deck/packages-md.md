@@ -11,6 +11,13 @@ the course comes in signed messages from different parties, and the bookings com
 How do you keep these messages apart, reason over them together, and say things about a message without giving it a
 name that others can misuse? And what happens when a message says that it is fine itself?
 
+## Intuitive answer
+
+Alice and Carol may use the laser cutter. Keep each message in its own envelope, and let the rules look through all
+envelopes at once. Who took the course is in one, and who booked is in another. A message speaks about itself as "this
+message", a phrase that nobody else can use about it. And if it says that it is fine itself, that counts for nothing.
+A letter of recommendation has to come from somebody else.
+
 ## Historical background
 
 The sentence "This sentence is true" is known as the

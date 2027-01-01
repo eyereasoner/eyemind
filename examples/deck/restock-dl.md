@@ -8,6 +8,11 @@
 
 Which items are below the minimum? Which still need an order?
 
+## Intuitive answer
+
+Pencils and pens are low, and only the pencils need an order. Look at each shelf and compare what is there with the
+minimum. Then look at the list of orders. The pens are on it already, so they will come by themselves.
+
 ## Historical background
 
 In 1913 Ford W. Harris worked out how much a business should order at a

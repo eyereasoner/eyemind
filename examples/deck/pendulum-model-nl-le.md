@@ -8,6 +8,12 @@
 
 Welke tolerantie rond twee seconden haalt een slinger van 100 cm bij kleine uitwijkingen?
 
+## Intuïtief antwoord
+
+Die van een honderdste seconde wel, en die van een duizendste niet. De slinger zit er ongeveer zes duizendsten naast.
+Maak eerst van 100 centimeter 1 meter, want de formule wil meters. Vul dan de lengte en de zwaartekracht in. Of het
+“goed genoeg” is, hangt af van hoe streng je bent, en niet van de slinger.
+
 ## Historische achtergrond
 
 In Horologium Oscillatorium (1673) beschreef Christiaan Huygens zijn slingeruurwerk voor astronomische waarnemingen. Hij onderzocht een cycloïde baan om gelijke slingertijden bij verschillende uitwijkingen te verkrijgen.

@@ -8,6 +8,11 @@ Write down the numbers from 2 to 100. Keep the first, strike out its
 multiples, keep the next number still standing, strike out its multiples,
 and repeat. Which numbers up to 100 are prime?
 
+## Intuitive answer
+
+There are 25 of them, from 2 to 97. Strike out every multiple of 2, then of 3, and so on. A number that is still
+standing when its turn comes is no multiple of anything smaller, and that is just what a prime is.
+
 ## Historical background
 
 Nicomachus of Gerasa's Introduction to Arithmetic, from about AD 100, Book

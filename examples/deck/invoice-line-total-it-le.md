@@ -8,6 +8,11 @@
 
 Qual è il totale della Fattura-A?
 
+## Risposta intuitiva
+
+È di 5,80 euro: 2,35 e 2,35 e 1,10. Due righe hanno lo stesso importo, ma sono due righe. Se ogni importo si scrivesse
+una volta sola, il totale sarebbe troppo basso. Anche alla cassa due pani uguali si pagano due volte.
+
 ## Contesto storico
 
 Peppol cominciò nel maggio 2008 come progetto europeo di undici paesi,

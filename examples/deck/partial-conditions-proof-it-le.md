@@ -10,6 +10,13 @@ Per una carta sconto fittizia bisogna avere più di 65 anni il 1° luglio 2026
 e aver guadagnato meno di 20.000 € nel 2025. Lo si può dimostrare
 proteggendo la propria privacy?
 
+## Risposta intuitiva
+
+Sì. Una cosa si può dimostrare in due modi: mettere i dati sul tavolo, oppure portare una conferma di qualcuno che li
+ha visti. Ada mostra una data di nascita e un reddito. Bo mostra solo due biglietti: «più di 65» e «sotto il limite».
+Entrambe le domande soddisfano le condizioni, e di Bo non sappiamo altro. Naturalmente i biglietti devono essere per
+Bo e per queste condizioni.
+
 ## Contesto storico
 
 Nel 1982 Andrew Yao si chiese come due milionari possano scoprire chi dei

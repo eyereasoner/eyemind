@@ -18,6 +18,15 @@ these rules with the three constraints in the example?
 
 ---
 
+## Intuitive answer
+
+Yes. Before you say who is *not* a student, the list of students must be closed. On paper the rules could still reopen
+it, since one of them can derive anything. eyemind traces where each new fact can lead. It finds that naming an
+examiner never makes anyone a student, so the list can be closed first. Then Tim examines, and Ann, who is a student,
+does not.
+
+---
+
 ## Historical background
 
 Küchenmeister, Ivliev, Arndt and Krötzsch proposed chain stratification in

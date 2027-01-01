@@ -12,6 +12,13 @@ Een dossier betreft een boom in postcodegebied 1012. Een tweede dossier
 ligt in 1019. Welke minimale afstand tot de erfgrens geeft het model, en
 welke gegevens zijn nodig voor de vervolgvragen?
 
+## Intuïtief antwoord
+
+Eén meter voor de boom in 1012 en twee meter voor die in 1019. De wet zegt twee meter, tenzij een plaatselijke regel
+iets anders bepaalt. De plaatselijke regel in dit voorbeeld geldt alleen in 1012. Kijk dus eerst of de bijzondere
+regel van toepassing is, en val anders terug op de algemene. Voor de vervolgvragen ontbreekt er nog iets, en bij elk
+dossier staat wat het eerste is.
+
 ## Historische achtergrond
 
 Nederland kreeg in 1838 een eigen Burgerlijk Wetboek, met veel Franse

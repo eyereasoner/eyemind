@@ -9,6 +9,12 @@
 This page is written in Markdown. Aaron Swartz helped design that format.
 Which other work on the open web builds on something Swartz contributed to?
 
+## Intuitive answer
+
+Quite a lot: besides Markdown also RSS 1.0, RDF and Creative Commons, and whatever was built on those, this page
+included. Begin with what Aaron Swartz worked on, and then ask of each thing what was built on it, and so on. It is
+like a family tree, for ideas instead of people.
+
 ## Historical background
 
 John Gruber's [Markdown page](https://daringfireball.net/projects/markdown/)

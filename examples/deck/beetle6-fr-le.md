@@ -8,6 +8,12 @@
 
 Quelles propriétés a la Coccinelle si une voiture ne peut pas être belle ?
 
+## Réponse intuitive
+
+Elle est verte et sympathique, et elle n’est pas jolie. Rayez les possibilités, comme un détective. Ici, les voitures
+ne sont pas belles. Le bleu la rendrait belle, donc elle n’est pas bleue, et alors elle est verte. Une verte est
+sympathique ou jolie. Jolie, elle serait belle aussi, donc elle est sympathique.
+
 ## Contexte historique
 
 Gentzen a donné des règles pour tirer une conclusion d’une disjonction en la prouvant dans chacun des cas. [Gerhard Gentzen (1935)](https://geodesic.mathdoc.fr/item/MZ_1935__39_168546/)

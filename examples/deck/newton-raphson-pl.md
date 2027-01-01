@@ -9,6 +9,12 @@
 Starting from 1.0, 2.0 and 3.0, where does Newton-Raphson iteration find the
 roots of x² − 2, log(x) − 1 and sin(x), to a tolerance of 1e-15?
 
+## Intuitive answer
+
+At the square root of 2, at e and at π. Stand somewhere on the curve and pretend that it is a straight slope. Slide
+down that slope to the ground. That is not quite the place, but it is much closer. Do it again from there. The closer
+you come, the straighter the curve looks, so a few steps are enough.
+
 ## Historical background
 
 Isaac Newton described an iteration for a polynomial root in *De analysi per

@@ -8,6 +8,12 @@
 
 Where did a second morning bring a higher count of the same species?
 
+## Intuitive answer
+
+In the courtyard for the robin, from 1 to 4, and in the orchard for the blue tit, from 2 to 5. Put the two lists next
+to each other and compare the same bird in the same garden. In the orchard the robins went down. A higher number of
+another bird, or in another garden, says nothing.
+
 ## Historical background
 
 The Cornell Lab of Ornithology and the National Audubon Society launched

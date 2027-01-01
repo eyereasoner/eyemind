@@ -8,6 +8,12 @@
 
 En sag angår et træ i postnummerområde 1012. En anden sag ligger i 1019. Hvilken mindsteafstand til skellet giver modellen, og hvilke oplysninger skal de opfølgende spørgsmål bruge?
 
+## Intuitivt svar
+
+En meter for træet i 1012 og to meter for det i 1019. Loven siger to meter, medmindre en lokal regel siger noget
+andet. Den lokale regel i dette eksempel gælder kun i 1012. Spørg altså først, om den særlige regel gælder, og gå
+ellers tilbage til den almindelige. Til de øvrige spørgsmål mangler der stadig noget, og hver sag nævner det første.
+
 ## Historisk baggrund
 
 Nederlandene fik deres egen borgerlige lovbog i 1838 med stærk fransk

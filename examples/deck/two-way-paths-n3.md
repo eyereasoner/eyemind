@@ -13,6 +13,14 @@ reached from `:b`?
 
 ---
 
+## Intuitive answer
+
+All four, b itself included, because you can drive to a neighbour and back. On roads that go both ways you can drive
+in circles for ever. So do as in a maze: put a chalk mark wherever you have been. When you find only places with a
+mark, you have seen everything.
+
+---
+
 ## Historical background
 
 Remembering the answers of a question, so that asking it again does not start

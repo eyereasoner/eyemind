@@ -7,6 +7,12 @@
 How many locations hold each product, how many units are there in total,
 and what are the smallest and largest recorded stock quantities?
 
+## Intuitive answer
+
+Bolts lie in two places, 80 and 120 of them, so 200 in all. Nuts lie in one place, 500 of them. It is like sorting the
+stock cards into one pile per product and then counting each pile. For gears there is no card, so there is no pile and
+nothing to report.
+
 ## Historical background
 
 Counting stock is older than writing. In the ancient Near East small clay

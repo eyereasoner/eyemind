@@ -8,6 +8,12 @@
 
 Can measurements in different units be compared in a common unit?
 
+## Intuitive answer
+
+Yes, as you can compare prices once they are all in euros. Turn each measurement into the same kind of unit first. The
+car turns out to go 10 metres per second, and the table is 2 metres long. For a temperature you must also shift the
+zero, since 0 °F is not the same as no temperature at all.
+
 ## Historical background
 
 The International System of Units was adopted in 1960 to make measurements

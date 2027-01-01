@@ -35,6 +35,14 @@ options are judged alone, rather than seats being shared out.
 
 ---
 
+## Intuitive answer
+
+For three of the four children another school is better. Ada, Bjorn and Davi got the school that is nearest on the
+map, but the walk to it is long, because a river or a motorway can be in the way. Measure the walk instead of the
+straight line, and add what the family prefers. Only Clara's school stays the best.
+
+---
+
 ## Historical background
 
 In England, section 444(5) of the Education Act 1996 prescribes statutory

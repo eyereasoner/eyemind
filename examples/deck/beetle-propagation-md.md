@@ -8,6 +8,11 @@
 
 What can we say about the finish if green means matte and blue means glossy?
 
+## Intuitive answer
+
+That there is one, but not which. A green car is matte and a blue one is glossy, so one unknown turns into another.
+What both finishes share is certain all the same: the car is varnished.
+
 ## Historical background
 
 J. A. Robinson described machine deduction by resolution in 1965.

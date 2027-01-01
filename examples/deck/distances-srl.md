@@ -12,6 +12,14 @@ Which kilometre distances need computing from miles?
 
 ---
 
+## Intuitive answer
+
+Those to Bruges and to Brussels: 48 and 56 kilometres. For Antwerp the sign already says 60, so there is nothing to
+compute. First look whether the answer is there, and only calculate when it is missing. So what was measured is never
+painted over.
+
+---
+
 ## Historical background
 
 A 1959 agreement fixed the international yard at exactly 0.9144 metres.

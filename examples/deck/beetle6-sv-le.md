@@ -8,6 +8,12 @@
 
 Vilka egenskaper har Bubblan om en bil inte kan vara vacker?
 
+## Intuitivt svar
+
+Den är grön och trevlig, och den är inte söt. Stryk möjligheter, som en detektiv. Här är bilar inte vackra. Blå skulle
+göra den vacker, så den är inte blå, och då är den grön. En grön är trevlig eller söt. Söt skulle också göra den
+vacker, så den är trevlig.
+
 ## Historisk bakgrund
 
 Gentzen beskrev hur man kan dra en slutsats ur en disjunktion genom att bevisa den i vart och ett av fallen. [Gerhard Gentzen (1935)](https://geodesic.mathdoc.fr/item/MZ_1935__39_168546/)

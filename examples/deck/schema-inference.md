@@ -9,6 +9,12 @@ way of being related to them. Whoever is a parent, and whoever has one, is
 a person. Which facts follow for Koko the cat, and for Alice, the parent of
 Bob?
 
+## Intuitive answer
+
+Koko is a mammal and an animal, Alice is related to Bob, and both of them are people. The data never says so, but the
+vocabulary does. A word brings its meaning along: who says "parent" also says "related", and also that two people are
+involved.
+
 ## Historical background
 
 In 2004 W3C's RDF Schema gave Web vocabularies standard terms for subclass,

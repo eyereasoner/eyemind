@@ -8,6 +8,12 @@
 
 Efter EU's direktiv om forbrugerrettigheder kan den, der køber på afstand, fortryde inden for 14 dage uden at angive en grund. En webbutik modtager syv fortrydelser. Hvornår slutter hver frist, hvilke fortrydelser gælder, hvilke ordrer har ingen fortrydelsesret, og hvad skal butikken tilbagebetale og hvornår?
 
+## Intuitivt svar
+
+Tre tæller, jakken er to dage for sen, og tre ordrer giver slet ingen fortrydelsesret. Tænk på et æggeur på 14 dage.
+For varer starter det, når de kommer frem. For kaffemaskinen løb det længere, for butikken fortalte først om retten i
+april. En graveret ring, en åbnet ansigtscreme og en færdig reparation kan ikke sælges igen. Der starter uret aldrig.
+
 ## Historisk baggrund
 
 Direktivet fra 2011 samlede reglerne om fjernsalg og salg uden for fast forretningssted i én retsakt og ophævede direktiv 97/7/EF og 85/577/EØF. Dets fortrydelsesregler giver eksemplet dets frister, undtagelser og tilbagebetalingspligter. [Directive 2011/83/EU](https://eur-lex.europa.eu/eli/dir/2011/83/oj)

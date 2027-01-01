@@ -8,6 +8,12 @@
 
 O passe diário de Alex garante acesso à exposição por todos os percursos?
 
+## Resposta intuitiva
+
+Sim, enquanto todas as portas estiverem abertas. Raciocine para trás a partir da exposição. De cada uma das três salas
+do fim pode-se entrar. O pátio e a galeria só levam a essas salas, por isso também servem. Então serve também a
+entrada, vire-se para onde se virar. Feche uma porta e já não é certo: talvez se chegue, mas não está prometido.
+
 ## Contexto histórico
 
 Gentzen formalizou a prova por casos. Neste exemplo há acesso garantido quando cada ramo do percurso dá acesso à exposição. [Gerhard Gentzen (1935)](https://geodesic.mathdoc.fr/item/MZ_1935__39_168546/)

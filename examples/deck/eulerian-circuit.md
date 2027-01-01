@@ -8,6 +8,12 @@ Can you start and finish at the same vertex while traversing every
 undirected edge exactly once? Three networks ask it: one of six vertices,
 an open chain and two disjoint triangles.
 
+## Intuitive answer
+
+In the first network, yes. In the other two, no. Each time you pass through a point, you use one edge to come in and
+one to leave, so every point needs an even number of edges. The chain has loose ends, where you get stuck. The
+triangles are each fine, but there is no way from the one to the other.
+
 ## Historical background
 
 Leonhard Euler's *Solutio problematis ad geometriam situs pertinentis*,

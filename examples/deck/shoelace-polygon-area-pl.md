@@ -11,6 +11,12 @@ A six-sided outline runs through (3, 2), (6, 2), (7, 6), (4, 6), (5, 5) and
 (X1·Y2 − Y1·X2)/2. What is the polygon's oriented area, and what happens
 when the points run the other way?
 
+## Intuitive answer
+
+It is 7.5, and the other way round it is −7.5. Walk along the edge with one end of a rope fixed in the corner of the
+map. The rope sweeps over the ground. What it sweeps over outside the shape on the way out, it takes back on the way
+home. What is left is the shape. In the other direction you take back first, hence the minus sign.
+
 ## Historical background
 
 Albrecht Ludwig Friedrich Meister described the shoelace formula in 1769.

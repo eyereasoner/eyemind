@@ -12,6 +12,12 @@ Il registro pilota conferma che non c’è alcun provvedimento. L’affitto
 del richiedente e quello del partner sono ancora sconosciuti. Quali
 risultati possiamo già calcolare?
 
+## Risposta intuitiva
+
+Due. «Falso e qualcosa di ignoto» è falso, qualunque cosa sia l’ignoto. «Vero o qualcosa di ignoto» è vero. Gli altri
+dieci devono aspettare un affitto, e ciascuno dice quale. Il provvedimento che manca non è una lacuna: il registro
+conferma che non c’è, e questo lo sappiamo.
+
 ## Contesto storico
 
 Jan Łukasiewicz pubblicò nel 1920 la prima logica a tre valori esplicita.

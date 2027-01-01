@@ -8,6 +8,12 @@
 
 Jakie cechy ma Garbus, jeśli samochód nie może być piękny?
 
+## Intuicyjna odpowiedź
+
+Jest zielony i sympatyczny, a nie jest ładny. Skreślaj możliwości, jak detektyw. Tutaj samochody nie są piękne.
+Niebieski byłby piękny, więc nie jest niebieski, a zatem jest zielony. Zielony jest sympatyczny albo ładny. Ładny też
+byłby piękny, więc jest sympatyczny.
+
 ## Tło historyczne
 
 Gentzen opisał reguły wyprowadzania wniosku z alternatywy, gdy da się go dowieść dla każdego przypadku. [Gerhard Gentzen (1935)](https://geodesic.mathdoc.fr/item/MZ_1935__39_168546/)

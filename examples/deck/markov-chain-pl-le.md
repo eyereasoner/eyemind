@@ -8,6 +8,12 @@
 
 Jak zmienia się rozkład po trzech krokach? Co się stanie, gdy jeden wiersz sumuje się do 99 procent?
 
+## Intuicyjna odpowiedź
+
+Alfa przechodzi z 60 do około 47 procent, beta z 30 do 35, a gamma z 10 do 17. Pomyśl o trzech zbiornikach z wodą
+połączonych rurami. W każdym kroku stała część każdego zbiornika przepływa do pozostałych. Razem to wciąż 100 procent.
+Jeśli wiersz daje tylko 99, gdzieś jest przeciek. Plan się wtedy nie zgadza i eyemind nie liczy dalej.
+
 ## Tło historyczne
 
 W 1913 roku Markow badał zależność między kolejnymi literami w Eugeniuszu Onieginie. W tym łańcuchu aktualny stan wyznacza prawdopodobieństwa następnego kroku. [Andrei Markov (1913)](https://doi.org/10.1017/s0269889706001074)

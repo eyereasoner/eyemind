@@ -20,6 +20,15 @@ right of withdrawal at all, and what must the shop refund by when?
 
 ---
 
+## Intuitive answer
+
+Three count, the jacket is two days late, and three orders have no right of withdrawal. Think of an egg timer of 14
+days. For goods it starts when they arrive. For the coffee machine it ran longer, because Eva was told of the right
+only in April. An engraved ring, an opened face cream and a finished repair cannot be sold again, so there the timer
+never starts.
+
+---
+
 ## Historical background
 
 The 2011 Consumer Rights Directive brought distance-selling and

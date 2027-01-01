@@ -8,6 +8,12 @@ The parent links of a family are kept in a named graph, `ex:family`. How do
 ancestry rules derive new links inside that graph, without stating them in
 the default graph?
 
+## Intuitive answer
+
+By taking the address of the graph along. Think of the family's links as written in a notebook of their own. The rule
+reads two links in a notebook and writes the new one in that same notebook. So the ancestors end up in the family's
+notebook, and the table stays empty.
+
 ## Historical background
 
 Work on named graphs in 2005 tied the identity of a graph to its provenance

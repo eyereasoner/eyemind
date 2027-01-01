@@ -8,6 +8,12 @@
 
 Welche drei Längen bilden ein Dreieck und wie groß ist sein Flächeninhalt?
 
+## Intuitive Antwort
+
+Die meisten, und 3, 4, 5 hat einen Flächeninhalt von 6. Nehmen Sie drei Stäbchen. Sind die beiden kurzen zusammen
+länger als das lange, bilden sie ein Dreieck. Sind sie genau gleich lang, liegen sie flach darauf, und es gibt keine
+Fläche. Sind sie kürzer, treffen sie sich nie. Ist es ein Dreieck, sagen allein die Längen, wie groß es ist.
+
 ## Historischer Hintergrund
 
 In Metrica I.8 berechnet Heron den Flächeninhalt aus den drei Seiten. Sein Dreieck mit den Seiten 7, 8 und 9 kommt auch hier vor. [Metrica I.8](https://geometor.github.io/heron/metrica/book_01/prop_08/)

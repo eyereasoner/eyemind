@@ -8,6 +8,12 @@
 
 Quale tolleranza intorno a due secondi rispetta un pendolo di 100 cm per piccole oscillazioni?
 
+## Risposta intuitiva
+
+Quella di un centesimo di secondo sì, quella di un millesimo no. Il pendolo sbaglia di circa sei millesimi.
+Trasformate prima 100 centimetri in 1 metro, perché la formula vuole metri. Mettete poi la lunghezza e la gravità. Se
+sia «abbastanza buono» dipende da quanto si è severi, e non dal pendolo.
+
 ## Contesto storico
 
 In Horologium Oscillatorium (1673), Christiaan Huygens descrisse il proprio orologio a pendolo per le osservazioni astronomiche. Studiò un percorso cicloidale per ottenere periodi uguali ad ampiezze diverse.

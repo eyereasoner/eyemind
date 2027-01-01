@@ -8,6 +8,12 @@
 
 Comment le fermier peut-il faire passer le loup, la chèvre et le chou sur la rive gauche en sept traversées ?
 
+## Réponse intuitive
+
+Il y a deux façons. Le problème, c’est la chèvre : elle ne peut rester ni avec le loup ni avec le chou. Elle passe
+donc en premier. L’astuce est de la *ramener* une fois, quand le suivant arrive. Que ce soit le loup ou le chou ne
+change rien, et voilà pourquoi il y a deux plans.
+
 ## Contexte historique
 
 Le problème 18 du recueil médiéval Propositiones ad acuendos iuvenes présente l’énigme du loup, de la chèvre et du chou. [Propositiones, 18](https://la.wikisource.org/wiki/Propositiones_ad_juvenes_acuendos)

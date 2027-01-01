@@ -8,6 +8,12 @@
 
 Ett fiktivt forskarlag frågar om reflekterande tak sänker de högsta inomhustemperaturerna. En pilotstudie redovisar avkylning, en replikering en oklar effekt, och en rättelse av replikeringen till slut avkylning. Hur ändras bedömningen, och vilka rapporter stöder varje granskning?
 
+## Intuitivt svar
+
+Från ”preliminärt stöd” till ”blandade fynd”, och sedan till ”upprepat stöd”. Ett omdöme hör till ett datum. I mars
+kunde man inte veta något om rättelsen i april. Varje bedömning ser alltså bara på det som fanns då. Rättelsen tar den
+gamla rapportens plats men suddar inte ut den. Man kan fortfarande se varför man tvivlade i mars.
+
 ## Historisk bakgrund
 
 Uttrycket replikeringskris myntades i början av 2010-talet, när forskare insåg att många publicerade resultat inte höll vid upprepning. År 2015 upprepade Reproducibility Project: Psychology, samordnat av Brian Nosek, 100 studier; av 97 ursprungliga studier med signifikanta effekter replikerades 36 % framgångsrikt. Exemplet resonerar på samma sätt om en fiktiv studie. [Replication crisis, Wikipedia](https://en.wikipedia.org/wiki/Replication_crisis)

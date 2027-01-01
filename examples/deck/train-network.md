@@ -7,6 +7,12 @@
 Which cities can you reach from Amsterdam by taking at least one train?
 Which cities on the network are unreachable from there?
 
+## Intuitive answer
+
+All of them except London. From Amsterdam you reach Brussels, Paris and Lyon, and there is also a way back to
+Amsterdam. Follow the trains and tick off every city you visit. When no train leads to a new city, you are done, and
+whatever has no tick cannot be reached.
+
 ## Historical background
 
 On 4 June 1996 Thalys began running fast trains between Paris, Brussels and

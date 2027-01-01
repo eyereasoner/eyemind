@@ -11,6 +11,12 @@
 Alice and Bob are registered. Which badge belongs to each visitor? Does
 Alice have a blue badge? Whose badge is `["badge", bob]`?
 
+## Intuitive answer
+
+Alice has Alice's badge and Bob has Bob's. There is no blue badge, and `["badge", bob]` is Bob's. The badge is made
+out of the name, like a name tag at a conference. So you can read from the badge whose it is, and two visitors never
+get the same one. "Blue" is not a name of a visitor, so nobody has that badge.
+
 ## Historical background
 
 Skolemization, named after the Norwegian mathematician Thoralf Skolem,

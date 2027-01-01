@@ -8,6 +8,11 @@
 
 ¿Es bello el Escarabajo si lo es en cada uno de los dos colores posibles?
 
+## Respuesta intuitiva
+
+Sí, tenga el color que tenga. Si es verde, es bello. Si es azul, también es bello. Así que no hace falta salir a
+mirar. Que sea verde es otra cosa, porque igual podría ser azul.
+
 ## Contexto histórico
 
 Gentzen describió cómo deducir una conclusión de una disyunción mediante una prueba en cada caso. [Gerhard Gentzen (1935)](https://geodesic.mathdoc.fr/item/MZ_1935__39_168546/)

@@ -8,6 +8,12 @@ Three disks sit on the left peg, the largest at the bottom. Which moves
 carry them to the right peg, one disk at a time, never putting a larger
 disk on a smaller one, with the center peg as a spare?
 
+## Intuitive answer
+
+Seven moves. To move the big disk you must first get the two smaller ones out of the way. That is the same puzzle with
+two disks. Then move the big one, and put the two back on top, which is the same puzzle again. So every size of the
+puzzle is solved with the one that is one disk smaller.
+
 ## Historical background
 
 Édouard Lucas brought out the Tower of Hanoi in 1883, attributing it on

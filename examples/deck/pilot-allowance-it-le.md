@@ -8,6 +8,13 @@
 
 Quanto si riceve sotto la soglia di reddito? Che cosa succede esattamente sulla soglia?
 
+## Risposta intuitiva
+
+Si riceve ciò che manca fino alla soglia, qui 12345,68 centesimi di euro, e proprio sulla soglia niente. È come
+riempire un bicchiere fino a una riga: si versa ciò che manca. Se il bicchiere è già pieno fino alla riga, non c’è
+niente da versare, e la domanda è respinta. eyemind conta in centesimi di centesimo, così arrotondando non si perde
+niente.
+
 ## Contesto storico
 
 La legge neerlandese sulla partecipazione del 2015 prevede un’integrazione del reddito fino al minimo sociale. Il programma fittizio illustra il calcolo con una soglia fissa. [Participatiewet](https://nl.wikipedia.org/wiki/Participatiewet)

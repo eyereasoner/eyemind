@@ -26,6 +26,15 @@ ahead under the proposal, and what would the proposal change?**
 
 ---
 
+## Intuitive answer
+
+Under the rules of today only r10 can go ahead at once, and under the proposal r1 as well. Each session has to pass
+two doors. The first is the hospital's policy on the data, and the second is the rule about trackers. One closed door
+is enough to stop it. The proposal changes only the second door, so a patient who withdrew consent notices no
+difference.
+
+---
+
 ## Historical background
 
 The ePrivacy Directive established rules on access to information in a user's

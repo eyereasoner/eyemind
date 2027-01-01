@@ -16,6 +16,14 @@ arithmetic.
 
 ---
 
+## Intuitive answer
+
+The totals are 245, 25 and 0, and only the first is above 200. Start from the invoices and not from the lines. Then an
+invoice without lines also gets its turn, and the sum of nothing is 0. Who starts from the lines would forget that
+invoice 3 exists.
+
+---
+
 ## Historical background
 
 Notation3 rules with built-in functions were run by cwm, "a general-purpose

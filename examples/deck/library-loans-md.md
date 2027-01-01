@@ -9,6 +9,12 @@
 A library publishes its loans as RDF. Which loan is overdue on 28 November
 2026, whom does the library remind, and what would a lost copy cost?
 
+## Intuitive answer
+
+Loan 1 is overdue, Ann gets the reminder, and a lost copy would cost 15.45. A loan is overdue when its due date has
+passed and the book is not back, and that is so only for Ann's. The library publishes the price of the book, 12.95,
+and the page adds its own fee of 2.50.
+
 ## Historical background
 
 In 2006 Tim Berners-Lee wrote down the rules of

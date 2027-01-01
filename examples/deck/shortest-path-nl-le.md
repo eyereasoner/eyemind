@@ -8,6 +8,12 @@
 
 Wat zijn de snelste routes van het atrium naar de haven?
 
+## Intuïtief antwoord
+
+Er zijn er twee even snel: via de bibliotheek en via de tuin, elk in tien minuten. De directe weg lijkt korter, maar
+duurt vijftien minuten. Vergelijk alle routes en houd die over waar geen andere van wint. De weg terug telt niet mee,
+want een rondje lopen levert nooit tijd op.
+
 ## Historische achtergrond
 
 Dijkstra bestudeerde in 1959 kortste routes in gewogen grafen. Dit voorbeeld kan alle routes binnen een kleine lengtegrens opsommen. [Edsger W. Dijkstra (1959)](https://www.cs.utexas.edu/~EWD/ewd08xx/EWD841a.PDF)

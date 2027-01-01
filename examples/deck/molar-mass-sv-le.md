@@ -8,6 +8,12 @@
 
 Vilken molmassa har varje förening? Hur stor del av vattnets massa kommer från syre?
 
+## Intuitivt svar
+
+Vatten har 18,015 gram per mol, glukos är tyngst med 180,156, och 89 procent av vattnet är syre. En formel är en
+inköpslista: H2O är två gånger väte och en gång syre. Slå upp vad var och en väger och lägg ihop. Syre är tungt.
+Därför står det för nästan hela vikten, fast det bara är en atom av tre.
+
 ## Historisk bakgrund
 
 BIPM beskriver molens historia och utvecklingen av atommasseskalan. Exemplet använder avrundade standardvärden i milligram per mol. [BIPM](https://www.bipm.org/en/history-si/mole)

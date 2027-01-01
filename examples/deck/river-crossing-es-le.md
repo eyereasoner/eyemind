@@ -8,6 +8,12 @@
 
 ¿Cómo lleva el granjero al lobo, la cabra y la col a la orilla izquierda en siete cruces?
 
+## Respuesta intuitiva
+
+Hay dos maneras. El problema es la cabra, que no puede quedarse ni con el lobo ni con la col. Por eso pasa la primera.
+El truco es traerla *de vuelta* una vez, cuando llega el siguiente. Que sea el lobo o la col da igual, y por eso hay
+dos planes.
+
 ## Contexto histórico
 
 El problema 18 de la colección medieval Propositiones ad acuendos iuvenes contiene el acertijo del lobo, la cabra y la col. [Propositiones, 18](https://la.wikisource.org/wiki/Propositiones_ad_juvenes_acuendos)

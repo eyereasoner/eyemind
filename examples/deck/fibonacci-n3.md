@@ -12,6 +12,13 @@ What are the Fibonacci numbers at positions 0, 1, 10, 100 and 283?
 
 ---
 
+## Intuitive answer
+
+They are 0, 1, 55, a number of 21 digits and one of 59. Each Fibonacci number is the sum of the two before it. So to
+know number 283, go down to 0 and 1 and add your way back up. Nothing is rounded, so every digit is right.
+
+---
+
 ## Historical background
 
 Leonardo of Pisa included the rabbit population problem in *Liber Abaci*,

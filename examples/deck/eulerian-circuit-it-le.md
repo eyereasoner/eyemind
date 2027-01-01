@@ -8,6 +8,12 @@
 
 Quali grafi ammettono un percorso chiuso che usa ogni arco una volta?
 
+## Risposta intuitiva
+
+Solo il primo. Ogni volta che si passa per un punto serve un arco per entrare e uno per uscire. Perciò ogni punto ha
+bisogno di un numero pari di archi. La catena ha i capi liberi, e lì ci si blocca. I due triangoli vanno bene ciascuno
+per sé, ma nessuna strada porta dall’uno all’altro.
+
 ## Contesto storico
 
 Eulero studiò i percorsi attraverso i ponti di Königsberg. Il grado di un vertice conta gli archi che vi incidono. [Leonhard Euler (1741)](https://scholarlycommons.pacific.edu/euler-works/53/)

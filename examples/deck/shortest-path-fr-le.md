@@ -8,6 +8,12 @@
 
 Quels sont les itinéraires les plus rapides de l’atrium au port ?
 
+## Réponse intuitive
+
+Deux sont à égalité : par la bibliothèque et par le jardin, dix minutes chacun. Le chemin direct paraît plus court,
+mais il en prend quinze. Comparez tous les itinéraires et gardez ceux qu’aucun autre ne bat. Le chemin du retour ne
+compte pas, car tourner en rond ne fait jamais gagner de temps.
+
 ## Contexte historique
 
 En 1959, Dijkstra a étudié les plus courts chemins dans les graphes pondérés. Ici, une petite borne permet d’énumérer les itinéraires possibles. [Edsger W. Dijkstra (1959)](https://www.cs.utexas.edu/~EWD/ewd08xx/EWD841a.PDF)

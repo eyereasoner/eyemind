@@ -22,6 +22,15 @@ part?**
 
 ---
 
+## Intuitive answer
+
+For x × x it is 1·x + x·1, for x + 3 it is 1 + 0, and the others are longer. A formula is built from smaller ones,
+like a box of boxes. For each kind of box there is one rule that says what to do with its contents. So you work
+inwards until only x and numbers are left. eyemind does not tidy up the result, and so you can see which rule made
+each part.
+
+---
+
 ## Historical background
 
 Leibniz's 1684 paper set out rules for differential calculus that could be

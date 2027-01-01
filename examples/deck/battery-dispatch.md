@@ -23,6 +23,14 @@ nothing can be sold back to it. The battery loses no energy.
 
 ---
 
+## Intuitive answer
+
+Charge a little, empty it when power is dear, fill it up with the sun, and use some at the end. That costs 28 cents.
+Buy when it is cheap and use when it is dear: that is the idea. The limits make it a puzzle, because the battery is
+small and must end as full as it began. So eyemind looks at every schedule that is allowed and finds none cheaper.
+
+---
+
 ## Historical background
 
 Storing energy when demand is low and releasing it when demand is high is

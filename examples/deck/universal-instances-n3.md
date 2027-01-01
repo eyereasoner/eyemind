@@ -17,6 +17,14 @@ mothers apart?
 
 ---
 
+## Intuitive answer
+
+Yes. "Everyone has a mother" works like a machine: put in a person, and out comes that person's mother. Put in Bob and
+you get one unnamed woman, put in Liz and you get another. The sentence does not say that they are two different
+women. eyemind only does not claim that they are the same.
+
+---
+
 ## Historical background
 
 "Everyone has a mother" puts one quantifier inside another. Aristotle's

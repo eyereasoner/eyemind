@@ -14,6 +14,12 @@ person range. Every colleague relation is also a knows relation.
 
 What types and relations follow from this directory?
 
+## Intuitive answer
+
+Alice is also an employee and a person, she knows Bob, and Bob is a person. The words themselves tell you so. Who says
+"colleague" also says that the first one is an employee, that the second one is a person, and that they know each
+other. Nobody had to write that down for Alice and Bob.
+
 ## Historical background
 
 OWL became a W3C Recommendation in 2004. OWL 2 introduced profiles, including

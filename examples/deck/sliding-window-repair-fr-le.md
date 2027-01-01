@@ -8,6 +8,12 @@
 
 Quels messages entrent dans la fenêtre ou en sortent, et quand peut-on déterminer l’état de la porte ?
 
+## Réponse intuitive
+
+Les messages 5 et 6 entrent, 2 et 3 sortent, et à partir de 5 la porte est fermée. La fenêtre montre trois messages.
+Quand il en arrive un, le plus ancien sort. S’ils se contredisent, celui qui a la plus haute priorité l’emporte. S’ils
+sont à égalité, comme à 4, le système ne devine pas. Il dit qu’il ne sait pas encore.
+
 ## Contexte historique
 
 Vers 2003 sont apparus des systèmes comme Aurora, qui répondent à des

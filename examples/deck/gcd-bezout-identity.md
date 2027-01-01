@@ -25,6 +25,14 @@ independently that each identity holds?**
 
 ---
 
+## Intuitive answer
+
+Yes, for all seven. Take 48 and 18, and keep taking the smaller from the larger: 48 − 18 − 18 is 12, and 18 − 12 is 6.
+That 6 is the largest common divisor. You only ever subtracted 48s and 18s from each other, so 6 must be made of them:
+three times 18, less 48. Remember the steps, and you have the certificate.
+
+---
+
 ## Historical background
 
 Euclid's algorithm finds a common measure by repeated remainder steps. Reading

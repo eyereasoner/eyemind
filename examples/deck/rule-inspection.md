@@ -18,6 +18,14 @@ its two halves?**
 
 ---
 
+## Intuitive answer
+
+Yes. A rule can be read as a sentence: "if a thing is `a`, then it is `c`". The second rule does not carry out that
+sentence but copies it. The copy keeps the word "it" on both sides, so you still see that both halves are about the
+same thing.
+
+---
+
 ## Historical background
 
 Prolog is homoiconic: its programs are Prolog terms, and

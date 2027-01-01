@@ -8,6 +8,13 @@
 
 Wie groß sind die molaren Massen? Welchen Anteil an der Masse von Wasser hat Sauerstoff?
 
+## Intuitive Antwort
+
+Wasser hat 18,015 Gramm pro Mol, Glucose ist mit 180,156 am schwersten, und 89 Prozent des Wassers sind Sauerstoff.
+Eine Formel ist ein Einkaufszettel: H2O ist zweimal Wasserstoff und einmal Sauerstoff. Schlagen Sie nach, was jedes
+wiegt, und zählen Sie zusammen. Sauerstoff ist schwer. Darum macht er den größten Teil des Gewichts aus, obwohl er nur
+eines von drei Atomen ist.
+
 ## Historischer Hintergrund
 
 Das BIPM dokumentiert die Geschichte des Mols und der Atomgewichtsskala. Das Beispiel verwendet gerundete Standardatomgewichte in Milligramm pro Mol. [BIPM](https://www.bipm.org/en/history-si/mole)

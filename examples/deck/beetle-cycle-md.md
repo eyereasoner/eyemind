@@ -8,6 +8,12 @@
 
 Can circular implications manufacture a fact?
 
+## Intuitive answer
+
+No. "It is large because it is heavy, and heavy because it is large" gives no reason for either. Two people who only
+vouch for each other do not convince anyone. A chain that starts at something known does work: green or blue, the car
+ends up visible.
+
 ## Historical background
 
 [Krom’s 1967 procedure](https://en.wikipedia.org/wiki/2-satisfiability) for binary clauses repeatedly combines implications.

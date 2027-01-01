@@ -7,6 +7,12 @@
 Alice is the parent of Bob and Carol, and Bob is blocked. Who are Alice's
 children, which of them is allowed, and what is the list of her children?
 
+## Intuitive answer
+
+Bob and Carol are her children, and only Carol is allowed. Making the list of children means looking through all links
+once. For "allowed" we look for something that is *not* there: nobody blocked Carol. That is only safe when the whole
+list of blocked people is known.
+
 ## Historical background
 
 Negation as failure concludes that a statement is false when it cannot be

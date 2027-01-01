@@ -12,6 +12,12 @@ Het proefregister bevestigt dat er geen beschikking is. De huur van
 de aanvrager en de huur van de partner zijn nog onbekend. Welke
 uitkomsten kunnen we al berekenen?
 
+## Intuïtief antwoord
+
+Twee. “Onwaar en iets onbekends” is onwaar, wat dat onbekende ook blijkt te zijn. “Waar of iets onbekends” is waar. De
+andere tien moeten wachten op een huur, en bij elke staat op welke. De ontbrekende beschikking is geen gat: het
+register bevestigt dat ze er niet is, en dat weten we dus.
+
 ## Historische achtergrond
 
 Jan Łukasiewicz publiceerde in 1920 de eerste uitgewerkte driewaardige

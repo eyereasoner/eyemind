@@ -12,6 +12,12 @@ Le registre pilote confirme qu’il n’y a pas de décision. Le loyer du
 demandeur et celui du partenaire sont encore inconnus. Quels résultats
 pouvons-nous déjà calculer ?
 
+## Réponse intuitive
+
+Deux. « Faux et quelque chose d’inconnu » est faux, quel que soit cet inconnu. « Vrai ou quelque chose d’inconnu » est
+vrai. Les dix autres doivent attendre un loyer, et chacun dit lequel. La décision absente n’est pas une lacune : le
+registre confirme qu’il n’y en a pas, et cela, nous le savons.
+
 ## Contexte historique
 
 Jan Łukasiewicz publia en 1920 la première logique trivalente explicite. En

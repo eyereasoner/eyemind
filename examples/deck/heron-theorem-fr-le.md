@@ -8,6 +8,13 @@
 
 Quels triplets de longueurs définissent un triangle et quelle est son aire ?
 
+## Réponse intuitive
+
+La plupart, et 3, 4, 5 a une aire de 6. Prenez trois baguettes. Si les deux courtes ensemble sont plus longues que la
+grande, elles forment un triangle. Si elles sont juste aussi longues, elles se couchent sur elle et il n’y a pas
+d’aire. Si elles sont plus courtes, elles ne se rejoignent jamais. Quand c’est un triangle, les longueurs seules
+disent sa taille.
+
 ## Contexte historique
 
 Dans Metrica I.8, Héron calcule l’aire à partir des trois côtés. L’exemple reprend son triangle de côtés 7, 8 et 9. [Metrica I.8](https://geometor.github.io/heron/metrica/book_01/prop_08/)

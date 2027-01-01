@@ -8,6 +8,11 @@
 
 ¿Qué solicitudes cumplen al menos tres de los cinco criterios?
 
+## Respuesta intuitiva
+
+La muestra, con 3, y la completa, con 5. La que casi llega tiene 2, y la vacía tiene 0. Tome la lista y cuente las
+casillas marcadas. Solo cuenta lo que está en la lista: algo extra está bien, pero no da puntos.
+
 ## Contexto histórico
 
 En 1943, McCulloch y Pitts describieron una neurona que se activa al alcanzar un umbral. Aquí una regla cuenta los criterios válidos y fija el umbral en tres. [Warren McCulloch & Walter Pitts (1943)](https://doi.org/10.1007/BF02478259)

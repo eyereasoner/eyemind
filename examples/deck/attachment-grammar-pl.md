@@ -9,6 +9,12 @@
 In “The ranger spots the child with the binoculars,” did the ranger use
 the binoculars, or did the child have them?
 
+## Intuitive answer
+
+It can be either. "With the binoculars" can belong to the child, and it can belong to the spotting. Both are good
+English, and the words do not tell you which. So eyemind gives both readings and does not choose. In real life you
+would look at the scene, or ask.
+
 ## Historical background
 
 Fernando Pereira and David H. D. Warren showed how definite clause

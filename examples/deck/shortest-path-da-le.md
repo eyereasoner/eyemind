@@ -8,6 +8,12 @@
 
 Hvilke ruter fra atrium til havnen er hurtigst?
 
+## Intuitivt svar
+
+To er lige hurtige: gennem biblioteket og gennem haven, ti minutter hver. Den direkte vej ser kortere ud, men tager
+femten. Sammenlign alle ruter, og behold dem, som ingen anden slår. Vejen tilbage betyder ikke noget, for at gå i ring
+sparer aldrig tid.
+
 ## Historisk baggrund
 
 Dijkstra undersøgte i 1959 korteste ruter i vægtede grafer. En lille øvre grænse gør det her muligt at opregne ruterne. [Edsger W. Dijkstra (1959)](https://www.cs.utexas.edu/~EWD/ewd08xx/EWD841a.PDF)

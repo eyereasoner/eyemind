@@ -10,6 +10,13 @@ S3 is the group of the six rearrangements of three objects. Its subgroup H
 holds the identity and the swap of 1 and 2. What are the left cosets of H,
 does the group's order equal H's order times their number, and is H normal?
 
+## Intuitive answer
+
+There are three, of two members each, and 2 × 3 = 6. No, H is not normal. Divide the six rearrangements over little
+boxes. Each box is the subgroup, moved to another place. So all boxes are the same size, nothing falls outside, and
+nothing is in two of them. That is why the size of a subgroup always divides the size of the group. Not normal means
+that it matters from which side you move it.
+
 ## Historical background
 
 Joseph-Louis Lagrange showed in his *Réflexions sur la résolution algébrique

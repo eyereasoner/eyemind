@@ -11,6 +11,12 @@
 In het oorspronkelijke rapport krijgt Milan loopscore 4. In de correctie
 krijgt hij 6. In welke graaf staat welke score?
 
+## Intuïtief antwoord
+
+De 4 staat in het oorspronkelijke rapport en de 6 in de correctie. Elke graaf is een map met een naam erop. eyemind
+leest de score *en* de naam van de map waarin ze zat. De twee getallen botsen dus niet: het is wat twee documenten
+zeggen.
+
 ## Historische achtergrond
 
 TriG werd in 2014 een W3C-aanbeveling. Het formaat kan een RDF-dataset

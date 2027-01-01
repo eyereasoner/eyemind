@@ -8,6 +8,12 @@
 
 Quali sono i percorsi più veloci dall’atrio al porto?
 
+## Risposta intuitiva
+
+Due sono alla pari: dalla biblioteca e dal giardino, dieci minuti ciascuno. La strada diretta sembra più corta, ma ne
+richiede quindici. Confrontate tutti i percorsi e tenete quelli che nessun altro batte. La strada del ritorno non
+conta, perché girare in tondo non fa mai risparmiare tempo.
+
 ## Contesto storico
 
 Nel 1959 Dijkstra studiò i cammini minimi nei grafi pesati. Il limite ridotto di questo esempio permette di enumerare i percorsi. [Edsger W. Dijkstra (1959)](https://www.cs.utexas.edu/~EWD/ewd08xx/EWD841a.PDF)

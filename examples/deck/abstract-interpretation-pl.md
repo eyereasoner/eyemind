@@ -11,6 +11,12 @@ subtracts one in a loop while its value is positive, then divides; the guarded
 program divides only when its value is positive. Tracking only whether the
 value is negative, zero or positive, can either program divide by zero?
 
+## Intuitive answer
+
+The countdown program can, and the guarded one cannot. You need not know the exact number. It is enough to know its
+sign. Take one from a positive number, and the result is positive or zero. The loop stops at zero, and then it
+divides. The guarded program lets only positive numbers through, so zero never gets there.
+
 ## Historical background
 
 Patrick Cousot and Radhia Cousot introduced abstract interpretation in

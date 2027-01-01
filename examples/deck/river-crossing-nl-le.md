@@ -8,6 +8,12 @@
 
 Hoe brengt de boer de wolf, de geit en de kool in zeven overtochten naar de linkeroever?
 
+## Intuïtief antwoord
+
+Er zijn twee manieren. De geit is het probleem, want die kan bij de wolf noch bij de kool blijven. Ze gaat dus als
+eerste over. De truc is om haar één keer *terug* te brengen, wanneer de volgende aankomt. Of dat de wolf is of de kool
+maakt niets uit, en daarom zijn er twee plannen.
+
 ## Historische achtergrond
 
 Opgave 18 uit de middeleeuwse Propositiones ad acuendos iuvenes bevat het probleem van de wolf, de geit en de kool. [Propositiones, 18](https://la.wikisource.org/wiki/Propositiones_ad_juvenes_acuendos)

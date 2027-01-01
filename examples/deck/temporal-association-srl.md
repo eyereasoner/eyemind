@@ -14,6 +14,14 @@ with Berlin?
 
 ---
 
+## Intuitive answer
+
+From 2019 to 2020, and again from 2023 to 2025. Put the strips of time above each other: when she worked there, and
+when the company was in Berlin. Where they overlap, she had a tie with Berlin. An overlap begins with the latest start
+and ends with the earliest end. There are two of them, and the years in between do not count.
+
+---
+
 ## Historical background
 
 In 2005 Claudio Gutierrez, Carlos Hurtado and Alejandro Vaisman proposed

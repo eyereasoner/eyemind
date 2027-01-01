@@ -6,6 +6,12 @@
 
 Who gets an energy grant or a household top-up?
 
+## Intuitive answer
+
+Ann, Cara and Dan get a grant, and Ann and Dan a top-up as well. Lay each application next to the conditions. Bob
+earns too much. Eve has had a grant before. For the others we must know that they did *not* have one, so the list of
+earlier grants has to be complete.
+
 ## Historical background
 
 Andrew Appel and Edward Felten’s 1999 system paired requests with proofs a recipient could verify. Here, a policy decision carries evidence an auditor can inspect later. [Proof-Carrying Authentication](https://www.cs.princeton.edu/~appel/papers/says.pdf)

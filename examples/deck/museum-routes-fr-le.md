@@ -8,6 +8,13 @@
 
 Le billet journalier d’Alex garantit-il l’accès à l’exposition quel que soit le parcours ?
 
+## Réponse intuitive
+
+Oui, tant que toutes les portes sont ouvertes. Raisonnez à rebours depuis l’exposition. De chacune des trois salles du
+bout, on peut entrer. La cour et la galerie ne mènent qu’à ces salles, elles conviennent donc aussi. Alors l’entrée
+convient également, où que l’on tourne. Fermez une porte, et ce n’est plus sûr : on y arrivera peut-être, mais ce
+n’est pas promis.
+
 ## Contexte historique
 
 Gentzen a formalisé le raisonnement par cas. Ici, l’accès est garanti si chaque branche du parcours mène à l’exposition. [Gerhard Gentzen (1935)](https://geodesic.mathdoc.fr/item/MZ_1935__39_168546/)

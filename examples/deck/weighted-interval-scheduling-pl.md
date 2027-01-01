@@ -10,6 +10,12 @@ Eight intervals, each with a start, a finish and a value, compete for one
 resource. Which intervals that do not overlap give the greatest total value?
 An interval may start exactly when another finishes.
 
+## Intuitive answer
+
+Intervals 1, 4 and 8, together 13. Ask one question about each interval, from the last one back: do I take it or not?
+If you take it, everything that overlaps with it is out. If you leave it, go on with the rest. Keep the better of the
+two. Each answer is remembered, so nothing is calculated twice.
+
 ## Historical background
 
 Weighted interval scheduling is the opening example of dynamic programming

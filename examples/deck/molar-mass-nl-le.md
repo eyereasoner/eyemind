@@ -14,6 +14,12 @@ exact. Wat zijn de molaire massa's van water, koolstofdioxide, methaan,
 ammoniak, natriumchloride en glucose? Hoeveel daarvan is zuurstof, welke
 verbinding is de zwaarste en welke zijn lichter dan water?
 
+## Intuïtief antwoord
+
+Glucose is de zwaarste, met 180,156 gram per mol, en methaan en ammoniak zijn lichter dan water. Een formule is een
+boodschappenlijstje: H2O is twee keer waterstof en één keer zuurstof. Zoek op wat elk weegt en tel op. Zuurstof is een
+zware jongen. Daarom is het goed voor 89 procent van het gewicht van water, al is het maar één atoom van de drie.
+
 ## Historische achtergrond
 
 De mol werd in 1971 een SI-basiseenheid. Sinds 2019 legt de constante van

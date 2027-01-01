@@ -10,6 +10,12 @@ A sensor reading arrives as the text `"0042"`. What name does the sensor
 get, and what number does it read? What are the code points of the label
 `'café 😀'`, and does reading reject empty text, signs and nondigits?
 
+## Intuitive answer
+
+The sensor is called `sensor_0042`, and it reads 42. The zeros matter in a name and not in a number, as with a house
+key numbered 007. Every character has a number of its own in one large list, and the emoji has number 128512. Empty
+text, a sign or a letter is not a digit, so it is refused.
+
 ## Historical background
 
 The Unicode Standard 1.0 was published in October 1991 as a 16-bit code.

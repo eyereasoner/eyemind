@@ -10,6 +10,12 @@ A rule for the maximum of a list returns 1 for `[1, 5, 3]`. Where is the
 fault: in the base case, or in one of the recursive clauses, and on which
 smallest list does it first show? What does a corrected rule return?
 
+## Intuitive answer
+
+In one of the recursive clauses, and it first shows on [5, 3]. Try it on shorter and shorter lists. For [3] the answer
+is right. For [5, 3] it says 3, while 5 is larger. So the mistake is in the one step between these two. A plumber
+works like that too: close off parts until you know where it leaks. The corrected rule gives 5.
+
 ## Historical background
 
 Ehud Shapiro developed algorithmic program debugging during his PhD

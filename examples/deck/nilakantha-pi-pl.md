@@ -9,6 +9,12 @@
 The Nilakantha series is π = 3 + 4/(2·3·4) − 4/(4·5·6) + 4/(6·7·8) − ….
 What does it give after 3, 7 and 11 corrections, and how close is each to π?
 
+## Intuitive answer
+
+It gives 3.1452, 3.14207 and 3.14174, and each time closer to π. Start at 3. Take a step up, a smaller one down, a
+still smaller one up. You keep jumping over the target, a little less each time. So you are never further away than
+the size of the next jump.
+
 ## Historical background
 
 The series is attributed to Nilakantha Somayaji of the Kerala school, whose

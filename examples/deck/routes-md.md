@@ -8,6 +8,12 @@
 
 Can we get to Hill from the Depot while Museum is closed?
 
+## Intuitive answer
+
+No. Walk along the tracks from the Depot and tick off every stop you reach, but do not enter Museum. You get to
+Market, Park and East Pier. The only way to Hill goes through Museum. Round the loop you can keep walking, but that
+brings nothing new.
+
 ## Historical background
 
 Konrad Zuse invented breadth-first search in 1945, in a rejected doctoral

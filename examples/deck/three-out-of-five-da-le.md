@@ -8,6 +8,11 @@
 
 Hvilke ansøgninger opfylder mindst tre af de fem kriterier?
 
+## Intuitivt svar
+
+Eksemplet med 3 og den fuldstændige med 5. Den, der næsten når det, har 2, og den tomme har 0. Tag listen, og tæl
+fluebenene. Kun det, der står på listen, tæller: noget ekstra er pænt, men giver ingen point.
+
 ## Historisk baggrund
 
 McCulloch og Pitts beskrev i 1943 en nervecelle, som aktiveres, når en tærskel nås. Her tæller en regel de gyldige kriterier og sætter tærsklen til tre. [Warren McCulloch & Walter Pitts (1943)](https://doi.org/10.1007/BF02478259)

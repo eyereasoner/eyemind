@@ -8,6 +8,11 @@
 
 Hvilke byer kan man nå med tog fra Amsterdam? Kan man vende tilbage til Amsterdam?
 
+## Intuitivt svar
+
+Bruxelles, Paris og Lyon, og ja, man kan også vende tilbage til Amsterdam. Følg togene, og sæt et flueben ved hver by,
+du kommer til. Når intet tog fører til en ny by, er du færdig. London har intet flueben, så dertil kommer man ikke.
+
 ## Historisk baggrund
 
 Den første jernbane i Nederlandene åbnede i 1839 på den korte strækning

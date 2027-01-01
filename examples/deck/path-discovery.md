@@ -18,6 +18,14 @@ timetable.
 
 ---
 
+## Intuitive answer
+
+Three, and all of them start by way of Liège. From Ostend-Bruges, look one flight ahead, then two, then three, and
+keep what lands in Prague. Never go back to an airport you have been to, and stop after the second change. Of a very
+large map, only this small corner then matters.
+
+---
+
 ## Historical background
 
 A version of depth-first search was investigated in the 19th century by

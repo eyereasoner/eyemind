@@ -11,6 +11,12 @@ a successful login for bob, and a health check. Which lines parse, what
 fields do they carry, and do two events share a user, an IP address and a
 trace identifier?
 
+## Intuitive answer
+
+Three of the four parse, and two of them belong together. First cut each line into pieces: who, from where, and with
+which trace number. A health check has no such pieces. Then look for lines with the same three. A failed login is not
+so bad, and a denied payment is not either. But both by alice, from one address and in one trace, is worth a look.
+
 ## Historical background
 
 W3C Trace Context became a W3C Recommendation on 6 February 2020, with an

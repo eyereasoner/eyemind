@@ -8,6 +8,12 @@
 
 Il biglietto giornaliero garantisce ad Alex di raggiungere la mostra lungo ogni percorso?
 
+## Risposta intuitiva
+
+Sì, finché tutte le porte sono aperte. Ragionate all’indietro dalla mostra. Da ciascuna delle tre sale in fondo si può
+entrare. Il cortile e la galleria portano solo a quelle sale, quindi vanno bene anche loro. Allora va bene anche
+l’ingresso, da qualunque parte si giri. Chiudete una porta, e non è più sicuro: forse ci si arriva, ma non è promesso.
+
 ## Contesto storico
 
 Gentzen formalizzò la dimostrazione per casi. Qui l’accesso è garantito se ogni ramo del percorso porta alla mostra. [Gerhard Gentzen (1935)](https://geodesic.mathdoc.fr/item/MZ_1935__39_168546/)

@@ -12,6 +12,12 @@ Una persona sola ficticia de 35 años vive en Diemen. El expediente
 está en la categoría de conducta 2. ¿Cuánto son la reducción y la
 prestación en este modelo?
 
+## Respuesta intuitiva
+
+La reducción es del 30 por ciento durante un mes: 327,51 € menos, y quedan 764,20 €. La ley nacional dice que tiene
+que haber una reducción y deja la cuantía al municipio. Busque, pues, primero el municipio, mire después la categoría
+en su propia regla, y calcule al final. Otra categoría da otro porcentaje por el mismo camino.
+
 ## Contexto histórico
 
 La ley neerlandesa de participación (Participatiewet) fija en el

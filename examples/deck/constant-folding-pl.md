@@ -10,6 +10,12 @@ Which parts of `2 * 3 + reading * 4` can be computed before the sensor
 provides a reading? Do the original and the folded formula agree when we
 give them the same reading?
 
+## Intuitive answer
+
+Only 2 × 3, and yes, they agree. Before the guests arrive you can already peel the potatoes, but you cannot pour the
+drinks for people who have not said what they want. So 2 × 3 becomes 6, and the part with the reading stays as it is.
+With a reading of 5 both give 26.
+
 ## Historical background
 
 Yoshihiko Futamura's 1971 work on partial evaluation describes using known

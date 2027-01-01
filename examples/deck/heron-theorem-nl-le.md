@@ -8,6 +8,12 @@
 
 Welke drietallen vormen een driehoek en hoe groot is zijn oppervlakte?
 
+## Intuïtief antwoord
+
+De meeste, en 3, 4, 5 heeft een oppervlakte van 6. Neem drie stokjes. Zijn de twee korte samen langer dan het lange,
+dan vormen ze een driehoek. Zijn ze precies even lang, dan liggen ze er plat op en is er geen oppervlakte. Zijn ze
+korter, dan raken ze elkaar nooit. Is het een driehoek, dan zeggen de lengtes alleen al hoe groot hij is.
+
 ## Historische achtergrond
 
 Heron berekende in Metrica I.8 de oppervlakte uit de drie zijden. Het voorbeeld gebruikt net als Heron een driehoek met zijden 7, 8 en 9. [Metrica I.8](https://geometor.github.io/heron/metrica/book_01/prop_08/)

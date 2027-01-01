@@ -8,6 +8,12 @@
 
 Którą tolerancję wokół dwóch sekund spełnia wahadło o długości 100 cm przy małych wychyleniach?
 
+## Intuicyjna odpowiedź
+
+Tę o setną część sekundy tak, a tę o tysięczną nie. Wahadło myli się o około sześć tysięcznych. Najpierw zamień 100
+centymetrów na 1 metr, bo wzór chce metrów. Potem wstaw długość i przyspieszenie ziemskie. To, czy jest „wystarczająco
+dobrze”, zależy od tego, jak surowe są wymagania, a nie od wahadła.
+
 ## Tło historyczne
 
 W Horologium Oscillatorium (1673) Christiaan Huygens opisał zegar wahadłowy do obserwacji astronomicznych. Badał tor cykloidalny, aby uzyskać jednakowe okresy przy różnych wychyleniach.

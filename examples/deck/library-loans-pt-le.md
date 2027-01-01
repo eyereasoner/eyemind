@@ -8,6 +8,11 @@
 
 Que empréstimo está em atraso em 28 de novembro de 2026 e quem recebe um aviso?
 
+## Resposta intuitiva
+
+O empréstimo 1 está em atraso, e Ann recebe o aviso. Um empréstimo está em atraso quando a data passou e o livro não
+voltou. O segundo livro voltou. O terceiro ainda tem tempo. Só no de Ann se verificam as duas coisas.
+
 ## Contexto histórico
 
 Robert Kowalski desenvolveu Logical English para escrever regras legíveis. Aqui as regras usam registos de empréstimos em RDF. [Robert Kowalski](https://en.wikipedia.org/wiki/Robert_Kowalski)

@@ -8,6 +8,12 @@
 
 Laquelle des quatre poutres dépasse la contrainte de flexion admissible ?
 
+## Réponse intuitive
+
+La poutre surchargée, avec 22500 kPa. Posez une règle au-dessus d’un vide et appuyez. À plat, elle plie facilement ;
+sur la tranche, à peine. La hauteur compte double. Deux fois la charge donne deux fois la contrainte, et c’est
+pourquoi la poutre surchargée dépasse la limite. La plus haute, avec 5000, reste bien en dessous.
+
 ## Contexte historique
 
 La théorie d’Euler et Bernoulli relie la flexion à la charge et à la géométrie de la poutre. Ici, une poutre sur deux appuis reçoit une charge ponctuelle au milieu. [Euler–Bernoulli](https://en.wikipedia.org/wiki/Euler%E2%80%93Bernoulli_beam_theory)

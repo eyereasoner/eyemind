@@ -8,6 +8,12 @@
 
 Et fiktivt forskerhold spørger, om reflekterende tage sænker de højeste indendørstemperaturer. Et pilotstudie angiver afkøling, en replikation en uklar effekt, og en rettelse af replikationen til sidst afkøling. Hvordan ændres konklusionen, og hvilke rapporter understøtter hver vurdering?
 
+## Intuitivt svar
+
+Fra “foreløbig støtte” til “blandede fund” og så til “gentaget støtte”. En vurdering hører til en dato. I marts kunne
+man ikke vide noget om rettelsen i april. Hver vurdering ser altså kun på det, der var dengang. Rettelsen træder i
+stedet for den gamle rapport, men visker den ikke ud. Man kan stadig se, hvorfor man tvivlede i marts.
+
 ## Historisk baggrund
 
 Udtrykket replikationskrise opstod i begyndelsen af 2010'erne, da forskere blev opmærksomme på, at mange offentliggjorte resultater ikke holdt ved gentagelse. I 2015 gentog Reproducibility Project: Psychology, koordineret af Brian Nosek, 100 undersøgelser; af 97 oprindelige undersøgelser med signifikante effekter blev 36 % replikeret med held. Eksemplet ræsonnerer på samme måde om en fiktiv undersøgelse. [Replication crisis, Wikipedia](https://en.wikipedia.org/wiki/Replication_crisis)

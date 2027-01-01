@@ -12,6 +12,12 @@ after a year without it, when it is older than ten years and has gone six
 months without it, when it reports an issue, or when its efficiency is
 below 80%. Which turbines need maintenance, and why?
 
+## Intuitive answer
+
+Three of them: t456 for all four reasons, t789 because of an issue, and t101 because it produces too little. Turbine
+t123 can keep turning. It is like a car that goes to the garage: because it is time, because it is old, because it
+rattles, or because it pulls badly. One reason is enough, and each one that holds is on the list.
+
 ## Historical background
 
 In July 1887 James Blyth installed a battery-charging wind machine to

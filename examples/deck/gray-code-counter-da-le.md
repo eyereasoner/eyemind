@@ -8,6 +8,12 @@
 
 Hvilke tilstande besøger en trebit Graykodetæller? Hvad sker der ved kloksignalet nul?
 
+## Intuitivt svar
+
+Den går gennem 001, 011, 010, 110, 111, 101, 100 og 000, og når uret er nul, bliver den, hvor den er. Tænk på tre
+lyskontakter, hvor man kun må ændre en ad gangen. Så er der aldrig to, der er halvvejs, og ingen aflæser et forkert
+tal. Når uret er nul, rører ingen kontakterne.
+
 ## Historisk baggrund
 
 Frank Gray beskrev en reflekteret binærkode, hvor hvert trin til næste tilstand ændrer én bit. Eksemplets kredsløb følger William F. Clocksins konstruktion. [Frank Gray, US 2632058](https://patents.google.com/patent/US2632058A/en)

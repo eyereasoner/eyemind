@@ -9,6 +9,12 @@
 Eli and Noor accept an invitation. Later it turns out that Eli is abroad that day. How many plates does the cook
 put on the table?
 
+## Intuitive answer
+
+The page does not say, because it tells two opposite things about Eli. One rule says that Eli comes, since Eli
+accepted, and another that Eli does not come, since Eli is abroad. Both cannot be true. eyemind does not choose for
+you. It names the two rules, and then you can pick up the phone.
+
 ## Historical background
 
 Aristotle called it impossible that the same thing belongs and does not belong to the same thing, at the same time and in

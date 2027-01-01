@@ -9,6 +9,11 @@
 Alice and David are both under 18. Why does only Alice get the discount?
 The ticket matters just as much as the age.
 
+## Intuitive answer
+
+Because David has no valid ticket. Two things are needed, the right age *and* a ticket. One of them is not enough, as
+with a door that has two locks. Carol gets the discount too: at 72 she is in the other age group.
+
 ## Historical background
 
 The 2019 [GitHub Flavored Markdown specification](https://github.github.com/gfm/)

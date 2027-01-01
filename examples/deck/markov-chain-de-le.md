@@ -8,6 +8,13 @@
 
 Wie ändert sich die Verteilung in drei Schritten? Was geschieht, wenn eine Zeile nur 99 Prozent ergibt?
 
+## Intuitive Antwort
+
+Alpha geht von 60 auf etwa 47 Prozent, Beta von 30 auf 35 und Gamma von 10 auf 17. Denken Sie an drei Wassertanks mit
+Rohren dazwischen. Bei jedem Schritt fließt ein fester Teil jedes Tanks in die anderen. Zusammen bleiben es 100
+Prozent. Ergibt eine Zeile nur 99, ist irgendwo ein Leck. Dann stimmt der Plan nicht, und eyemind rechnet nicht
+weiter.
+
 ## Historischer Hintergrund
 
 Markow untersuchte 1913 die Abhängigkeit aufeinanderfolgender Buchstaben in Eugen Onegin. In dieser Kette bestimmt der aktuelle Zustand die Übergangswahrscheinlichkeiten. [Andrei Markov (1913)](https://doi.org/10.1017/s0269889706001074)

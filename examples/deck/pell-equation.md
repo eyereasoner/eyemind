@@ -21,6 +21,14 @@ really satisfy the equation?** At step 50 the numbers have 38 digits.
 
 ---
 
+## Intuitive answer
+
+They are (1, 0), (3, 2), (3363, 2378), (665857, 470832) and a pair of 38 digits, and each fits exactly. The recipe is
+such that whoever puts in a good pair gets a good pair back. So starting from one solution you get as many as you
+like. With rounded numbers you would soon be wrong, but these are whole.
+
+---
+
 ## Historical background
 
 The equation now called Pell's equation has a history that includes Indian

@@ -10,6 +10,12 @@ Six triangles each give two sides and the angle between them, in radians.
 What is the third side of each, by W² = U² + V² − 2UV·cos(angle), and does
 every computed side satisfy the law?
 
+## Intuitive answer
+
+The sides are 5, 6.245, 5.568, 1.615, 15.063 and 13, rounded, and all six satisfy the law. Think of a pair of
+compasses. The more you open it, the further the two points are apart. At a right angle this is just Pythagoras. For
+other angles you add or take away a correction.
+
 ## Historical background
 
 Euclid's *Elements* (about 300 BC), Book II, Propositions 12 and 13, state

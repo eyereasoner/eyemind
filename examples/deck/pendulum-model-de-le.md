@@ -8,6 +8,12 @@
 
 Welche Toleranz um zwei Sekunden hält ein 100 cm langes Pendel bei kleinen Schwingungen ein?
 
+## Intuitive Antwort
+
+Die von einer Hundertstelsekunde ja, die von einer Tausendstel nein. Das Pendel liegt etwa sechs Tausendstel daneben.
+Machen Sie aus 100 Zentimetern zuerst 1 Meter, denn die Formel will Meter. Setzen Sie dann die Länge und die
+Schwerkraft ein. Ob es „gut genug“ ist, hängt davon ab, wie streng man ist, und nicht vom Pendel.
+
 ## Historischer Hintergrund
 
 In Horologium Oscillatorium (1673) beschrieb Christiaan Huygens seine Pendeluhr für astronomische Beobachtungen. Er untersuchte eine Zykloidenbahn, um gleiche Perioden bei unterschiedlichen Auslenkungen zu erhalten.

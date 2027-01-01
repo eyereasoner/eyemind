@@ -6,6 +6,12 @@
 
 How much work is recorded when the same uncertainty occurs on 64 cars?
 
+## Intuitive answer
+
+Ten steps per car, so 640 for all of them. Each car is a small puzzle of its own, and the colour of one says nothing
+about another. So eyemind solves 64 small puzzles one by one. Anyone who put all colours together first would face
+more than 18 quintillion combinations.
+
 ## Historical background
 
 [Krom’s 1967 procedure](https://en.wikipedia.org/wiki/2-satisfiability) showed how binary clauses can be processed by combining

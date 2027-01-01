@@ -11,6 +11,12 @@
 Which mobility scores does each dossier hold? For which provision is the
 dossier eligible under the demo rules? Which required score is missing?
 
+## Intuitive answer
+
+Each dossier has its own scores, and they decide which provision fits. A provision is a list of demands, each with a
+minimum. Lay the dossier next to the list. If a score is too low, the answer is no. If a score is *missing*, the
+answer is not no, but "incomplete", and the page says which score we still need.
+
 ## Historical background
 
 A 1998 EU recommendation laid the basis for mutual recognition of parking

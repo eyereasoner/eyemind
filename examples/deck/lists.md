@@ -21,6 +21,14 @@ eyemind has no special list commands for these.
 
 ---
 
+## Intuitive answer
+
+Yes. A list is a first item and the rest. That is all you need. To add up a list, add the first number to the sum of
+the rest. To square it, square the first and do the same with the rest. To join two lists, take the first item of the
+one and join the rest. The empty list is where it stops.
+
+---
+
 ## Historical background
 
 Lisp, first implemented on the IBM 704 in the late 1950s, built lists

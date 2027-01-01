@@ -10,6 +10,13 @@ Para una tarjeta de descuento ficticia hay que tener más de 65 años el
 1 de julio de 2026 y haber ganado menos de 20.000 € en 2025. ¿Se puede
 demostrar sin renunciar a la privacidad?
 
+## Respuesta intuitiva
+
+Sí. Algo se puede demostrar de dos maneras: poner los datos sobre la mesa, o traer una confirmación de alguien que los
+ha visto. Ada muestra una fecha de nacimiento y unos ingresos. Bo muestra solo dos notas: «mayor de 65» y «por debajo
+del límite». Las dos solicitudes cumplen, y de Bo no sabemos nada más. Por supuesto, las notas tienen que ser para Bo
+y para estas condiciones.
+
 ## Contexto histórico
 
 En 1982 Andrew Yao preguntó cómo pueden dos millonarios averiguar cuál es

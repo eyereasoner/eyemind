@@ -8,6 +8,12 @@
 
 Quali terne di lunghezze formano un triangolo e quale area hanno?
 
+## Risposta intuitiva
+
+La maggior parte, e 3, 4, 5 ha area 6. Prendete tre bastoncini. Se i due corti insieme sono più lunghi del lungo,
+formano un triangolo. Se sono lunghi esattamente uguale, ci si stendono sopra e non c’è area. Se sono più corti, non
+si incontrano mai. Quando è un triangolo, bastano le lunghezze a dire quanto è grande.
+
 ## Contesto storico
 
 In Metrica I.8, Erone calcola l’area a partire dai tre lati. L’esempio riprende il suo triangolo di lati 7, 8 e 9. [Metrica I.8](https://geometor.github.io/heron/metrica/book_01/prop_08/)

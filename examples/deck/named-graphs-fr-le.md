@@ -8,6 +8,12 @@
 
 Dans quel graphe figure chacun des scores de marche de Milan ?
 
+## Réponse intuitive
+
+Le 4 figure dans le rapport d’origine et le 6 dans la correction. Chaque graphe est un classeur avec un nom dessus.
+eyemind lit le score *et* le nom du classeur où il se trouvait. Les deux nombres ne se contredisent donc pas : c’est
+ce que disent deux documents.
+
 ## Contexte historique
 
 Le W3C a publié TriG comme recommandation en 2014. Chaque rapport de cet exemple donne son nom à un graphe du jeu de données RDF. [W3C TriG (2014)](https://www.w3.org/TR/2014/REC-trig-20140225/)

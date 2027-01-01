@@ -8,6 +8,12 @@
 
 Um processo diz respeito a uma árvore na zona postal 1012. Um segundo processo fica em 1019. Que distância mínima à estrema dá o modelo, e que dados são necessários para as questões seguintes?
 
+## Resposta intuitiva
+
+Um metro para a árvore em 1012 e dois metros para a de 1019. A lei diz dois metros, a não ser que uma regra local diga
+outra coisa. A regra local deste exemplo só vale em 1012. Pergunte, pois, primeiro se a regra especial se aplica, e se
+não, volte à geral. Para as outras perguntas ainda falta algo, e cada processo diz qual é a primeira coisa.
+
 ## Contexto histórico
 
 Os Países Baixos tiveram o seu próprio Código Civil em 1838, com forte

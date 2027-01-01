@@ -8,6 +8,12 @@
 
 Welche Wege vom Atrium zum Hafen sind am schnellsten?
 
+## Intuitive Antwort
+
+Zwei sind gleich schnell: durch die Bibliothek und durch den Garten, je zehn Minuten. Der direkte Weg sieht kürzer
+aus, dauert aber fünfzehn. Vergleichen Sie alle Wege und behalten Sie die, die kein anderer schlägt. Der Rückweg
+spielt keine Rolle, denn im Kreis zu gehen spart nie Zeit.
+
 ## Historischer Hintergrund
 
 Dijkstra untersuchte 1959 kürzeste Wege in gewichteten Graphen. Die kurze Schranke hier erlaubt es, alle möglichen Wege aufzulisten. [Edsger W. Dijkstra (1959)](https://www.cs.utexas.edu/~EWD/ewd08xx/EWD841a.PDF)

@@ -17,6 +17,15 @@ stand for?
 
 ---
 
+## Intuitive answer
+
+A quoted statement is like a sentence between quotation marks: it becomes true only when a rule takes the marks off,
+as for Bob, who is always right. `owl:sameAs` stays outside. Lois knows that Superman can fly, and it would be wrong
+to say that she knows it of Clark Kent. Two quotes are the same when they differ only in the names of their own
+unknowns. And a `?x` inside a quote stands for whatever the rule around it fills in.
+
+---
+
 ## Historical background
 
 In 1892 Gottlob Frege asked why it can be news that the morning star is the

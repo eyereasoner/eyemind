@@ -15,6 +15,13 @@ Stunde ohne Messung. Welche Stunden liegen über dem Stundengrenzwert von
 200 µg/m³, wie oft geschieht das je Station, was ist der höchste
 Stundenwert, und fällt eine fehlende Messung mit einer Wartung zusammen?
 
+## Intuitive Antwort
+
+Stationsplein und Havenkade liegen je zweimal über dem Grenzwert, Parkweg nie. Der höchste Wert ist 231, am
+Stationsplein. Gehen Sie die Stunden durch und halten Sie jeden Wert neben die 200. Eine leere Stelle ist keine Null.
+Sie bedeutet, dass wir es nicht wissen. Bei jeder Lücke fragt man also weiter, warum: Am Stationsplein gab es eine
+Wartung, und bei Parkweg weiß es niemand.
+
 ## Historischer Hintergrund
 
 Die Richtlinie 2008/50/EG legt für Stickstoffdioxid einen Stundengrenzwert

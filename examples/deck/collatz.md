@@ -8,6 +8,12 @@ Halve an even number, replace an odd number by three times it plus one,
 and stop at 1. What is the whole sequence for each starting value from 1 to
 20, and does each of them reach 1?
 
+## Intuitive answer
+
+All twenty reach 1. Follow one: 3 becomes 10, then 5, 16, 8, 4, 2 and 1. Sometimes a number shoots up before it comes
+down, and 18 and 19 need the longest, 21 numbers each. Once a path meets a number seen before, the rest is known.
+Whether *every* number reaches 1 nobody knows, and these twenty do not tell.
+
 ## Historical background
 
 Jeffrey Lagarias's overview says the problem "circulated by word of mouth

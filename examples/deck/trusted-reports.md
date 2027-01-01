@@ -7,6 +7,12 @@
 A dispatcher reports that North Station reopened. A traveller reports
 the same about South Station. Which report can the rail bulletin cite?
 
+## Intuitive answer
+
+The one about North Station. Both say the same kind of thing, but a dispatcher speaks for the railway and a traveller
+does not. The bulletin keeps both reports between quotation marks, as something that somebody said, and looks at who
+said it before it cites one.
+
 ## Historical background
 
 In 2013 the W3C Provenance Working Group published

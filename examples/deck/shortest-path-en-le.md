@@ -12,6 +12,12 @@ A walker in the atrium can reach the harbor through the library, through the
 garden or along a direct road. A return road from the library to the atrium
 makes a cycle. Which routes take the least time?
 
+## Intuitive answer
+
+Two routes tie: through the library and through the garden, both ten minutes. The direct road looks shorter but takes
+fifteen. Compare all routes, and keep those that no other one beats. The return road does not matter, because walking
+in a circle never saves time.
+
 ## Historical background
 
 Shortest-path methods have been studied in terms of weighted graphs since work

@@ -8,6 +8,13 @@
 
 Secondo la direttiva UE sui diritti dei consumatori, chi acquista a distanza può recedere entro 14 giorni senza indicarne il motivo. Un negozio online riceve sette recessi. Quando termina ogni periodo, quali recessi valgono, quali ordini non hanno diritto di recesso, e che cosa deve rimborsare il negozio ed entro quando?
 
+## Risposta intuitiva
+
+Tre recessi contano, quello della giacca arriva due giorni tardi, e tre ordini non danno alcun diritto. Pensate a un
+timer di 14 giorni. Per le cose parte quando arrivano. Per la macchina da caffè è durato di più, perché il negozio ha
+parlato di questo diritto solo in aprile. Un anello inciso, una crema aperta e una riparazione finita non si possono
+rivendere. Lì il timer non parte mai.
+
 ## Contesto storico
 
 La direttiva del 2011 ha riunito in un unico strumento le regole della vendita a distanza e fuori dei locali commerciali, abrogando le direttive 97/7/CE e 85/577/CEE. Il suo regime di recesso fornisce all'esempio i termini, le eccezioni e gli obblighi di rimborso. [Directive 2011/83/EU](https://eur-lex.europa.eu/eli/dir/2011/83/oj)

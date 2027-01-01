@@ -9,6 +9,12 @@
 Can we read the fruit labels on a branching orchard map from left to right
 without building two separate lists and appending them at every fork?
 
+## Intuitive answer
+
+Yes. Walk through the tree from left to right with one long string in your hand, and thread each fruit on it. At a
+fork you do not begin a new string. You hand over the end of the one you have. So nothing has to be tied together
+afterwards. Two plums are two beads, even if they look the same.
+
 ## Historical background
 
 In *The Art of Prolog*, first published in 1986, Leon Sterling and Ehud

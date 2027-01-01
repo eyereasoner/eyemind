@@ -8,6 +8,12 @@
 
 Quel prêt est en retard le 28 novembre 2026 et qui reçoit un rappel ?
 
+## Réponse intuitive
+
+Le prêt 1 est en retard, et Ann reçoit le rappel. Un prêt est en retard quand la date est passée et que le livre n’est
+pas revenu. Le deuxième livre est revenu. Le troisième a encore du temps. Seul celui d’Ann remplit les deux
+conditions.
+
 ## Contexte historique
 
 Robert Kowalski a développé Logical English pour écrire des règles lisibles. Ici, les règles se fondent sur des données de prêt en RDF. [Robert Kowalski](https://en.wikipedia.org/wiki/Robert_Kowalski)

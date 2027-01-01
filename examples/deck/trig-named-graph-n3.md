@@ -12,6 +12,14 @@ How can ancestor conclusions stay attached to their family graph?
 
 ---
 
+## Intuitive answer
+
+By writing each conclusion in the same notebook that it came from. The family's links are in a notebook called
+"family". The rule reads there, finds a new link, and writes it down there as well. So you can always see which source
+a conclusion belongs to.
+
+---
+
 ## Historical background
 
 Work on named graphs in 2005 tied the identity of a graph to its provenance

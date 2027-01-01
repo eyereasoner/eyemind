@@ -8,6 +8,12 @@
 
 Qual é a massa molar de cada composto? Que fração da massa da água vem do oxigénio?
 
+## Resposta intuitiva
+
+A água tem 18,015 gramas por mol, a glicose é a mais pesada com 180,156, e 89 por cento da água é oxigénio. Uma
+fórmula é uma lista de compras: H2O é duas vezes hidrogénio e uma vez oxigénio. Veja quanto pesa cada um e some. O
+oxigénio é pesado. Por isso faz quase todo o peso, embora seja só um átomo em cada três.
+
 ## Contexto histórico
 
 O BIPM documenta a evolução do mol e da escala de massas atómicas. O exemplo usa massas atómicas padrão arredondadas em miligramas por mol. [BIPM](https://www.bipm.org/en/history-si/mole)

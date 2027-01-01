@@ -10,6 +10,12 @@ A gas cell holds one mole at 300 K in 0.024 m³. With the rounded gas constant
 8 J/(mol·K), what is its pressure, and does it lie strictly between 95000 and
 105000 Pa?
 
+## Intuitive answer
+
+It is 100,000 pascal, and yes. Imagine little balls in a box that bounce against the walls. More balls or faster
+balls, which means warmer, push harder. A larger box gives each wall fewer bumps. So multiply amount and temperature,
+and divide by the space. The result is close to the air pressure around us.
+
 ## Historical background
 
 Émile Clapeyron combined Boyle's law, Charles's law and Avogadro's law into

@@ -8,6 +8,12 @@
 
 À quelles questions le catalogue de recherche peut-il répondre ?
 
+## Réponse intuitive
+
+À six, par exemple : qu’est-ce qui distingue une réplication d’une étude ? Une ontologie dit quelles sortes de choses
+existent et comment elles sont liées. De chacune de ces phrases on peut faire une question. Si l’on ne sait pas
+répondre, il manque quelque chose ou ce n’est pas clair. Un bon professeur fait de même avec une leçon.
+
 ## Contexte historique
 
 Grüninger et Fox ont utilisé des questions de compétence pour préciser ce qu’une ontologie doit permettre de demander. Les déclarations RDF en produisent ici des exemples. [Michael Grüninger & Mark S. Fox (1995)](https://eil.mie.utoronto.ca/wp-content/uploads/enterprise-modelling/papers/gruninger-ijcai95.pdf)

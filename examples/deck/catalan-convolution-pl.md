@@ -12,6 +12,12 @@ smaller ones. How many triangulations does a 14-sided polygon have, how many
 ways are there to parenthesize 13 factors, what is C(12), and what do the
 first ten Catalan numbers add up to?
 
+## Intuitive answer
+
+All three are 208012, and the first ten add up to 6918. Cut a polygon into triangles. The triangle on one side splits
+the rest into two smaller polygons, and each of these you can cut in its own ways. Brackets do the same: the last
+multiplication splits the product in two. It is the same puzzle in other clothes, so it has the same answer.
+
 ## Historical background
 
 Leonhard Euler counted the triangulations of convex polygons in a letter to

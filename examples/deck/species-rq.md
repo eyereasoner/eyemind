@@ -14,6 +14,14 @@ an animal in every class above its own?
 
 ---
 
+## Intuitive answer
+
+Five animals in all: three mammals, of which two dogs and one cat, and one bird. A dog is written down only as a dog,
+but it counts as a mammal and as an animal too. So first carry each animal up to all the boxes around its own, and
+then count what is in each box. The fifth is written down only as an animal.
+
+---
+
 ## Historical background
 
 SPARQL became a W3C Recommendation on 15 January 2008, with aggregate

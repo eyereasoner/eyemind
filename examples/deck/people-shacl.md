@@ -8,6 +8,12 @@
 
 Does each person have one string name and an integer age of at least eighteen?
 
+## Intuitive answer
+
+Alice does and Bob does not. Think of a form with a checklist next to it. Is there exactly one name, and is it text?
+Is the age a whole number of at least 18? Bob fails twice, and each failure gets a line of its own, so that it can be
+put right.
+
 ## Historical background
 
 SHACL became a W3C Recommendation in 2017 for describing and checking the

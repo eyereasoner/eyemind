@@ -8,6 +8,12 @@
 
 Welche Anfragen erlauben den Zutritt zur gewünschten Abteilung?
 
+## Intuitive Antwort
+
+Die erste und die dritte. Jede Anfrage wird für sich betrachtet. Hat diese Person mindestens die Stufe, die diese Tür
+verlangt? Wenn nicht, bleibt die Tür zu. Was eine Tür verlangt, steht auf einer Liste an der Wand, und die bleibt für
+jede Anfrage hängen.
+
 ## Historischer Hintergrund
 
 Am 14. August 1973 erhielt Charles A. Walton ein US-Patent für ein System,

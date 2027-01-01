@@ -15,6 +15,20 @@ things from it:
 
 Is there a voting rule that meets these demands and lets neither of them decide everything?
 
+## Intuitive answer
+
+No. Whoever gets their way once, gets it always.
+
+Say Ann prefers pizza to pasta and Bob prefers pasta to pizza, and the group follows Ann. Now soup joins in. Ann ranks pizza,
+pasta, soup, and Bob ranks pasta, soup, pizza. Both put pasta above soup, so the group does too. It already had pizza
+above pasta, so pizza must also be above soup. But there the two disagreed as well, and again Ann wins!
+
+The group may look only at what they say about pizza and soup, so from now on Ann always wins there. The same trick goes from pair to pair,
+until Ann decides everything. Had the group followed Bob at the start, it would have been Bob. A tie does not help: then both would win
+everywhere, and they cannot.
+
+This story follows one trail. eyemind makes sure that no other voting rule escapes.
+
 ## Historical background
 
 In 1785 the Marquis de Condorcet found that a majority can go round in circles: it can prefer A to B, B to C and

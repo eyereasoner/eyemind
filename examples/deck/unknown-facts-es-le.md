@@ -12,6 +12,12 @@ El registro piloto confirma que no hay resolución. El alquiler del
 solicitante y el de la pareja todavía son desconocidos. ¿Qué resultados
 podemos calcular ya?
 
+## Respuesta intuitiva
+
+Dos. «Falso y algo desconocido» es falso, sea lo que sea lo desconocido. «Verdadero o algo desconocido» es verdadero.
+Los otros diez tienen que esperar un alquiler, y cada uno dice cuál. La resolución que falta no es una laguna: el
+registro confirma que no la hay, y eso sí lo sabemos.
+
 ## Contexto histórico
 
 Jan Łukasiewicz publicó en 1920 la primera lógica trivalente explícita. En

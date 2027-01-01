@@ -12,6 +12,12 @@ latency limit 200 ms. Should the release be rolled back? The measurements
 and thresholds are illustrative, and the answer is a recommendation; nothing
 is deployed.
 
+## Intuitive answer
+
+Yes. Of 5,000 requests 75 went wrong. That is 1.5 percent, where 1 percent is allowed. It is fast enough, but speed
+does not make up for mistakes. A miner took a canary along to notice trouble early. Here a small group of users does
+that before everybody gets the new version.
+
 ## Historical background
 
 Miners once carried canaries in cages into coal mines: a toxic gas leak

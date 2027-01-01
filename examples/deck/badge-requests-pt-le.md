@@ -8,6 +8,11 @@
 
 Que pedidos dão acesso ao departamento solicitado?
 
+## Resposta intuitiva
+
+O primeiro e o terceiro. Cada pedido é visto por si. Esta pessoa tem pelo menos o nível que esta porta exige? Se não,
+a porta continua fechada. O que uma porta exige está numa lista na parede, e a lista fica lá para todos os pedidos.
+
 ## Contexto histórico
 
 Em 14 de agosto de 1973, Charles A. Walton obteve uma patente

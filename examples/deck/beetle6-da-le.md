@@ -8,6 +8,12 @@
 
 Hvilke egenskaber har Boblen, hvis en bil ikke kan være smuk?
 
+## Intuitivt svar
+
+Den er grøn og rar, og den er ikke nydelig. Stryg muligheder, som en detektiv gør. Her er biler ikke smukke. Blå ville
+gøre den smuk, så den er ikke blå, og så er den grøn. En grøn er rar eller nydelig. Nydelig ville også gøre den smuk,
+så den er rar.
+
 ## Historisk baggrund
 
 Gentzen beskrev, hvordan man kan slutte fra en disjunktion ved at bevise konklusionen for hvert tilfælde. [Gerhard Gentzen (1935)](https://geodesic.mathdoc.fr/item/MZ_1935__39_168546/)

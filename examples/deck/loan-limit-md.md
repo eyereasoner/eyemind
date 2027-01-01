@@ -9,6 +9,11 @@
 Everybody may have three tools at home. Sam has three, Noor has one and Ben has
 none. How many more can each of them take?
 
+## Intuitive answer
+
+Ben can take three, Noor two, and Sam none. Count what somebody has at home and take that away from three. Mind Ben:
+there is no loan of his to count. But nothing to count is also a count, namely zero.
+
 ## Historical background
 
 Edgar Codd's [relational model](https://doi.org/10.1145/362384.362685) of 1970

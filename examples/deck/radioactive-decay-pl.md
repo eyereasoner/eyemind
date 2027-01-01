@@ -10,6 +10,12 @@ A sample's activity halves every 8 hours. It starts at 80 becquerels. After
 16 hours, how many half-lives have passed, how much activity remains, and by
 how much has it fallen?
 
+## Intuitive answer
+
+Two half-lives have passed, 20 becquerels remain, and it has fallen by 60. Halve it: from 80 to 40 in the first 8
+hours, and from 40 to 20 in the next. It is not the same *amount* that goes each time, but the same *part*. So it goes
+ever more slowly and never quite reaches zero.
+
 ## Historical background
 
 The term half-life goes back to Ernest Rutherford's discovery of the

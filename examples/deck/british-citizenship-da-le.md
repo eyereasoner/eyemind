@@ -8,6 +8,13 @@
 
 Afsnit 1 i British Nationality Act 1981 gør den, der fødes i Storbritannien efter ikrafttrædelsen, til britisk statsborger, hvis en forælder dengang var statsborger eller bosat der. Et nyfødt hittebarn behandles på samme måde, medmindre det modsatte godtgøres. Hvem af de ti personer er statsborgere?
 
+## Intuitivt svar
+
+Anna, Ben og Eve gennem disse regler, og Gwen var det i forvejen. Statsborgerskabet gives videre som en fakkel. Farid
+var bosat i landet, så Anna er statsborger, og dermed også hendes søn Ben. Eve blev fundet som spæd, og ingen har vist
+det modsatte, så tvivlen kommer hende til gode. For Finn er det vist. De andre mangler noget: født for tidligt, født i
+udlandet eller en forælder, der bosatte sig for sent.
+
 ## Historisk baggrund
 
 Lovens vigtigste bestemmelser trådte i kraft den 1. januar 1983. I 1986 offentliggjorde Sergot, Sadri, Kowalski, Kriwaczek, Hammond og Cory dens formalisering som logikprogram. Eksemplet følger dette arbejde i Logical English, udviklet af Kowalski og hans kolleger. [Home Office, history of nationality law](https://www.gov.uk/government/publications/historical-background-information-on-nationality/historical-background-information-on-nationality-accessible) · [The British Nationality Act as a Logic Program](https://doi.org/10.1145/5689.5920)

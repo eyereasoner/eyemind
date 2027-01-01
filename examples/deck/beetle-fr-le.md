@@ -8,6 +8,12 @@
 
 La Coccinelle est-elle belle si chacune des deux couleurs suffit à le montrer ?
 
+## Réponse intuitive
+
+Oui, quelle que soit sa couleur. Si elle est verte, elle est belle. Si elle est bleue, elle est belle aussi. Inutile
+donc de sortir pour regarder. Dire qu’elle est verte est une autre affaire, car elle pourrait tout aussi bien être
+bleue.
+
 ## Contexte historique
 
 Gentzen a donné des règles pour tirer une conclusion d’une disjonction en la prouvant dans chacun des cas. [Gerhard Gentzen (1935)](https://geodesic.mathdoc.fr/item/MZ_1935__39_168546/)

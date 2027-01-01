@@ -10,6 +10,12 @@ A weather station reported 19 °C at the north station and then corrected it
 to 18 °C. How can we publish the corrected value and keep the original
 reading in the history?
 
+## Intuitive answer
+
+Keep two sheets. On the sheet "current", cross out 19 and write 18. On the sheet "history", write that it used to be
+19 °C. Who wants to know how warm it is reads the first, and who wants to know what happened reads the second. The
+steps are done in order, so the last one already sees the new value.
+
 ## Historical background
 
 W3C standardized SPARQL Update in 2013. Its combined `DELETE` and `INSERT`

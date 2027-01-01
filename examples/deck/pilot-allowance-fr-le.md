@@ -8,6 +8,12 @@
 
 Quel complément est versé sous le seuil de revenu ? Que se passe-t-il au seuil même ?
 
+## Réponse intuitive
+
+On reçoit ce qui manque jusqu’au seuil, ici 12345,68 centimes d’euro, et au seuil même, rien. C’est comme remplir un
+verre jusqu’à un trait : on verse ce qui manque. Si le verre est déjà plein jusqu’au trait, il n’y a rien à verser, et
+la demande est refusée. eyemind compte en centièmes de centime, pour que l’arrondi ne fasse rien perdre.
+
 ## Contexte historique
 
 La loi néerlandaise sur la participation, entrée en vigueur en 2015, prévoit de compléter le revenu jusqu’au minimum social. Le dispositif fictif illustre le calcul avec un seuil fixe. [Participatiewet](https://nl.wikipedia.org/wiki/Participatiewet)

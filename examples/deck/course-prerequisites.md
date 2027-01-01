@@ -10,6 +10,12 @@ learning; Ada has passed only introductory programming. Which courses may
 each of them take next, what still stands between Sam and his goal, and is
 the catalog itself in order?
 
+## Intuitive answer
+
+Sam can take five courses and Ada two. Sam still needs three before machine learning. A course is open to you when
+nothing it requires is missing, and what it requires has requirements too. In the catalog itself something is wrong:
+the research seminar requires the thesis proposal, and the other way round. So nobody can ever start with either.
+
 ## Historical background
 
 Ordering tasks so that each comes after everything it depends on is a

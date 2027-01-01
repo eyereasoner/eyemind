@@ -8,6 +8,12 @@
 
 Które grafy mają zamknięty obchód używający każdej krawędzi raz?
 
+## Intuicyjna odpowiedź
+
+Tylko pierwszy. Za każdym razem, gdy przechodzi się przez punkt, potrzebna jest jedna krawędź na wejście i jedna na
+wyjście. Każdy punkt potrzebuje więc parzystej liczby krawędzi. Łańcuch ma luźne końce i tam się utyka. Oba trójkąty
+są dobre z osobna, ale żadna droga nie prowadzi z jednego do drugiego.
+
 ## Tło historyczne
 
 Euler badał przejścia przez mosty w Królewcu. Stopień wierzchołka to liczba krawędzi, które do niego przylegają. [Leonhard Euler (1741)](https://scholarlycommons.pacific.edu/euler-works/53/)

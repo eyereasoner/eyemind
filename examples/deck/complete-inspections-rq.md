@@ -14,6 +14,14 @@ inventory nonempty, with at least one passing inspection for every machine?
 
 ---
 
+## Intuitive answer
+
+No, the lift lacks one. Turn the question around: instead of showing that every machine passed, look for one that did
+not. The drill and the saw have a pass. The lift has an inspection too, but it failed it. One exception is enough to
+answer no.
+
+---
+
 ## Historical background
 
 SPARQL 1.0 became a W3C Recommendation on 15 January 2008. A 2009 working

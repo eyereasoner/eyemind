@@ -9,6 +9,12 @@ examine it. Facts carry up along subproperties. Ann participates in and
 teaches course `c1`; Tim only teaches it. Who examines the course, when the
 subproperty rule could in principle feed the very negation that decides it?
 
+## Intuitive answer
+
+Tim. Ann follows the course as well, so she is a student, and a student does not examine. The difficulty is to know
+when the list of students is complete. On paper a rule could still add one after we looked. eyemind traces where each
+new fact can lead, and finds that an examiner never makes anyone a student.
+
 ## Historical background
 
 Küchenmeister, Ivliev, Arndt and Krötzsch proposed chain stratification in

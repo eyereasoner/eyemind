@@ -17,6 +17,12 @@ can the archive decide now, and about which one must it ask a question?
 | `:mailing` | direct marketing or advertising |
 | `:survey` | commercial research or direct marketing |
 
+## Intuitive answer
+
+It can decide three, and only about the survey does it have to ask. If you do not know which of two it is, try both.
+The sponsored study is research either way, so it may go ahead. The mailing is marketing either way, so it may not.
+For the survey it makes a difference, and only there is a question worth the trouble.
+
 ## Historical background
 
 The General Data Protection Regulation, made in 2016 and applied since 25

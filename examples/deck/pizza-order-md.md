@@ -10,6 +10,12 @@ Five friends know how many slices they want, and one of them eats gluten-free. A
 eight slices, and the shop sells whole pizzas. How many do we order, and how would we
 notice a mistake in our own calculation?
 
+## Intuitive answer
+
+Five: four regular ones and one gluten-free. Add up the slices, divide by eight, and round *up*, because half a pizza
+is not for sale. To find a mistake, look from the other side: put the pizzas on the table and see whether everybody
+has enough. And would one pizza less also have done?
+
 ## Historical background
 
 Looking at a result in a second way is an old habit of people who calculate.

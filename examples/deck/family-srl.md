@@ -12,6 +12,14 @@ Which ancestor links follow from a family chain three generations long?
 
 ---
 
+## Intuitive answer
+
+Six: three from parent to child, two from grandparent to grandchild and one across the whole chain. A parent is an
+ancestor, and so is every ancestor of a parent. eyemind keeps applying this to what it has found, until a round gives
+nothing new.
+
+---
+
 ## Historical background
 
 Datalog grew out of logic programming as a separate field around a 1977

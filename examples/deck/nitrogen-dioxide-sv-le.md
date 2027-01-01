@@ -15,6 +15,12 @@ timmar ligger över timgränsvärdet på 200 µg/m³, hur ofta händer det per
 station, vilket är det högsta timvärdet, och sammanfaller en saknad mätning
 med underhåll?
 
+## Intuitivt svar
+
+Stationsplein och Havenkade ligger över gränsen två gånger var, och Parkweg aldrig. Det högsta värdet är 231, vid
+Stationsplein. Gå igenom timmarna och jämför varje värde med 200. En tom plats är ingen nolla. Den betyder att vi inte
+vet. Vid varje lucka frågar man alltså varför: vid Stationsplein pågick underhåll, och för Parkweg vet ingen.
+
 ## Historisk bakgrund
 
 Direktiv 2008/50/EG fastställer för kvävedioxid ett timgränsvärde på

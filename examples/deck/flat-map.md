@@ -21,6 +21,14 @@ property nobody uses?
 
 ---
 
+## Intuitive answer
+
+For the three subjects together: `o1`, `o2`, `o3` and `o4`. Go along the row of subjects, open each drawer and put
+everything in it into one basket. A drawer with two things adds two, and an empty one adds nothing. That is not an
+error: the basket just stays as it is.
+
+---
+
 ## Historical background
 
 Applying a function to every element of a list is one of the oldest list

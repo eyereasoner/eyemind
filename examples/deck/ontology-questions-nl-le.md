@@ -8,6 +8,12 @@
 
 Welke vragen kan deze onderzoekscatalogus beantwoorden?
 
+## Intuïtief antwoord
+
+Het zijn er zes, zoals: waarin verschilt een replicatie van een studie? Een ontologie zegt welke soorten dingen er
+zijn en hoe ze samenhangen. Van elk van die uitspraken kun je een vraag maken. Kun je er een niet beantwoorden, dan
+ontbreekt er iets of is iets niet duidelijk. Een goede leraar doet hetzelfde met een les.
+
 ## Historische achtergrond
 
 Grüninger en Fox gebruikten competentievragen om te bepalen wat een ontologie moet kunnen beantwoorden. Hier leveren RDF-verklaringen voorbeelden van zulke vragen. [Michael Grüninger & Mark S. Fox (1995)](https://eil.mie.utoronto.ca/wp-content/uploads/enterprise-modelling/papers/gruninger-ijcai95.pdf)

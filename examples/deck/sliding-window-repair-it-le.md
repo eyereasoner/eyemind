@@ -8,6 +8,12 @@
 
 Quali messaggi entrano nella finestra o ne escono? Quando si stabilisce lo stato della porta?
 
+## Risposta intuitiva
+
+Entrano i messaggi 5 e 6, escono il 2 e il 3, e dal 5 in poi la porta è chiusa. La finestra mostra tre messaggi.
+Quando ne arriva uno, il più vecchio esce. Se si contraddicono, vince quello con la priorità più alta. Se sono alla
+pari, come al 4, il sistema non tira a indovinare. Dice che non lo sa ancora.
+
 ## Contesto storico
 
 Intorno al 2003 nacquero sistemi come Aurora, che rispondono a domande su

@@ -12,6 +12,12 @@ A fictional single person aged 35 lives in Diemen. The case falls in
 conduct category 2. How large are the reduction and the benefit in
 this model?
 
+## Intuitive answer
+
+The reduction is 30 percent for one month: € 327.51 off, and € 764.20 left. National law says that there has to be a
+reduction and leaves the amount to the municipality. So first find which municipality it is, then look up the category
+in its own rule, and then calculate. Another category gives another percentage by the same road.
+
 ## Historical background
 
 Article 21 of the Dutch Participation Act (Participatiewet) sets a

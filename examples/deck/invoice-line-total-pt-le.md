@@ -8,6 +8,11 @@
 
 Qual é o total da Fatura-A?
 
+## Resposta intuitiva
+
+São 5,80 euros: 2,35 e 2,35 e 1,10. Duas linhas têm o mesmo valor, mas são duas linhas. Se cada valor se escrevesse só
+uma vez, o total ficaria baixo demais. Na caixa também se pagam duas vezes dois pães iguais.
+
 ## Contexto histórico
 
 O Peppol começou em maio de 2008 como um projeto europeu de onze países,

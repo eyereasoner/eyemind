@@ -11,6 +11,12 @@
 Two reports make different claims about Milan's walking score. Which one
 claims his score was 4? What score was recorded as the measurement?
 
+## Intuitive answer
+
+The original report claims 4, and what was measured is 6. A report is a sentence between quotation marks. You can read
+what it says without believing it. So look inside the quotation for who claims what, and outside it for what was
+recorded.
+
 ## Historical background
 
 The double quotation mark began in the margin. Scribes of the fifteenth

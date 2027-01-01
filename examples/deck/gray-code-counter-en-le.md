@@ -13,6 +13,12 @@ next state computed by its logic gates. On a low signal it holds its state.
 What sequence does it produce, and does every step in the full cycle change
 exactly one bit?
 
+## Intuitive answer
+
+It goes 001, 011, 010, 110, 111, 101, 100 and back to 000, and yes, each step changes one bit. Think of three light
+switches, of which you may flip only one at a time. So there is never a moment when two are half-way and somebody
+reads a wrong number. When the clock is low, nobody touches the switches.
+
 ## Historical background
 
 Frank Gray's 1953 pulse-code communication patent describes reflected

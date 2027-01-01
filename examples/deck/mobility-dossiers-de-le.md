@@ -11,6 +11,13 @@
 Welche Mobilitätspunktzahlen enthält jedes Dossier? Für welche Leistung ist
 das Dossier nach den Demoregeln berechtigt? Welche verlangte Punktzahl fehlt?
 
+## Intuitive Antwort
+
+Jedes Dossier hat seine eigenen Punktzahlen, und sie entscheiden, welche Leistung passt. Eine Leistung ist eine Liste
+von Anforderungen, jede mit einem Mindestwert. Legen Sie das Dossier neben die Liste. Ist eine Punktzahl zu niedrig,
+lautet die Antwort nein. *Fehlt* eine Punktzahl, ist das kein Nein, sondern „unvollständig“, und es steht dabei,
+welche noch gebraucht wird.
+
 ## Historischer Hintergrund
 
 Eine EU-Empfehlung von 1998 legte die Grundlage für die gegenseitige

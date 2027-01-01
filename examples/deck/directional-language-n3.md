@@ -12,6 +12,13 @@ Can display labels preserve Arabic and English writing directions?
 
 ---
 
+## Intuitive answer
+
+Yes. Arabic runs from right to left and English from left to right. The direction is written on the label of the text,
+next to its language. The rule passes text and label on together, so nothing has to be guessed at the other end.
+
+---
+
 ## Historical background
 
 The ancient Greeks sometimes carved their lines alternately from left to

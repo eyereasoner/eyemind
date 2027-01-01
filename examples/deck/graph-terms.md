@@ -11,6 +11,13 @@ Everyone says of themselves that they are wise. What does Alice like, is
 Lois Lane's knowledge about Clark Kent, which other graph terms are the
 same as the first, and what did Tom say?
 
+## Intuitive answer
+
+Alice likes pizza and pasta, and also spaghetti. Bob says the first two, and what Bob says is true, so the quotation
+marks come off. What Lois knows stays as she would put it: she knows that *Superman* can fly, and nobody told her that
+he is Clark Kent. Two quotes are the same when they differ only in the names of their own unknowns. And Tom said that
+Tom is wise, because that is what everyone says of themselves.
+
 ## Historical background
 
 Notation3 extended RDF with rules and with graphs used as terms. Dörthe

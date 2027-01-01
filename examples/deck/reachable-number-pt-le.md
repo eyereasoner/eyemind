@@ -8,6 +8,12 @@
 
 Zero é alcançável e o sucessor de qualquer número alcançável também o é. O número 3 é alcançável?
 
+## Resposta intuitiva
+
+Sim: 3 vem de 2, 2 de 1 e 1 de 0. É como uma escada de mão. Está-se no degrau mais baixo, e de cada degrau chega-se ao
+seguinte. A dificuldade está em como a regra pergunta. Pergunta por *qualquer* número alcançável, e esses nunca
+acabam. O eyemind lembra-se do que encontrou, e para assim que tem o 3.
+
 ## Contexto histórico
 
 Tamaki e Sato descreveram em 1986 como guardar em tabelas as respostas obtidas durante a pesquisa. O exemplo usa a técnica numa consulta recursiva sobre os números naturais. [Taisuke Sato, Program Transformation and OLDT](https://dtai.cs.kuleuven.be/projects/ALP/newsletter/nov06/content/Historical/content.html)

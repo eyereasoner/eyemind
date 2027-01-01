@@ -9,6 +9,12 @@
 A sensor reports 21, 29 and 22 degrees in three messages. Which message
 raises an alert?
 
+## Intuitive answer
+
+The second, with 29 degrees. Each message is looked at by itself and held against the limit of 25. The one before it
+and the one after it stay below. Since every reading stays in its own message, the alert also knows which sensor and
+which moment it is about.
+
 ## Historical background
 
 The RDF Messages document of the W3C RSP Community Group defines an RDF

@@ -21,6 +21,14 @@ whose smaller prime is as small as possible?**
 
 ---
 
+## Intuitive answer
+
+Yes, all 24 of them. Try the smallest prime, see whether what is left is prime too, and otherwise take the next one.
+Often 3 works at once. For 33,554,432 you have to go on to 61. This shows it for these 24 numbers, and not for all
+even numbers. Nobody has proved that yet.
+
+---
+
 ## Historical background
 
 In their 1742 correspondence, Goldbach and Euler discussed expressing integers

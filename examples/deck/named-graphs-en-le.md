@@ -11,6 +11,11 @@
 The original report lists Milan's walking score as 4. The correction
 lists 6. Which graph supplied each score?
 
+## Intuitive answer
+
+The original report gave the 4, and the correction gave the 6. Each graph is a folder with a name on it. eyemind reads
+the score *and* the name of the folder it was in. So the two numbers do not clash: they are what two documents say.
+
 ## Historical background
 
 TriG became a W3C Recommendation in 2014. It represents RDF datasets

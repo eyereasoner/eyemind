@@ -19,6 +19,14 @@ Given six small programs, **what is the type of each?** And why?
 
 ---
 
+## Intuitive answer
+
+All six have one, from a plain integer to functions that take other functions. Think of pieces with plugs and sockets.
+A function has a socket for what goes in and a plug for what comes out. Two pieces fit when plug and socket have the
+same shape. If you do not know a shape yet, the piece it must fit tells you.
+
+---
+
 ## Historical background
 
 Robin Milner's 1978 work on type polymorphism made automatic type inference a

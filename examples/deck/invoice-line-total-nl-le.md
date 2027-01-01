@@ -8,6 +8,11 @@
 
 Wat is het totaal van Factuur-A?
 
+## Intuïtief antwoord
+
+Het is 5,80 euro: 2,35 en 2,35 en 1,10. Twee regels hebben hetzelfde bedrag, maar het zijn twee regels. Zou je elk
+bedrag maar één keer opschrijven, dan kwam je te laag uit. Aan de kassa betaal je twee gelijke broden ook twee keer.
+
 ## Historische achtergrond
 
 Peppol begon in mei 2008 als een Europees project van elf landen, zodat een

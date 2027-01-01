@@ -8,6 +8,12 @@
 
 Quel badge reçoit chaque visiteur inscrit ? Qui porte le badge de Bob ?
 
+## Réponse intuitive
+
+Alice reçoit le badge d’Alice, et Bob celui de Bob. Le badge est fait à partir du nom, comme l’étiquette que l’on
+porte à un congrès. On y lit donc à qui il est, et deux visiteurs n’ont jamais le même. Le badge de Bob est ainsi
+porté par Bob et par personne d’autre.
+
 ## Contexte historique
 
 Le logicien norvégien Thoralf Skolem publia en 1920 une preuve influente sur

@@ -8,6 +8,12 @@
 
 Welcher Bericht gibt für Milan den Gehwert 4 an? Welcher Messwert wurde aufgezeichnet?
 
+## Intuitive Antwort
+
+Der ursprüngliche Bericht gibt 4 an, und aufgezeichnet wurde 6. Ein Bericht ist ein Satz in Anführungszeichen. Man
+kann lesen, was dasteht, ohne es zu glauben. Schauen Sie also ins Zitat, um zu sehen, wer was behauptet, und
+außerhalb, um zu sehen, was gemessen wurde.
+
 ## Historischer Hintergrund
 
 Das doppelte Anführungszeichen begann am Rand. In Handschriften des 15.

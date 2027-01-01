@@ -12,6 +12,13 @@ Which trade can the rules extract from Joe’s structured description?
 
 ---
 
+## Intuitive answer
+
+By holding up a template: "good", and then a blank. "Good cobbler" fits, and the blank turns out to be cobbler. So the
+rule reads that Joe is a cobbler. The order matters, and that is why the two words stay together in one list.
+
+---
+
 ## Historical background
 
 Peter Geach's 1956 essay Good and Evil used the dependence of good on the noun

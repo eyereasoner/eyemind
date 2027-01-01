@@ -8,6 +8,12 @@
 
 Które trasy z atrium do portu są najszybsze?
 
+## Intuicyjna odpowiedź
+
+Dwie są równie szybkie: przez bibliotekę i przez ogród, każda po dziesięć minut. Droga bezpośrednia wygląda na
+krótszą, ale zajmuje piętnaście. Porównaj wszystkie trasy i zostaw te, których żadna inna nie pokonuje. Droga powrotna
+nie ma znaczenia, bo chodzenie w kółko nigdy nie oszczędza czasu.
+
 ## Tło historyczne
 
 W 1959 roku Dijkstra badał najkrótsze trasy w grafach ważonych. Niewielki limit pozwala tu wyliczyć wszystkie dopuszczalne trasy. [Edsger W. Dijkstra (1959)](https://www.cs.utexas.edu/~EWD/ewd08xx/EWD841a.PDF)

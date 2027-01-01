@@ -8,6 +8,13 @@
 
 Según la Directiva de la UE sobre los derechos de los consumidores, quien compra a distancia puede desistir en 14 días sin indicar el motivo. Una tienda online recibe siete desistimientos. ¿Cuándo termina cada plazo, qué desistimientos cuentan, qué pedidos no tienen derecho de desistimiento, y qué debe reembolsar la tienda y cuándo?
 
+## Respuesta intuitiva
+
+Tres desistimientos cuentan, el de la chaqueta llega dos días tarde, y tres pedidos no dan ningún derecho. Piense en
+un temporizador de 14 días. Con las cosas empieza cuando llegan. Con la cafetera duró más, porque la tienda no habló
+de este derecho hasta abril. Un anillo grabado, una crema abierta y una reparación terminada no se pueden vender otra
+vez. Allí el temporizador no empieza nunca.
+
 ## Contexto histórico
 
 La directiva de 2011 reunió en un solo instrumento las normas de la venta a distancia y fuera del establecimiento, derogando las Directivas 97/7/CE y 85/577/CEE. Su régimen de desistimiento aporta al ejemplo los plazos, excepciones y obligaciones de reembolso. [Directive 2011/83/EU](https://eur-lex.europa.eu/eli/dir/2011/83/oj)

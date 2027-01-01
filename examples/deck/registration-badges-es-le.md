@@ -8,6 +8,12 @@
 
 ¿Qué credencial recibe cada visitante registrado? ¿Quién tiene la credencial de Bob?
 
+## Respuesta intuitiva
+
+Alice recibe la credencial de Alice, y Bob la de Bob. La credencial se hace con el nombre, como la etiqueta que se
+lleva en un congreso. Por eso se lee en ella de quién es, y dos visitantes nunca reciben la misma. La de Bob la tiene
+Bob y nadie más.
+
 ## Contexto histórico
 
 El lógico noruego Thoralf Skolem publicó en 1920 una demostración influyente

@@ -20,6 +20,13 @@ the top class `n0`. At every level the path splits three ways: a member of
 
 ---
 
+## Intuitive answer
+
+Yes. It is a row of a hundred dominoes: each one tips the next. The side branches are dominoes with nothing behind
+them. eyemind starts from the last one and asks what tips it, so it never has to look at the dead ends.
+
+---
+
 ## Historical background
 
 The third-century philosopher Porphyry introduced Aristotle's *Categories*

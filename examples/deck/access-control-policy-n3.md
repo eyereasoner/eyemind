@@ -13,6 +13,14 @@ needs one, and attributes it may not have. Does PolicyX accept the request?
 
 ---
 
+## Intuitive answer
+
+Yes, and all three tests pass. Think of a doorman with three lists. You must have everything on the first, so he looks
+for something you lack. You need one thing from the second. And you may have nothing from the third. The request has
+A, B and C, and no D, so the door opens.
+
+---
+
 ## Historical background
 
 Attribute-based access control decides a request by comparing attributes with

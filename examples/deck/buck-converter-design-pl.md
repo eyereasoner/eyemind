@@ -15,6 +15,12 @@ The model is ideal: the inductor current never reaches zero and the
 capacitor has no internal resistance. Passing the limits says nothing about
 the stability of the control loop.
 
+## Intuitive answer
+
+It is on for 5/24 of the time, the ripples are about 0.36 A and 1.9 mV, and both stay within the limits. Think of a
+tap that you quickly open and close. If it is open a fifth of the time, you get a fifth of the water. The coil and the
+capacitor are the bucket that makes an even stream out of the splashes. A little ripple is left.
+
 ## Historical background
 
 Switched-mode power supplies regulate by switching energy through

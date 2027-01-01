@@ -9,6 +9,12 @@
 How can we record stretches of equal sensor samples and still recover their
 original order?
 
+## Intuitive answer
+
+Write down what you see and how often: three times idle, twice busy, once idle. It is how you read out a phone number:
+"double four, three times seven". Because the stretches stay in their order, you can write the whole row out again. So
+the two stretches of idle must not be added together.
+
 ## Historical background
 
 The 1992 TIFF 6.0 specification includes Apple's PackBits scheme, which

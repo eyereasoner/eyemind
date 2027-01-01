@@ -8,6 +8,12 @@
 
 Qual é o máximo divisor comum de 1071 e 462? Como se simplifica a fração 84/126?
 
+## Resposta intuitiva
+
+O divisor é 21, e 84/126 passa a 2/3. Imagine um chão de 1071 por 462 para cobrir com os maiores ladrilhos quadrados
+possíveis. Retire quadrados de 462 até ficar uma tira, e faça o mesmo com a tira. O último quadrado que cabe certo é o
+seu ladrilho: 21. Divida uma fração em cima e em baixo por um número assim, e ela fica o mais simples possível.
+
 ## Contexto histórico
 
 No livro VII dos Elementos, Euclides calcula a maior medida comum por subtrações sucessivas. O exemplo usa o resto da divisão para fazer essas subtrações de uma vez. [Elements VII.2](https://mathcs.clarku.edu/~djoyce/elements/bookVII/propVII2.html)

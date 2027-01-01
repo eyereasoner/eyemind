@@ -10,6 +10,11 @@ A path crosses three links with delays of 12, 18 and 9 milliseconds, and
 jitter adds 8 more. Its service-level agreement allows strictly less than
 50 milliseconds. Does the path comply?
 
+## Intuitive answer
+
+Yes. 12 + 18 + 9 + 8 makes 47 milliseconds, and the limit is 50. It is a journey with three trains and some time lost
+on the way: add it all up and compare. "Strictly less" means that exactly 50 would already be too late.
+
 ## Historical background
 
 In 1983 Mike Muuss wrote *ping*, a small program that sends a packet to

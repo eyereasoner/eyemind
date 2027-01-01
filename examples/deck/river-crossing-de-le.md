@@ -8,6 +8,12 @@
 
 Wie bringt der Bauer Wolf, Ziege und Kohl in sieben Überfahrten ans linke Ufer?
 
+## Intuitive Antwort
+
+Es gibt zwei Wege. Die Ziege ist das Problem, denn sie kann weder beim Wolf noch beim Kohl bleiben. Also fährt sie
+zuerst. Der Trick ist, sie einmal *zurückzubringen*, wenn der Nächste ankommt. Ob das der Wolf oder der Kohl ist,
+macht keinen Unterschied, und deshalb gibt es zwei Pläne.
+
 ## Historischer Hintergrund
 
 Aufgabe 18 der mittelalterlichen Sammlung Propositiones ad acuendos iuvenes enthält das Rätsel von Wolf, Ziege und Kohl. [Propositiones, 18](https://la.wikisource.org/wiki/Propositiones_ad_juvenes_acuendos)

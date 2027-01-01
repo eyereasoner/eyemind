@@ -8,6 +8,12 @@
 
 Como pode o agricultor levar o lobo, a cabra e a couve à margem esquerda em sete travessias?
 
+## Resposta intuitiva
+
+Há duas maneiras. O problema é a cabra, que não pode ficar nem com o lobo nem com a couve. Por isso passa primeiro. O
+truque é trazê-la *de volta* uma vez, quando chega o seguinte. Se é o lobo ou a couve, tanto faz, e por isso há dois
+planos.
+
 ## Contexto histórico
 
 O problema 18 da coleção medieval Propositiones ad acuendos iuvenes contém o enigma do lobo, da cabra e da couve. [Propositiones, 18](https://la.wikisource.org/wiki/Propositiones_ad_juvenes_acuendos)

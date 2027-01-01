@@ -10,6 +10,12 @@ The beetle is a car, so it is green or blue. Blue entails beauty. Green
 leads to nice or pretty, and each of those branches twice more. Does every
 possible case entail beauty?
 
+## Intuitive answer
+
+Yes. Picture a path that forks again and again. Blue leads to beautiful at once. The green side splits three times and
+ends in eight places, and every one of them is called beautiful. Whichever way you turn, you end up there. So you need
+not know the way to know the end.
+
 ## Historical background
 
 Gentzen's natural deduction made proof by cases an explicit rule. The

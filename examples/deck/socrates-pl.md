@@ -11,6 +11,12 @@ To which classes does Socrates belong, and is he mortal? The Logic Script,
 Notation3 and SPARQL RL versions ask the same question with the same
 structure: one general rule follows the class hierarchy.
 
+## Intuitive answer
+
+He is a human and a mortal, so yes, he is mortal. Think of a box in a bigger box: what is in the small one is also in
+the big one. Socrates is in the box of humans, and that box is in the box of mortals. One rule says this for anything
+and for any two boxes.
+
 ## Historical background
 
 The familiar Socrates argument illustrates class inclusion in the tradition of

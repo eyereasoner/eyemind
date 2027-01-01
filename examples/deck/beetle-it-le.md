@@ -8,6 +8,11 @@
 
 Il Maggiolino è bello se lo è in entrambi i colori possibili?
 
+## Risposta intuitiva
+
+Sì, qualunque colore abbia. Se è verde, è bello. Se è blu, è bello anche così. Non occorre quindi uscire a guardare.
+Che sia verde è un’altra faccenda, perché potrebbe benissimo essere blu.
+
 ## Contesto storico
 
 Gentzen descrisse come ricavare una conclusione da una disgiunzione provandola in ciascun caso. [Gerhard Gentzen (1935)](https://geodesic.mathdoc.fr/item/MZ_1935__39_168546/)

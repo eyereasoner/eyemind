@@ -17,6 +17,14 @@ These are illustrative criteria, not the eligibility rules of a jurisdiction.
 
 ---
 
+## Intuitive answer
+
+Alice's request can go ahead and Bob's cannot. For Bob there are two rules: one says that he may, because he meets the
+conditions, and the other says that he must wait, because there is a hold. These two clash, and the prohibition wins.
+The report does not hide that: it names both rules. For Alice we know that there is no hold.
+
+---
+
 ## Historical background
 
 ODRL began as a language for expressing rights and duties over digital assets.

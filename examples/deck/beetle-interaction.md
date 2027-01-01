@@ -6,6 +6,12 @@
 
 Can two alternatives together imply a third pair?
 
+## Intuitive answer
+
+Yes. Picture the car without green. The first choice then makes it blue and the second one makes it striped, and blue
+with stripes means an inspection. So the car is green, or it is inspected. Neither of the two is certain by itself,
+but the pair is.
+
 ## Historical background
 
 The case analysis found in Gentzen’s 1935 natural deduction is

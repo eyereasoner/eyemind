@@ -12,6 +12,12 @@ Das Testregister bestätigt, dass es keinen Bescheid gibt. Die Miete
 des Antragstellers und die Miete des Partners sind noch unbekannt.
 Welche Ergebnisse können wir schon berechnen?
 
+## Intuitive Antwort
+
+Zwei. „Falsch und etwas Unbekanntes“ ist falsch, was auch immer das Unbekannte ist. „Wahr oder etwas Unbekanntes“ ist
+wahr. Die anderen zehn müssen auf eine Miete warten, und bei jedem steht, auf welche. Der fehlende Bescheid ist keine
+Lücke: Das Register bestätigt, dass es ihn nicht gibt, und das wissen wir also.
+
 ## Historischer Hintergrund
 
 Jan Łukasiewicz veröffentlichte 1920 die erste ausgearbeitete dreiwertige

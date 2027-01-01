@@ -14,6 +14,14 @@ two fathers for Jo?
 
 ---
 
+## Intuitive answer
+
+Yes. First look whether a father is known, and only make one up when there is none. Jo has Bob, so nothing is added.
+Ann gets a placeholder. If the rule gave everybody a new father without looking, Jo would end up with two, and a false
+alarm would follow.
+
+---
+
 ## Historical background
 
 The 2026 paper on chain stratification examines how chase procedures interact

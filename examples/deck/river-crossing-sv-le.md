@@ -8,6 +8,12 @@
 
 Hur kan bonden föra vargen, geten och kålen till vänstra stranden på sju överfarter?
 
+## Intuitivt svar
+
+Det finns två sätt. Problemet är geten, som inte kan vara ensam med vare sig vargen eller kålen. Därför åker den
+först. Knepet är att ta den *tillbaka* en gång, när nästa kommer fram. Om det är vargen eller kålen spelar ingen roll,
+och därför finns det två planer.
+
 ## Historisk bakgrund
 
 Det artonde problemet i den medeltida samlingen Propositiones ad acuendos iuvenes innehåller gåtan om vargen, geten och kålen. [Propositiones, 18](https://la.wikisource.org/wiki/Propositiones_ad_juvenes_acuendos)

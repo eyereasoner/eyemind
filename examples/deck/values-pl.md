@@ -10,6 +10,12 @@ Three records store "42" in different ways: as an atom, as a string and as
 an integer. Which record holds the string "42", and what does each record
 hold?
 
+## Intuitive answer
+
+The text record does, and only that one. On paper the three look the same, but one is a name, one is a piece of text
+and one is a number. The number you can add up. The number on a football shirt is not meant for that. eyemind never
+silently turns the one into the other.
+
 ## Historical background
 
 Is text an atom, a list of characters or a string? In traditional Prolog

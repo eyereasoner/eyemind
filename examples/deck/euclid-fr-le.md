@@ -8,6 +8,13 @@
 
 Quel est le plus grand commun diviseur de 1071 et 462 ? Comment simplifier 84/126 ?
 
+## Réponse intuitive
+
+Le diviseur est 21, et 84/126 devient 2/3. Imaginez un sol de 1071 sur 462, à couvrir avec les plus grands carreaux
+carrés possibles. Enlevez des carrés de 462 jusqu’à ce qu’il reste une bande, et faites de même avec la bande. Le
+dernier carré qui tombe juste est votre carreau : 21. Divisez le haut et le bas d’une fraction par un tel nombre, et
+elle est aussi simple que possible.
+
 ## Contexte historique
 
 Dans le livre VII des Éléments, Euclide trouve la plus grande mesure commune par soustractions successives. Le reste de la division permet de regrouper ces soustractions. [Elements VII.2](https://mathcs.clarku.edu/~djoyce/elements/bookVII/propVII2.html)

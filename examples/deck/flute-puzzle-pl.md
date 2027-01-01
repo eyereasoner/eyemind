@@ -12,6 +12,12 @@ married to the doctor, the lawyer plays the piano, Chris is not the engineer,
 and Sandy is a patient of the violinist. Who plays the flute? The puzzle and
 its program follow Hector Levesque's slides for *Thinking as Computation*.
 
+## Intuitive answer
+
+Sandy. Chris is married to the doctor and is not the engineer, so Chris is the lawyer and plays the piano. Sandy is a
+patient of the violinist, so Sandy does not play the violin. The piano is taken, and then only the flute is left.
+eyemind tries all combinations and keeps those that fit every clue. There is only one.
+
 ## Historical background
 
 This puzzle comes from Hector Levesque's slides for *Thinking as

@@ -8,6 +8,12 @@
 
 Where can a passenger go from the depot, and which of those stops has no onward train?
 
+## Intuitive answer
+
+To the hub, the pier and the beach, and the beach is the end of the line. Walk along the tracks from the depot and
+tick off every stop you reach. When there is nothing new, you are done. Then look for the stops that no train leaves
+from.
+
 ## Historical background
 
 In 1977 Hervé Gallaire and Jack Minker organized a workshop on logic and

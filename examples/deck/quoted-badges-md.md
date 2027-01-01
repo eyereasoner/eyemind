@@ -10,6 +10,12 @@ A badge reader sends requests to open the door of the finance department. One
 message also says that finance is the same as HR, and another that finance
 requires less than it does. Does either of them open the door?
 
+## Intuitive answer
+
+No. What a message says is between quotation marks. The guard at the door hears "finance is the same as HR" and
+thinks: so you say. The guard looks at the list on the wall for what a door requires, and not at what visitors tell
+about it. So Dave gets in and Mallory does not.
+
 ## Historical background
 
 In 1988 Norm Hardy told the story of

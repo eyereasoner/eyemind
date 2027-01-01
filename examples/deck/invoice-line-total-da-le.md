@@ -8,6 +8,11 @@
 
 Hvor stort er det samlede beløb for Faktura-A?
 
+## Intuitivt svar
+
+Det er 5,80 euro: 2,35 og 2,35 og 1,10. To linjer har samme beløb, men det er to linjer. Skrev man kun hvert beløb ned
+en gang, blev summen for lav. Ved kassen betaler man også to ens brød to gange.
+
 ## Historisk baggrund
 
 Peppol begyndte i maj 2008 som et europæisk projekt mellem elleve lande, så

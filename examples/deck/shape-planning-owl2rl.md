@@ -25,6 +25,14 @@ describes the idea.
 
 ---
 
+## Intuitive answer
+
+Yes. The shapes say what comes in and what has to go out. A cook who knows the ingredients and the order can prepare
+the kitchen before the first guest arrives. All rules that can never matter are put away beforehand. Then each message
+needs only a few steps, and the result is the same.
+
+---
+
 ## Historical background
 
 SHACL and the SOSA vocabulary both appeared in W3C Recommendations in 2017. A

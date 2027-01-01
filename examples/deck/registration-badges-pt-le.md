@@ -8,6 +8,11 @@
 
 Que crachá recebe cada visitante registado? Quem tem o crachá de Bob?
 
+## Resposta intuitiva
+
+Alice recebe o crachá de Alice, e Bob o de Bob. O crachá é feito a partir do nome, como a etiqueta que se usa num
+congresso. Lê-se nele, pois, de quem é, e dois visitantes nunca recebem o mesmo. O de Bob tem-no Bob e mais ninguém.
+
 ## Contexto histórico
 
 O lógico norueguês Thoralf Skolem publicou em 1920 uma demonstração

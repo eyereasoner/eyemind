@@ -8,6 +8,12 @@
 
 Quale delle quattro travi supera il limite della tensione di flessione?
 
+## Risposta intuitiva
+
+La trave sovraccarica, con 22500 kPa. Mettete un righello sopra un vuoto e premete. Di piatto si piega facilmente, di
+taglio quasi per niente. L’altezza conta doppio. Il doppio del carico dà il doppio della tensione, e perciò la trave
+sovraccarica supera il limite. Quella più alta, con 5000, resta molto sotto.
+
 ## Contesto storico
 
 La teoria di Eulero e Bernoulli collega la flessione al carico e alla geometria della trave. Qui una trave appoggiata alle estremità riceve un carico puntuale al centro. [Euler–Bernoulli](https://en.wikipedia.org/wiki/Euler%E2%80%93Bernoulli_beam_theory)

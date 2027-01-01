@@ -17,6 +17,14 @@ other?**
 
 ---
 
+## Intuitive answer
+
+Yes. Put them in columns 1, 5, 8, 6, 3, 7, 2 and 4. Place a queen in each row, on the first square that no earlier
+queen attacks. Stuck? Then go back one row and move that queen. You may have to go back often, but once all eight
+stand, a glance is enough to see that it is right.
+
+---
+
 ## Historical background
 
 Max Bezzel posed the eight-queens puzzle in the German chess journal

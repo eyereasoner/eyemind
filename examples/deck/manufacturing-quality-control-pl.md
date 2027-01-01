@@ -11,6 +11,12 @@ Two production runs make a part whose dimension must lie between 10.0 and
 line 8 has 10.1 mm and 0.02 mm. A process counts as capable when its Cpk is
 at least 1.33. Which line is?
 
+## Intuitive answer
+
+Line 8. Think of parking a car in a garage. It should stand in the middle, and you should not swerve. Line 8 is right
+in the middle and steady. Line 7 is off to one side and swerves twice as much, so sooner or later it scrapes the wall.
+The index says how much room there is on the narrowest side.
+
 ## Historical background
 
 Walter A. Shewhart pioneered statistical process control at Bell

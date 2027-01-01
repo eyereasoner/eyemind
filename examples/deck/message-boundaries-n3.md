@@ -12,6 +12,14 @@ Can two observations reuse a blank-node label without becoming the same observat
 
 ---
 
+## Intuitive answer
+
+Yes, and yes. Each message is a letter of its own. When two letters both speak of "the reading", they mean different
+readings, and the same word does not join them. And an empty envelope is a letter too: it says that somebody is still
+there.
+
+---
+
 ## Historical background
 
 Telling where one message stops and the next begins is an old problem in

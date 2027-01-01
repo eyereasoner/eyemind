@@ -11,6 +11,12 @@
 Welke mobiliteitsscores staan in elk dossier? Voor welke voorziening komt
 het dossier volgens de demoregels in aanmerking? Welke vereiste score ontbreekt?
 
+## Intuïtief antwoord
+
+Elk dossier heeft zijn eigen scores, en die bepalen welke voorziening past. Een voorziening is een lijst met eisen,
+elk met een minimum. Leg het dossier naast de lijst. Is een score te laag, dan is het antwoord nee. *Ontbreekt* er een
+score, dan is het geen nee maar “onvolledig”, en er staat bij welke score nog nodig is.
+
 ## Historische achtergrond
 
 Een aanbeveling van de EU uit 1998 legde de basis voor wederzijdse erkenning

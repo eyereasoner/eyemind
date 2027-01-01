@@ -12,6 +12,13 @@ Which invoice is large when all its recorded line amounts are added?
 
 ---
 
+## Intuitive answer
+
+The first one, with a total of 245. No single line says that an invoice is large. You see it only when you add up all
+its lines. So first collect everything that belongs to one invoice, then add, and only then compare with 200.
+
+---
+
 ## Historical background
 
 Blaise Pascal built a calculating machine in 1642, to spare his father, a

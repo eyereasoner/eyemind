@@ -9,6 +9,12 @@ blue and yellow so that no two countries sharing a land border have the
 same colour? And which colouring does a search find first when it visits
 the countries from the end of the list and tries the colours in order?
 
+## Intuitive answer
+
+Yes, and even two yellow countries are enough. Colour the map one country at a time, and give each the first colour
+that no neighbour has. If you get stuck, go back and change your last choice. Belgium and Austria sit between so many
+neighbours that in this colouring red, green and blue are used up.
+
 ## Historical background
 
 Kenneth Appel and Wolfgang Haken announced in 1976 that every planar map

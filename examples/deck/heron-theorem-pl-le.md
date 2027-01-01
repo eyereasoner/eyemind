@@ -8,6 +8,12 @@
 
 Które trójki długości tworzą trójkąty i jakie są ich pola?
 
+## Intuicyjna odpowiedź
+
+Większość, a 3, 4, 5 ma pole 6. Weź trzy patyczki. Jeśli dwa krótkie razem są dłuższe od długiego, tworzą trójkąt.
+Jeśli są dokładnie równe, leżą na nim płasko i pola nie ma. Jeśli są krótsze, nigdy się nie spotkają. Gdy to trójkąt,
+same długości mówią, jak jest duży.
+
 ## Tło historyczne
 
 W Metryce I.8 Heron oblicza pole z długości trzech boków. Przykład zawiera jego trójkąt o bokach 7, 8 i 9. [Metrica I.8](https://geometor.github.io/heron/metrica/book_01/prop_08/)

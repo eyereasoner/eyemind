@@ -8,6 +8,12 @@
 
 Quel est le total de la Facture-A ?
 
+## Réponse intuitive
+
+Il est de 5,80 euros : 2,35 et 2,35 et 1,10. Deux lignes ont le même montant, mais ce sont deux lignes. Si l’on
+n’écrivait chaque montant qu’une fois, le total serait trop bas. À la caisse aussi, on paie deux fois deux pains
+identiques.
+
 ## Contexte historique
 
 Peppol a commencé en mai 2008 comme un projet européen de onze pays, pour

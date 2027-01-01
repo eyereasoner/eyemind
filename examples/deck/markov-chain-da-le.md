@@ -8,6 +8,12 @@
 
 Hvordan ændrer fordelingen sig på tre trin? Hvad sker der, hvis en række kun giver 99 procent?
 
+## Intuitivt svar
+
+Alfa går fra 60 til cirka 47 procent, beta fra 30 til 35 og gamma fra 10 til 17. Tænk på tre vandtanke med rør
+imellem. Ved hvert trin løber en fast del af hver tank over i de andre. Tilsammen er det stadig 100 procent. Giver en
+række kun 99, er der en utæthed et sted. Så passer planen ikke, og eyemind regner ikke videre.
+
 ## Historisk baggrund
 
 Markov undersøgte i 1913 afhængigheden mellem på hinanden følgende bogstaver i Jevgenij Onegin. I denne kæde bestemmer den aktuelle tilstand sandsynlighederne for næste trin. [Andrei Markov (1913)](https://doi.org/10.1017/s0269889706001074)

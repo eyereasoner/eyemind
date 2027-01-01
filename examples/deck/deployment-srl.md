@@ -12,6 +12,14 @@ Which components inherit a severe vulnerability, and which are safe to deploy?
 
 ---
 
+## Intuitive answer
+
+The ledger has the vulnerability, and the payments and the shop inherit it. Only the logger is safe. It works like a
+leak: whatever stands on something leaky gets wet as well. The shop uses the payments, and these use the ledger. The
+logger stands on its own feet.
+
+---
+
 ## Historical background
 
 The Common Vulnerabilities and Exposures (CVE) list, operated by the MITRE

@@ -8,6 +8,12 @@
 
 ¿Cuál es la masa molar de cada compuesto? ¿Qué fracción de la masa del agua corresponde al oxígeno?
 
+## Respuesta intuitiva
+
+El agua tiene 18,015 gramos por mol, la glucosa es la más pesada con 180,156, y el 89 por ciento del agua es oxígeno.
+Una fórmula es una lista de la compra: H2O es dos veces hidrógeno y una vez oxígeno. Mire cuánto pesa cada uno y sume.
+El oxígeno es pesado. Por eso pone casi todo el peso, aunque es solo uno de cada tres átomos.
+
 ## Contexto histórico
 
 El BIPM documenta la evolución del mol y de la escala de masas atómicas. El ejemplo usa masas atómicas estándar redondeadas en miligramos por mol. [BIPM](https://www.bipm.org/en/history-si/mole)

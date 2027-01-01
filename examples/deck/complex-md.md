@@ -9,6 +9,12 @@
 No real number has a negative square. Which complex numbers do? And what is i to
 the power i?
 
+## Intuitive answer
+
+Both i and minus i square to minus one, and i to the power i is about 0.2079. Think of arrows from the middle of a
+page. To multiply two of them, multiply the lengths and add the angles. Then i is a quarter turn, and two of these
+make the half turn that leads to minus one. You can also turn the other way, and that is why there are two.
+
 ## Historical background
 
 In 1545 Gerolamo Cardano met square roots of negative numbers while solving

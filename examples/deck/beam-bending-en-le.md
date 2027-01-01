@@ -12,6 +12,12 @@ How does peak bending stress in a simply supported rectangular beam
 change when the central point load doubles or the section gets taller?
 The example compares four illustrative inputs with a stated stress limit.
 
+## Intuitive answer
+
+Twice the load gives twice the stress, and a taller beam gives much less. Lay a ruler across a gap and press on it. It
+bends easily when it lies flat, and hardly when it stands on its edge. Height counts twice over. So the overloaded
+floor, at 22500, goes over the limit, and the taller one stays well below it.
+
 ## Historical background
 
 Galileo Galilei's last book, *Two New Sciences*, published in Leiden in

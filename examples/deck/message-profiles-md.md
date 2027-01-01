@@ -10,6 +10,12 @@ An address book collects names from documents on the web and keeps each document
 when? One message says it itself. Another document should stay as it is, so a second message speaks about it. How
 can one page read both, without knowing how each of them says it?
 
+## Intuitive answer
+
+By giving the page glasses for each way of telling. The page asks one question: where does this name come from? One
+pair of glasses knows how a message tells it about itself, and another how a message tells it about a document. If you
+meet a third way, you make another pair, and the page stays the same.
+
 ## Historical background
 
 Communities have long shared a common vocabulary and still used it in their own way. In 2000 Rachel Heery and Manjula Patel described

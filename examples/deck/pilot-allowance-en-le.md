@@ -8,6 +8,13 @@
 
 How much does the pilot pay below the income threshold, and what happens at the threshold?
 
+## Intuitive answer
+
+Whoever stays below the threshold gets the difference, here 12,345.68 euro cents, and at the threshold nothing. It
+works like filling a glass up to a line: what is missing is poured in. If the glass is already full to the line, there
+is nothing to pour, and the request is refused. eyemind counts in hundredths of a cent, so nothing is lost by
+rounding.
+
 ## Historical background
 
 The Dutch Participation Act introduced in 2015 uses an income supplement up to a social minimum. This fictional pilot illustrates a fixed threshold with the same arithmetic. [Participatiewet](https://nl.wikipedia.org/wiki/Participatiewet)

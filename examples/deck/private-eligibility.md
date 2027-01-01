@@ -13,6 +13,13 @@ social services sign her income, her residence and her address. Can she show
 the city that she is eligible, under those rules, without revealing what she
 earns or where she lives?
 
+## Intuitive answer
+
+Yes. The city learns that her income is below 35,000, and not what it is. It is like showing at the door that you are
+old enough, without telling your birthday. The number is in a sealed envelope that the social services have signed.
+Mathematics can show that what is in it is below the limit, without opening it. Her address is not needed for this
+rule, so it is left out.
+
 ## Historical background
 
 Zero-knowledge proofs were first conceived in 1985 by Shafi Goldwasser, Silvio

@@ -8,6 +8,12 @@
 
 Welke badge krijgt elke geregistreerde bezoeker? Wie heeft de badge van Bob?
 
+## Intuïtief antwoord
+
+Alice krijgt de badge van Alice en Bob die van Bob. De badge wordt gemaakt uit de naam, zoals een naamkaartje op een
+congres. Je leest er dus op van wie ze is, en twee bezoekers krijgen nooit dezelfde. De badge van Bob is daarom van
+Bob en van niemand anders.
+
 ## Historische achtergrond
 
 De Noorse logicus Thoralf Skolem publiceerde in 1920 een invloedrijk bewijs

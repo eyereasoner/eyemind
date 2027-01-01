@@ -8,6 +8,12 @@ A people directory requires every person to have exactly one string name
 and an integer age of at least 18. Alice is 28; Bob is 17 and has no name.
 Which entries fail, and why?
 
+## Intuitive answer
+
+Bob's entry fails, and it fails twice: the name is missing, and 17 is below 18. Think of a form with a checklist next
+to it. Go through it for each person and note every box that stays empty. Alice has them all, so there is nothing to
+note.
+
 ## Historical background
 
 SHACL became a W3C Recommendation in 2017 for describing and checking the

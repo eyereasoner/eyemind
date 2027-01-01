@@ -8,6 +8,11 @@
 
 Vilket bibliotekslån är försenat den 28 november 2026 och vem får en påminnelse?
 
+## Intuitivt svar
+
+Lån 1 är försenat, och Ann får påminnelsen. Ett lån är försenat när datumet har passerat och boken inte är tillbaka.
+Den andra boken är tillbaka. Den tredje har tid kvar. Bara för Anns lån gäller båda.
+
 ## Historisk bakgrund
 
 Robert Kowalski utvecklade Logical English för att skriva läsbara regler. Här använder reglerna låneuppgifter i RDF. [Robert Kowalski](https://en.wikipedia.org/wiki/Robert_Kowalski)

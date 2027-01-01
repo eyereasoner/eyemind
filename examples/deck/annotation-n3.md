@@ -12,6 +12,14 @@ Which asserted statement has both an identified source and a recorded date?
 
 ---
 
+## Intuitive answer
+
+That Alice is called "Alice": Carol stated it, on 15 January 2025. Think of a sticky note on a sentence. The sentence
+stands on its own, and the note says who wrote it and when. The question asks for a sentence that is really there
+*and* has such a note with both details.
+
+---
+
 ## Historical background
 
 Scribes of the fifteenth century marked an important passage in the margin,

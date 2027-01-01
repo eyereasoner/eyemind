@@ -8,6 +8,13 @@
 
 Bereikt Alex met een dagpas de tentoonstelling via elke route?
 
+## Intuïtief antwoord
+
+Ja, zolang alle deuren open zijn. Redeneer terug vanaf de tentoonstelling. Vanuit elk van de drie zalen aan het eind
+kun je naar binnen. De binnenplaats en de galerij leiden alleen naar die zalen, dus die zijn ook goed. Dan is de
+ingang het ook, hoe je ook loopt. Gaat er één deur dicht, dan is het niet meer zeker: misschien kom je er nog, maar
+het is niet beloofd.
+
 ## Historische achtergrond
 
 Gentzen formaliseerde bewijs per geval. In dit voorbeeld is toegang gegarandeerd als elke tak van de route toegang geeft. [Gerhard Gentzen (1935)](https://geodesic.mathdoc.fr/item/MZ_1935__39_168546/)

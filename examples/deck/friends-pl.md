@@ -9,6 +9,11 @@
 Milo likes Luna, and Luna is a cat. In this program a friend is someone who
 likes a cat. Who is a friend, and is Luna one too?
 
+## Intuitive answer
+
+Milo is a friend, and Luna is not. Here the word means "somebody who likes a cat", and Milo likes Luna. Nobody wrote
+that Luna likes Milo, or any other cat. Liking goes in one direction, and a program does not turn it around by itself.
+
 ## Historical background
 
 Rules like the one here are Horn clauses, named after the logician Alfred

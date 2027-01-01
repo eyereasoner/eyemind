@@ -9,6 +9,12 @@
 In how many ways can five queens stand on a five by five board so that no
 queen attacks another along a row, a column or a diagonal?
 
+## Intuitive answer
+
+In ten ways. Give each row one queen and each column one. Then a placement is just an order of the numbers 1 to 5, and
+there are 120 of those. So rows and columns are fine by themselves. Only the diagonals still have to be checked, and
+ten orders pass.
+
 ## Historical background
 
 The chess composer Max Bezzel published the eight queens puzzle in 1848,

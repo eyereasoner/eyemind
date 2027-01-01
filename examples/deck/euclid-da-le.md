@@ -8,6 +8,13 @@
 
 Hvad er den største fælles divisor for 1071 og 462? Hvordan forkortes 84/126?
 
+## Intuitivt svar
+
+Divisoren er 21, og 84/126 bliver til 2/3. Forestil dig et gulv på 1071 gange 462, der skal dækkes med så store
+kvadratiske fliser som muligt. Tag kvadrater på 462 væk, indtil der er en strimmel tilbage, og gør det samme med
+strimlen. Det sidste kvadrat, der passer præcist, er din flise: 21. Divider en brøk foroven og forneden med sådan et
+tal, og den er så enkel, som den kan blive.
+
 ## Historisk baggrund
 
 I bog VII af Elementer finder Euklid det største fælles mål ved gentagen subtraktion. Her samler resten ved heltalsdivision subtraktionerne i én operation. [Elements VII.2](https://mathcs.clarku.edu/~djoyce/elements/bookVII/propVII2.html)

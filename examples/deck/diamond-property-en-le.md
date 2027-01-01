@@ -12,6 +12,12 @@ When two steps leave one node, can their targets reach a common node
 in one further step each? How do the answers change when each node
 gets a self-step?
 
+## Intuitive answer
+
+For the fork that is joined, yes, and for the open one, no. You and a friend part at a crossing. Can you meet again
+after one more step each? With a self-step you are also allowed to stand still. That helps when there was only one
+road, because the one who is there can wait. It does not help when two roads run apart.
+
 ## Historical background
 
 Marc Bezem formalized preservation of the diamond property under

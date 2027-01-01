@@ -10,6 +10,13 @@ Pour une carte de réduction fictive, il faut avoir plus de 65 ans le
 1er juillet 2026 et avoir gagné moins de 20 000 € en 2025. Peut-on le
 démontrer tout en préservant sa vie privée ?
 
+## Réponse intuitive
+
+Oui. Il y a deux façons de démontrer quelque chose : mettre les données sur la table, ou apporter une confirmation de
+quelqu’un qui les a vues. Ada montre une date de naissance et un revenu. Bo ne montre que deux billets : « plus de 65
+ans » et « sous le plafond ». Les deux remplissent les conditions, et nous n’en savons pas plus sur Bo. Bien sûr, les
+billets doivent être établis pour Bo et pour ces conditions.
+
 ## Contexte historique
 
 En 1982, Andrew Yao demanda comment deux millionnaires peuvent savoir lequel

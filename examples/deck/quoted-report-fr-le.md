@@ -8,6 +8,12 @@
 
 Quel rapport attribue un score de marche de 4 à Milan ? Quel score a été enregistré ?
 
+## Réponse intuitive
+
+Le rapport d’origine indique 4, et le score enregistré est 6. Un rapport est une phrase entre guillemets. On peut lire
+ce qu’elle dit sans la croire. Regardez donc dans la citation pour savoir qui affirme quoi, et en dehors pour savoir
+ce qui a été enregistré.
+
 ## Contexte historique
 
 Le guillemet double a commencé dans la marge. Dans les manuscrits du XVe

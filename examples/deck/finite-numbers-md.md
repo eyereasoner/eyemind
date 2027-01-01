@@ -10,6 +10,16 @@ After every number comes another one. So are there infinitely many numbers, or c
 arithmetic do with a few that we can name? And is the result still sound, or is it
 nonsense?
 
+## Intuitive answer
+
+A few numbers will do, and the result is not nonsense. Count on one hand: 0, 1, 2, 3, 4, 5, and then **many**. You can still calculate: 2 + 2 is 4, 2 times 3 is many, and many
+plus one is still many. So every number has a next one, and there is a largest number all the same. It is like a
+counter that stops at its last position.
+
+There is one odd thing. `many` stands for 6 and also for 7, so it is equal to itself and different from itself. That sounds
+like the end of arithmetic, but the trouble stays with `many`. The numbers 0 to 5 each stand for one thing, and for
+them nothing changes. eyemind goes through all the cases and finds that the order of adding and multiplying still does not matter.
+
 ## Historical background
 
 Jean Paul Van Bendegem, a philosopher of mathematics in Brussels and Ghent, defends **strict finitism**: there is a

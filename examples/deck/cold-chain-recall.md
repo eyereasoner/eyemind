@@ -22,6 +22,14 @@ and which destinations need notice?**
 
 ---
 
+## Intuitive answer
+
+The calibrated logger should decide, and it says 9.4°C, so batch A is put aside and both its destinations are told.
+Two thermometers that disagree are not averaged: you believe the better one. Batch B stays below 8°C and may go on.
+Messages that were handled before are not handled again.
+
+---
+
 ## Historical background
 
 Mobile refrigeration began with ice-cooled reefer ships and refrigerator

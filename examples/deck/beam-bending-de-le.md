@@ -8,6 +8,12 @@
 
 Welcher der vier Balken überschreitet die zulässige Biegespannung?
 
+## Intuitive Antwort
+
+Der überlastete, mit 22500 kPa. Legen Sie ein Lineal über einen Spalt und drücken Sie darauf. Flach biegt es sich
+leicht, hochkant kaum. Die Höhe zählt doppelt. Doppelte Last gibt doppelte Spannung, und darum geht der überlastete
+Balken über die Grenze. Der höhere bleibt mit 5000 weit darunter.
+
 ## Historischer Hintergrund
 
 Die Theorie von Euler und Bernoulli verknüpft die Biegung mit der Last und der Geometrie des Balkens. Hier wirkt eine Einzellast in der Mitte eines Balkens auf zwei Auflagern. [Euler–Bernoulli](https://en.wikipedia.org/wiki/Euler%E2%80%93Bernoulli_beam_theory)

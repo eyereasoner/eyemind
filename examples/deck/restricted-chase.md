@@ -8,6 +8,12 @@ Every human has some father who is a man. Jo's father Bob is supplied,
 and Ann has no supplied father. Can the rules keep Bob, name one father for
 Ann, and avoid flagging two fathers for Jo?
 
+## Intuitive answer
+
+Yes. First look whether a father is known, and only make one up when there is none. Jo has Bob, so nothing is added.
+Ann gets a placeholder. If the rule gave everybody a new father without looking, Jo would end up with two, and a false
+alarm would follow.
+
 ## Historical background
 
 A chase applies existential rules to data: a rule that says some father

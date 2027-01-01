@@ -8,6 +8,12 @@
 
 Welchen Ausweis erhält jede registrierte Person? Wer trägt Bobs Ausweis?
 
+## Intuitive Antwort
+
+Alice erhält den Ausweis von Alice und Bob den von Bob. Der Ausweis wird aus dem Namen gemacht, wie ein Namensschild
+auf einer Tagung. Man liest also darauf, wem er gehört, und nie erhalten zwei Personen denselben. Bobs Ausweis trägt
+deshalb Bob und sonst niemand.
+
 ## Historischer Hintergrund
 
 Der norwegische Logiker Thoralf Skolem veröffentlichte 1920 einen

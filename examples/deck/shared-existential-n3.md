@@ -14,6 +14,14 @@ same unnamed individual. Does eyemind keep that witness shared?
 
 ---
 
+## Intuitive answer
+
+Yes, it is one and the same. The order of the words matters. "There is someone whom everybody loves" first points at
+one person, and then lets everybody love that person. "Everybody loves someone" would leave each free to love another.
+So Bob's and Liz's answers share the same unnamed somebody.
+
+---
+
 ## Historical background
 
 Charles Sanders Peirce and his student Oscar Howard Mitchell arrived at

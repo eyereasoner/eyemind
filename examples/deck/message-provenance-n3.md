@@ -12,6 +12,14 @@ How can a report stay tied to its station when successive messages use the same 
 
 ---
 
+## Intuitive answer
+
+By never looking outside the letter. Both messages call their graph "readings", as two letters can both have a page 1.
+The page of station A belongs to the letter of station A. So the rule reads the sender and the reading within one
+message, and 24 degrees never ends up with station B.
+
+---
+
 ## Historical background
 
 In 2005 Jeremy Carroll, Christian Bizer, Pat Hayes and Patrick Stickler gave

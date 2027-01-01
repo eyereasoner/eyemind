@@ -15,6 +15,13 @@ liggen boven de uurgrenswaarde van 200 µg/m³, hoe vaak gebeurt dat per
 station, wat is de hoogste uurwaarde, en valt een ontbrekende meting samen
 met onderhoud?
 
+## Intuïtief antwoord
+
+Stationsplein en Havenkade gaan elk twee keer over de grens, en Parkweg nooit. De hoogste waarde is 231, op
+Stationsplein. Loop de uren langs en leg elke waarde naast de 200. Een lege plek is geen nul. Het betekent dat we het
+niet weten. Bij elk gat is de volgende vraag dus waarom: op Stationsplein was er onderhoud, en voor Parkweg weet
+niemand het.
+
 ## Historische achtergrond
 
 Richtlijn 2008/50/EG legt voor stikstofdioxide een uurgrenswaarde van

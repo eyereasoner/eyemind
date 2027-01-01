@@ -8,6 +8,12 @@
 
 Quale rapporto attribuisce a Milan un punteggio di camminata pari a 4? Quale punteggio è stato registrato?
 
+## Risposta intuitiva
+
+Il rapporto originale indica 4, e il punteggio registrato è 6. Un rapporto è una frase tra virgolette. Si può leggere
+che cosa dice senza crederci. Guardate quindi dentro la citazione per sapere chi afferma che cosa, e fuori per sapere
+che cosa è stato registrato.
+
 ## Contesto storico
 
 Le virgolette doppie cominciarono nel margine. Nei manoscritti del XV secolo

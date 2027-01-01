@@ -9,6 +9,12 @@
 How similar are the vectors (1, 2, 3) and (4, -5, 6)? What are their dot
 product, their lengths and the cosine of the angle between them?
 
+## Intuitive answer
+
+Somewhat: the cosine is about 0.37. Think of two arrows. If they point the same way, it is 1, and if they are at right
+angles, it is 0. Here they agree in the first and the third direction and oppose each other in the second. Dividing by
+the lengths makes sure that only the direction counts.
+
 ## Historical background
 
 The vector space model represents documents and queries as vectors of

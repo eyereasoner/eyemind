@@ -8,6 +8,12 @@
 
 Welche Nachrichten treten ins Fenster ein oder fallen heraus? Wann steht der Zustand der Tür fest?
 
+## Intuitive Antwort
+
+Die Nachrichten 5 und 6 treten ein, 2 und 3 fallen heraus, und ab 5 ist die Tür geschlossen. Das Fenster zeigt drei
+Nachrichten. Kommt eine neue, fällt die älteste heraus. Widersprechen sie sich, gewinnt die mit der höchsten
+Priorität. Sind sie gleich stark, wie bei 4, rät das System nicht. Es sagt, dass es das noch nicht weiß.
+
 ## Historischer Hintergrund
 
 Um 2003 entstanden Systeme wie Aurora, die Fragen über ständig eintreffende

@@ -25,6 +25,14 @@ need a human to look at them?**
 
 ---
 
+## Intuitive answer
+
+We cannot say, and eyemind says so. One rule votes yes and another votes no. Ordinary logic would throw everything
+overboard. Here the conflict gets a label, "needs review", and stays with Tweety. That Falco flies and Opus does not
+is as clear as before.
+
+---
+
 ## Historical background
 
 In 1977 Nuel Belnap described what a computer can receive from multiple

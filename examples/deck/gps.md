@@ -20,6 +20,14 @@ Jos De Roo, not satellite navigation.
 
 ---
 
+## Intuitive answer
+
+Two: by way of Brugge, or first to Kortrijk and then by way of Brugge. Carry a small account with you on the road.
+Each drive adds time and money and takes a little off the certainty and the comfort. As soon as one of the four
+crosses its limit, turn back. What arrives in Oostende has passed them all.
+
+---
+
 ## Historical background
 
 Newell, Shaw and Simon's 1959 General Problem Solver looked for operations

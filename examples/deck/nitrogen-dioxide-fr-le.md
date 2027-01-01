@@ -16,6 +16,13 @@ limite horaire de 200 µg/m³, combien de fois cela arrive-t-il par station,
 quelle est la valeur horaire la plus élevée, et une mesure manquante
 coïncide-t-elle avec une maintenance ?
 
+## Réponse intuitive
+
+Stationsplein et Havenkade dépassent la limite deux fois chacune, et Parkweg jamais. La valeur la plus haute est 231,
+à Stationsplein. Parcourez les heures et comparez chaque valeur à 200. Une case vide n’est pas un zéro. Elle veut dire
+que nous ne savons pas. À chaque trou, on demande donc pourquoi : à Stationsplein il y avait un entretien, et pour
+Parkweg personne ne le sait.
+
 ## Contexte historique
 
 La directive 2008/50/CE fixe pour le dioxyde d’azote une valeur limite

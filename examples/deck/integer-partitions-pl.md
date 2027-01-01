@@ -11,6 +11,12 @@ partitions of 4 are 4, 3+1, 2+2, 2+1+1 and 1+1+1+1. How many partitions do
 12 and 15 have, how many partitions of 16 use parts of at most 5, and what
 do the counts for 1 through 8 add up to?
 
+## Intuitive answer
+
+For 12 there are 77 and for 15 there are 176. With parts of at most 5, 16 can be split in 101 ways, and the first
+eight counts add up to 66. Think of stacks of coins. Either you use the largest coin at least once, or you do not use
+it at all. Both are smaller questions of the same kind. Each is answered once and remembered.
+
 ## Historical background
 
 Leonhard Euler founded the study of partitions with generating functions,

@@ -28,6 +28,14 @@ cost more.
 
 ---
 
+## Intuitive answer
+
+The shortest way is a, c, b, d, e, f, with length 13, and the way back is the same one reversed. Think of water that
+spreads from a along all roads at the same speed. The first drop that reaches a place came by the shortest way. So you
+always look at the nearest place that is still dry, and never have to return to a wet one.
+
+---
+
 ## Historical background
 
 Edsger W. Dijkstra published his shortest-path procedure in 1959, alongside a

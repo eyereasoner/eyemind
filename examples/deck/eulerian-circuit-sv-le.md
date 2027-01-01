@@ -8,6 +8,12 @@
 
 Vilka grafer har en sluten vandring som använder varje kant en gång?
 
+## Intuitivt svar
+
+Bara den första. Varje gång man går genom en punkt behövs en kant för att komma in och en för att gå ut. Varje punkt
+behöver alltså ett jämnt antal kanter. Kedjan har lösa ändar, och där kör man fast. De två trianglarna är bra var för
+sig, men ingen väg leder från den ena till den andra.
+
 ## Historisk bakgrund
 
 Euler undersökte vandringar över Königsbergs broar. En nods grad räknar de kanter som ansluter till noden. [Leonhard Euler (1741)](https://scholarlycommons.pacific.edu/euler-works/53/)

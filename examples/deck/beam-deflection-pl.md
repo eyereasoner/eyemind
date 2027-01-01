@@ -11,6 +11,12 @@ Young's modulus is 200 GPa and the second moment of area of its cross-section
 is 8 × 10⁻⁶ m⁴. How far does the free end bend, and does that stay within
 5 mm?
 
+## Intuitive answer
+
+It bends about 3.9 mm, so it stays within 5. Think of a diving board. Twice the weight bends it twice as far, but a
+board twice as long bends *eight* times as far. A stiffer material or a thicker beam bends less. The formula is just
+that, with the numbers filled in.
+
 ## Historical background
 
 Young's modulus, the stiffness E in the deflection formula, is named after

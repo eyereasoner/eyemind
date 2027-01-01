@@ -8,6 +8,12 @@
 
 Jakie stany odwiedza trzybitowy licznik kodu Graya? Co się dzieje, gdy sygnał zegara ma wartość zero?
 
+## Intuicyjna odpowiedź
+
+Przechodzi przez 001, 011, 010, 110, 111, 101, 100 i 000, a gdy zegar ma zero, zostaje tam, gdzie jest. Pomyśl o
+trzech włącznikach światła, z których wolno przestawić tylko jeden naraz. Nigdy więc dwa nie są w połowie drogi i nikt
+nie odczyta złej liczby. Gdy zegar ma zero, nikt nie dotyka włączników.
+
 ## Tło historyczne
 
 Frank Gray opisał odbity kod binarny, w którym każde przejście zmienia jeden bit. Układ w przykładzie pochodzi od Williama F. Clocksina. [Frank Gray, US 2632058](https://patents.google.com/patent/US2632058A/en)

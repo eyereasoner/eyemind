@@ -8,6 +8,12 @@
 
 Når Alex udstillingen ad alle ruter med en dagsbillet?
 
+## Intuitivt svar
+
+Ja, så længe alle døre er åbne. Tænk baglæns fra udstillingen. Fra hvert af de tre rum for enden kan man komme ind.
+Gården og galleriet fører kun til de rum, så de er også gode nok. Så er indgangen det også, hvordan man end drejer.
+Luk en dør, og det er ikke længere sikkert: måske når man frem, men det er ikke lovet.
+
 ## Historisk baggrund
 
 Gentzen formaliserede bevis ved opdeling i tilfælde. Her er adgangen sikret, hvis hver gren af ruten fører til udstillingen. [Gerhard Gentzen (1935)](https://geodesic.mathdoc.fr/item/MZ_1935__39_168546/)

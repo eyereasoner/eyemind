@@ -8,6 +8,13 @@
 
 Qual è il massimo comune divisore di 1071 e 462? Come si semplifica 84/126?
 
+## Risposta intuitiva
+
+Il divisore è 21, e 84/126 diventa 2/3. Immaginate un pavimento di 1071 per 462 da coprire con le piastrelle quadrate
+più grandi possibili. Togliete quadrati di 462 finché resta una striscia, e fate lo stesso con la striscia. L’ultimo
+quadrato che entra preciso è la vostra piastrella: 21. Dividete una frazione sopra e sotto per un numero così, e
+diventa la più semplice possibile.
+
 ## Contesto storico
 
 Nel libro VII degli Elementi, Euclide trova la massima misura comune con sottrazioni successive. Il resto della divisione permette di riunirle in una sola operazione. [Elements VII.2](https://mathcs.clarku.edu/~djoyce/elements/bookVII/propVII2.html)

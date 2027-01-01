@@ -7,6 +7,11 @@
 No account balance may be negative. Alice has 30 and Bob has −5. Do the
 records satisfy the constraint?
 
+## Intuitive answer
+
+No, Bob's balance is below zero. This is a rule of another kind: it does not add a fact, it sounds an alarm. When the
+alarm goes off, the records cannot be right, so eyemind stops instead of calculating on with them.
+
 ## Historical background
 
 Edgar F. Codd introduced the relational model of data in 1970. Among Codd's

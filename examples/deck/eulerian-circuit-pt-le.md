@@ -8,6 +8,12 @@
 
 Quais dos três grafos admitem um percurso fechado que usa cada aresta uma vez?
 
+## Resposta intuitiva
+
+Só o primeiro. Cada vez que se passa por um ponto é precisa uma aresta para entrar e outra para sair. Por isso cada
+ponto precisa de um número par de arestas. A cadeia tem pontas soltas, e aí fica-se preso. Os dois triângulos estão
+bem cada um por si, mas nenhum caminho leva de um ao outro.
+
 ## Contexto histórico
 
 Euler investigou os percursos pelas pontes de Königsberg. O grau de um vértice conta as arestas que nele incidem. [Leonhard Euler (1741)](https://scholarlycommons.pacific.edu/euler-works/53/)

@@ -13,6 +13,12 @@ overspanning, met een spanningsgrens van 12000 kPa. Welke buigspanning
 krijgt elke balk, en welke blijft binnen de grens? Wat doet een dubbele
 last, en wat een hogere balk?
 
+## Intuïtief antwoord
+
+Alleen de overbelaste vloerbalk gaat met 22500 kPa over de grens. De andere krijgen 8333, 11250 en 5000. Een dubbele
+last geeft een dubbele spanning, en een hogere balk veel minder. Leg een liniaal over een spleet en druk erop. Plat
+buigt ze gemakkelijk, op haar kant bijna niet. De hoogte telt dubbel.
+
 ## Historische achtergrond
 
 Galileo Galilei deed de eerste pogingen tot een balktheorie. Jacob

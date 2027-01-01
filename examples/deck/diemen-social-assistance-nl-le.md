@@ -12,6 +12,13 @@ Een fictieve alleenstaande van 35 jaar woont in Diemen. Het dossier valt
 in gedragscategorie 2. Hoe groot zijn de verlaging en de uitkering in
 dit model?
 
+## Intuïtief antwoord
+
+De verlaging is 30 procent gedurende één maand: € 327,51 eraf, en er blijft € 764,20 over. De landelijke wet zegt dat
+er een verlaging moet zijn en laat de hoogte aan de gemeente over. Zoek dus eerst welke gemeente het is, kijk dan in
+haar eigen regel bij de categorie, en reken dan pas. Een andere categorie geeft langs dezelfde weg een ander
+percentage.
+
 ## Historische achtergrond
 
 De Participatiewet geeft in artikel 21 een landelijke norm en draagt

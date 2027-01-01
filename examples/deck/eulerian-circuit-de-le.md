@@ -8,6 +8,12 @@
 
 Welche Graphen erlauben einen geschlossenen Kantenzug, der jede Kante einmal benutzt?
 
+## Intuitive Antwort
+
+Nur der erste. Jedes Mal, wenn man durch einen Punkt geht, braucht man eine Kante zum Hineingehen und eine zum
+Hinausgehen. Jeder Punkt braucht also eine gerade Zahl von Kanten. Die Kette hat lose Enden, und dort bleibt man
+stecken. Die beiden Dreiecke sind jedes für sich in Ordnung, aber es führt kein Weg vom einen zum anderen.
+
 ## Historischer Hintergrund
 
 Euler untersuchte Spaziergänge über die Königsberger Brücken. Der Grad eines Knotens zählt die dort anliegenden Kanten. [Leonhard Euler (1741)](https://scholarlycommons.pacific.edu/euler-works/53/)

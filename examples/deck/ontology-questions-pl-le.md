@@ -8,6 +8,12 @@
 
 Na jakie pytania może odpowiedzieć katalog badań?
 
+## Intuicyjna odpowiedź
+
+Na sześć, na przykład: czym replikacja różni się od badania? Ontologia mówi, jakie są rodzaje rzeczy i jak się ze sobą
+łączą. Z każdego takiego zdania można zrobić pytanie. Jeśli nie da się odpowiedzieć, czegoś brakuje albo coś jest
+niejasne. Dobry nauczyciel robi to samo z lekcją.
+
 ## Tło historyczne
 
 Grüninger i Fox użyli pytań kompetencyjnych, aby określić, na co powinna odpowiadać ontologia. Deklaracje RDF dostarczają tu przykładów takich pytań. [Michael Grüninger & Mark S. Fox (1995)](https://eil.mie.utoronto.ca/wp-content/uploads/enterprise-modelling/papers/gruninger-ijcai95.pdf)

@@ -12,6 +12,14 @@ Which places connect through strong evidence, and who reported each link?
 
 ---
 
+## Intuitive answer
+
+From a you reach b, and by way of b also d, and the survey and the other sources are named with their links. A link
+counts only when its evidence is strong enough. The rumour about b and c is too weak to travel along. It is still
+written down, with the name of who spread it. So you can see what was said, and what we build on.
+
+---
+
 ## Historical background
 
 *Provenance* comes from the French *provenir*, to come from. Museums use it
