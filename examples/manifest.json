@@ -1925,6 +1925,11 @@
     "description": "Thomson's lamp shows that no finished task was endless: proof by cases finds a last press, while counting may go on for ever"
   },
   {
+    "name": "impossible-program-md",
+    "files": ["impossible-program-md.md"],
+    "description": "Turing's halting problem by cases: every program that claims to know whether programs stop is wrong about one of them, unless it may stay silent"
+  },
+  {
     "name": "library-loans-md",
     "files": ["library-loans-md.md", "data/library-loans-md.ttl"],
     "description": "Published loans in RDF join the fee on a page, which finds the overdue loan and what a lost copy would cost"

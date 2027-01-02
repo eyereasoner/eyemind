@@ -2912,7 +2912,13 @@ the same happens the other way round. So a task that is finished was never endle
 claims to have finished, may go on for ever: there `open stops(?task)` shows the case. The page also says what it
 takes for granted, that a lamp is on because something put it on. Take that away, and nothing is certain any more.
 
-A third page gets by [without infinity](https://eyereasoner.github.io/eyemind/examples/deck/finite-numbers-md) altogether. It counts to five
+Computers have a riddle of their own. Can a [program](https://eyereasoner.github.io/eyemind/examples/deck/impossible-program-md)
+tell of every other program whether it ever stops? Suppose that somebody has written it. Then somebody else can write a contrary program,
+which asks what the checker says about it and does the opposite. Say that it stops, and it runs on. Say that it runs
+on, and it stops. The checker is certain to be wrong, and eyemind needs to know nothing about how it works. Only one that may say
+"I do not know" can get away with it.
+
+Another page gets by [without infinity](https://eyereasoner.github.io/eyemind/examples/deck/finite-numbers-md) altogether. It counts to five
 and calls the rest *many*. Here no cases are needed, and its checks go through the laws of addition and multiplication
 one by one. They hold, and only *many* differs from itself.
 
