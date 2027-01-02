@@ -1,0 +1,8 @@
+# Bob's father is written down twice, under two names.
+
+@prefix : <https://example.org/family#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+:Alice :parent :Bob .
+:Bob :father :Charles, :Charlie .
+:Charles owl:differentFrom :Charlie .

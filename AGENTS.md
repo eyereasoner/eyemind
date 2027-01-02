@@ -19,7 +19,7 @@ to LS too and writes its answers as a Prolog document.
 Datalog (`.dl`) compiles typed facts and rules to LS and writes sorted output facts.
 Logic Markdown (`.md`) compiles lists of facts, rules, questions, checks and expectations to LS,
 with links as IRIs, also as reference links whose addresses stand apart and as names of relations, `#name` links as blank nodes of one file, `some ?x` for existential
-rules, `or` and `never` in rule heads, `if` at the end of the heading of a rule with conditions, `only if` of a check and `never if` for a fuse, exact integers, decimals and mathematical functions,
+rules, `or` and `never` in rule heads, `if` at the end of the heading of a rule with conditions, `only if` of a check and `never if` for a fuse, lists, exact integers, decimals and mathematical functions, recursion that counts its rounds,
 and facts from RDF data and RDF Messages through the properties and classes under `## Data`.
 It runs as a command-line
 program, a JavaScript library, and a browser application. Describe what it
@@ -115,7 +115,8 @@ instead.
     `md-credentials.js` lets a page sign, present or check private facts with `## Credential`, `## Presentation` and `## Verification` (MD-SPEC Section 8), as the LS statements of `credentials.js`.
     `data-integrity.js` checks the `eddsa-rdfc-2022` signatures of messages for a page that names `verifiedKey`, `failedKey` or `unknownKey`, and computes their `digest` (MD-SPEC Section 3.4),
     with keys from inputs that are no message, and refuses every proof that says something it does not check.
-    `md-decimal.js` has its exact decimals and floats, as LS rules whose work proofs check, and `md-totals.js` has `count`, `sum`, `min` and `max` over the facts that match.
+    `md-decimal.js` has its exact decimals and floats, as LS rules whose work proofs check, and `md-totals.js` has `count`, `sum`, `min`, `max` and `list` over the facts that match.
+    `md-lists.js` has lists, `in` and `length` (MD-SPEC Section 3.5), and finds the counter that recursion with new values needs (Section 4.3).
   - `dl.js`: typed Datalog from `DL-SPEC.md`, with positive recursion,
     stratified negation and sorted answer facts. `statement.js` writes
     compiled statements for Datalog, Prolog, Logic Markdown and Logical English.

@@ -4,7 +4,7 @@
 // Section 7.4), and every step of the work is a rule that a proof repeats.
 import { Struct, Var, compareTerms, listFromItems } from './terms.js';
 
-export const TOTALS = ['count', 'sum', 'min', 'max'];
+export const TOTALS = ['count', 'sum', 'min', 'max', 'list'];
 const call = (name, ...args) => new Struct(name, args);
 
 // The parts of text between a separator that stands outside values and
@@ -49,6 +49,9 @@ export function totalOf(goals, index) {
 const RUN = 32;
 const COUNT_RULE = "implied_by(struct('md:count', L, N), [univ(T, ['all', ...L]), functor(T, _, N)])";
 
+// The values of a list are the collection itself, in the order of terms.
+const LIST_RULE = "implied_by(struct('md:list', L, L), 'true')";
+
 // Exact values as whole numbers of one scale: C and S so far, and those of a
 // run. The rule of a run is apart, so that a shorter list never copies it.
 function valueRules() {
@@ -78,7 +81,7 @@ implied_by(struct('md:further', Op, A, B, V), once(or([struct('md:number', A), s
 }
 
 // The rules for these totals. Those of the values need the rules of md-decimal.js.
-export const totalRules = (names) => [...(names.has('count') ? [COUNT_RULE] : []), ...([...names].some((name) => name !== 'count') ? [valueRules()] : [])].join('\n');
+export const totalRules = (names) => [...(names.has('count') ? [COUNT_RULE] : []), ...(names.has('list') ? [LIST_RULE] : []), ...([...names].some((name) => !['count', 'list'].includes(name)) ? [valueRules()] : [])].join('\n');
 
 // A term with the variables of this map replaced.
 export function replaced(term, map) {
@@ -120,4 +123,4 @@ export function factsOf(atoms, facts) {
 // The calls that a proof keeps in tables, so that a total asked again for each
 // match of a rule is worked out once. These state no clause: put them last,
 // because clauses are numbered without them.
-export const totalTables = (names) => [...names].filter((name) => name !== 'count').map((name) => `tabled('md:${name}', 2)`).join('\n');
+export const totalTables = (names) => [...names].filter((name) => !['count', 'list'].includes(name)).map((name) => `tabled('md:${name}', 2)`).join('\n');

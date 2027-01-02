@@ -1,0 +1,16 @@
+# A small taxonomy and five animals, each in its most specific class, for
+# the species query.
+
+PREFIX : <https://example.org/zoo#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+:Mammal rdfs:subClassOf :Animal .
+:Bird rdfs:subClassOf :Animal .
+:Dog rdfs:subClassOf :Mammal .
+:Cat rdfs:subClassOf :Mammal .
+
+:rex a :Dog .
+:fido a :Dog .
+:felix a :Cat .
+:tweety a :Bird .
+:nemo a :Animal .

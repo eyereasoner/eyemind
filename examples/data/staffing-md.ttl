@@ -1,0 +1,9 @@
+# Five people, what they know and how well. Alan is on leave.
+
+@prefix : <https://example.org/staff#> .
+
+:ada :skill :rust, :python ; :level 3 ; :reportsTo :grace .
+:linus :skill :rust ; :level 2 .
+:alan :skill :rust ; :level 4 ; :leave :now .
+:barbara :skill :python ; :level 3 .
+:ken :skill :rust ; :level 1 .

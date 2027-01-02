@@ -1,0 +1,89 @@
+{
+  "@type": "CredentialBatch",
+  "credentials": [
+    {
+      "@type": "Credential",
+      "issuer": "bakery",
+      "key": "2871e39e30afccdea097686f9f80280c520669b19d26e3b2d60b090e52279390",
+      "id": "cdae77ec640757a0df38921fec31e1a9",
+      "holder": "holder",
+      "holderKey": "1e6d7056d727203780bcdf94cc82c165cad7ddf25d5aa3ed8815b22a3fce025d",
+      "validFrom": "2026-12-01T00:00:00Z",
+      "validUntil": "2027-02-28T23:59:59Z",
+      "digests": [
+        "3e6bc39c6e558fdf3a0c246b295560e213d548c2fc25ec051a9f05b5692d85e4"
+      ],
+      "signature": "88062d773c58378b784882b23a7377713209bbd01483da726faf37c05cb7b53008c052fee3d5156517060b3061aa633595398614554451f9c8323263f281ad00",
+      "claims": [
+        {
+          "claim": "wage('holder', 2400)",
+          "form": "wage('holder', struct('ls:commitment', 'd35065b666e76e737eda526d39e9cc3fd322083afe2f0081689e3a552f9bc064'))",
+          "salt": "633bd7a5d697ed2df860fd3b12e8a131",
+          "openings": [
+            {
+              "position": 1,
+              "value": "2400",
+              "blinding": "0e35a86eff10f67694ef3c715d67b041029be457b971071bdac56aa53ff9a41b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@type": "Credential",
+      "issuer": "bakery",
+      "key": "2871e39e30afccdea097686f9f80280c520669b19d26e3b2d60b090e52279390",
+      "id": "2b69a1dfb52cc4f34a3dc014e4febfe3",
+      "holder": "holder",
+      "holderKey": "8c67677ef9afe97aa7e14d79d8c54c31e6ae3f67b6601fb2a5a15213a3dfea96",
+      "validFrom": "2026-12-01T00:00:00Z",
+      "validUntil": "2027-02-28T23:59:59Z",
+      "digests": [
+        "58affc11a984953afa2b16341f465879b409db89664649e02977cb8b384cd7b9"
+      ],
+      "signature": "61d12d24f40ce082e9dbb1d1d9b781a27f943144f7dbdd6a178e98b3a936c2c80a941053c0fea375cd1419a873a970336d548a6cab21669dd9d40ddcbc75c803",
+      "claims": [
+        {
+          "claim": "wage('holder', 2400)",
+          "form": "wage('holder', struct('ls:commitment', '91b37aed6484ac7d4adb3e7f946061048a73f24edc15914c7cdc01e2a94e430e'))",
+          "salt": "de969a43d1bdb21bab3aeb7e04bacce9",
+          "openings": [
+            {
+              "position": 1,
+              "value": "2400",
+              "blinding": "06553e8d6372a8ef7c18ee46e9c7de6ab47d2ed3448a0545d340667b48e2dda6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@type": "Credential",
+      "issuer": "bakery",
+      "key": "2871e39e30afccdea097686f9f80280c520669b19d26e3b2d60b090e52279390",
+      "id": "28f7a43cfe78154738854daa25887862",
+      "holder": "holder",
+      "holderKey": "840432447ea546ef194d9d32d7e5697199fc8248cb4683409650379b6ecff6e9",
+      "validFrom": "2026-12-01T00:00:00Z",
+      "validUntil": "2027-02-28T23:59:59Z",
+      "digests": [
+        "dbd59aefe2f18179bd8df0c3b57305972185ca9540530e71a4aab47e66ce6c7c"
+      ],
+      "signature": "6ff5de49edf00d5338bc9d1e4b596e38facaa442ba35a74c82825c35b2e575e0cc071018f694ff728c0fb073b1170c9557b7f7eab8ccf40e5cfaa5a1570a2f03",
+      "claims": [
+        {
+          "claim": "wage('holder', 2400)",
+          "form": "wage('holder', struct('ls:commitment', '769107f0cd3fb2e52fd0bf47c203fea7b6659e01fdd2637c2d3de31d2e0d9592'))",
+          "salt": "394a466ea7616e9548ff7d2544177907",
+          "openings": [
+            {
+              "position": 1,
+              "value": "2400",
+              "blinding": "06ead58d0a22c72a1dc00e696dac19686070234c0963ff4a108cc70b154662b1"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Three orders. The second is on hold, and the third is not paid yet.
+
+@prefix : <https://example.org/orders/> .
+
+:o1 :status :paid .
+:o2 :status :paid ; :hold :addressCheck .
+:o3 :status :open .

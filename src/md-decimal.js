@@ -71,7 +71,7 @@ export function needsDecimals(term, calculated = true) {
   if (typeof term === 'string') return true;
   if (!(term instanceof Struct)) return false;
   if (term.name === 'pow') return typeof term.args[1] !== 'bigint' || term.args[1] < 0n || needsDecimals(term.args[0]);
-  return !['add', 'sub', 'mul'].includes(term.name) || term.args.some((arg) => needsDecimals(arg));
+  return !['add', 'sub', 'mul', 'mod'].includes(term.name) || term.args.some((arg) => needsDecimals(arg));
 }
 
 // The functions of one number whose results are always floats.
@@ -80,7 +80,7 @@ const functions = ['sqrt', 'exp', 'log', 'sin', 'cos', 'tan', 'asin', 'acos', 'a
 // LS arithmetic treats these the same way for integers and floats as the rules
 // below, except that log also takes an integer beyond the range of floats. Mark each such part of a calculation with its variables, to calculate
 // it in one step when none of them holds a decimal.
-const native = new Set(['add', 'sub', 'mul', 'abs', 'floor', 'ceil', 'round', 'atan2', ...functions.filter((op) => op !== 'log')]);
+const native = new Set(['add', 'sub', 'mul', 'abs', 'floor', 'ceil', 'round', 'mod', 'atan2', ...functions.filter((op) => op !== 'log')]);
 export function markNative(term) {
   if (!(term instanceof Struct) || isDecimal(term)) return term;
   const used = new Set();
@@ -111,6 +111,16 @@ implied_by(struct('md:day_step', 'add', struct('$date', _, _, _), N), is_int(N))
 implied_by(struct('md:day_step', 'add', N, struct('$date', _, _, _)), is_int(N))
 implied_by(struct('md:day_of', N, V), [struct('md:date_of', N, V), arg(1, V, Y), once(or(and(ge(Y, 1), le(Y, 9999)), raise_error('arithmetic: a date has a year from 0001 to 9999')))])
 ${calendarRules('md', "struct('$date', Y, M, D)")}
+`.trim();
+
+// The remainder of decimals, for pages that use mod. Stated apart, because proofs
+// cite clauses by number and those of other pages must keep theirs.
+export const MOD_RULES = String.raw`
+implied_by(struct('md:apply', 'mod', [A, B], V), [not(or(is_float(A), is_float(B))), struct('md:parts', A, C, S), struct('md:parts', B, D, T), once(or(ne(D, 0), raise_error('arithmetic: division by zero in mod'))),
+  is(U, max(S, T)), is(X, mul(C, pow(10, sub(U, S)))), is(Y, mul(D, pow(10, sub(U, T)))), is(N, mod(X, Y)), struct('md:shortest', N, U, V)])
+implied_by(struct('md:apply', 'mod', [A, B], V), [once(or(is_float(A), is_float(B))), struct('md:floats', [A, B], [X, Y]), once(is(V, mod(X, Y)))])
+implied_by(struct('md:parts', A, A, 0), is_int(A))
+implied_by(struct('md:parts', decimal(C, S), C, S), 'true')
 `.trim();
 
 // Each calculation stands alone in once. LS sets a goal with an unbound

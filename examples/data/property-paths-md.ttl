@@ -1,0 +1,6 @@
+# Three generations, with parent links only.
+
+@prefix : <http://example.org/property-paths#> .
+
+:alice :parentOf :bob .
+:bob :parentOf :carol .

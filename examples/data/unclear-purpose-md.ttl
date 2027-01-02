@@ -1,0 +1,60 @@
+# An archive permits research on its dataset and prohibits marketing. Three of
+# the four requests say only that their purpose is one of two.
+# Academic or commercial research is allowed, whichever it is, and direct
+# marketing or advertising prohibited. A survey that is research or marketing
+# is undetermined, and the report shows the decision in each case.
+# Shows --odrl deciding by cases, for a state with eval:oneOf.
+# Sources https://www.w3.org/TR/odrl-vocab/
+#         https://w3id.org/dpv/2.3/dpv/
+
+@prefix : <https://example.org/unclear-purpose#> .
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
+@prefix eval: <https://eyereasoner.github.io/eyemind/odrl#> .
+@prefix dpv: <https://w3id.org/dpv#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# Purposes and their broader categories in the Data Privacy Vocabulary.
+dpv:AcademicResearch skos:broader dpv:ResearchAndDevelopment .
+dpv:CommercialResearch skos:broader dpv:ResearchAndDevelopment .
+dpv:DirectMarketing skos:broader dpv:Marketing .
+dpv:Advertising skos:broader dpv:Marketing .
+
+:evaluation a eval:Evaluation ;
+    eval:policy :policy ;
+    eval:request :thesis, :sponsored, :mailing, :survey ;
+    eval:conflictStrategy odrl:prohibit .
+
+:policy a odrl:Set ;
+    odrl:profile eval:SnapshotProfile ;
+    odrl:conflict odrl:prohibit ;
+    odrl:permission :research ;
+    odrl:prohibition :noMarketing .
+:research odrl:assignee :partner ; odrl:action odrl:use ; odrl:target :dataset ;
+    odrl:constraint :forResearch .
+:noMarketing odrl:assignee :partner ; odrl:action odrl:use ; odrl:target :dataset ;
+    odrl:constraint :forMarketing .
+:forResearch odrl:leftOperand odrl:purpose ; odrl:operator odrl:isA ; odrl:rightOperand dpv:ResearchAndDevelopment .
+:forMarketing odrl:leftOperand odrl:purpose ; odrl:operator odrl:isA ; odrl:rightOperand dpv:Marketing .
+
+:thesis a eval:Request ;
+    odrl:assignee :partner ; odrl:action odrl:use ; odrl:target :dataset ;
+    eval:subject :partner ; eval:state :thesisState .
+:sponsored a eval:Request ;
+    odrl:assignee :partner ; odrl:action odrl:use ; odrl:target :dataset ;
+    eval:subject :partner ; eval:state :sponsoredState .
+:mailing a eval:Request ;
+    odrl:assignee :partner ; odrl:action odrl:use ; odrl:target :dataset ;
+    eval:subject :partner ; eval:state :mailingState .
+:survey a eval:Request ;
+    odrl:assignee :partner ; odrl:action odrl:use ; odrl:target :dataset ;
+    eval:subject :partner ; eval:state :surveyState .
+
+# One purpose is known. Of the others we know that it is one of two.
+:thesisState a eval:State ; eval:subject :partner ;
+    odrl:purpose dpv:AcademicResearch .
+:sponsoredState a eval:State ; eval:subject :partner ;
+    odrl:purpose [ eval:oneOf ( dpv:AcademicResearch dpv:CommercialResearch ) ] .
+:mailingState a eval:State ; eval:subject :partner ;
+    odrl:purpose [ eval:oneOf ( dpv:DirectMarketing dpv:Advertising ) ] .
+:surveyState a eval:State ; eval:subject :partner ;
+    odrl:purpose [ eval:oneOf ( dpv:CommercialResearch dpv:DirectMarketing ) ] .

@@ -1,0 +1,11 @@
+# Prices are decimals. The readings, with an exponent, are doubles.
+
+@prefix : <https://example.org/numbers/> .
+
+:invoice :price 0.1, 0.2 .
+:largeInvoice :price 9007199254740993.1, 0.2 .
+
+:measurement :reading 0.1e0, 0.2e0 .
+
+:eighth :numerator 1 ; :denominator 8 .
+:third :numerator 1 ; :denominator 3 .

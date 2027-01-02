@@ -1,0 +1,18 @@
+# Weather stations send readings as a Jelly stream of RDF Messages: a value
+# in the station's unit, and a station code for what it measures, placed
+# under a shared concept. With --stream-messages, --skos and --qudt, each
+# message yields its values in SI units and the shared concepts above its
+# code. Shows SHACL input and output shapes selecting the rules, and Jelly in
+# and out. Vocabulary: W3C SKOS Reference, https://www.w3.org/TR/skos-reference/
+# and QUDT units, https://qudt.org/ ; Jelly, https://w3id.org/jelly/
+
+@prefix ex:   <https://example.org/weather#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# The shared concepts: what the station codes are placed under.
+ex:airTemperature skos:broader ex:temperature .
+ex:temperature skos:broader ex:weather .
+ex:windSpeed skos:broader ex:wind .
+ex:wind skos:broader ex:weather .
+ex:airPressure skos:broader ex:weather .
+ex:precipitation skos:broader ex:weather .

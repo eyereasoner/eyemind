@@ -1,0 +1,7 @@
+# Two invoices. Their lines have no name of their own, and two lines of the
+# second invoice have the same amount.
+
+@prefix : <http://example.org/invoices#> .
+
+:inv1 :line [ :amount 120 ], [ :amount 80 ], [ :amount 45 ] .
+:inv2 :line [ :amount 10 ], [ :amount 5 ], [ :amount 10 ] .

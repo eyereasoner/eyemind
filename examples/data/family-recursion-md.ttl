@@ -1,0 +1,7 @@
+# Ann is Bob's parent, Bob is Cat's, and Cat is Dan's.
+
+@prefix family: <http://example.org/family#> .
+
+family:ann family:parent family:bob .
+family:bob family:parent family:cat .
+family:cat family:parent family:dan .

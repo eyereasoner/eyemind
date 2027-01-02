@@ -1,0 +1,11 @@
+# A workshop with three machines and an inspection of each. The lift failed.
+
+@prefix : <https://example.org/workshop#> .
+
+:drill a :Machine .
+:saw a :Machine .
+:lift a :Machine .
+
+:i1 :machine :drill ; :result :passed .
+:i2 :machine :saw ; :result :passed .
+:i3 :machine :lift ; :result :failed .

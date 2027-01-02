@@ -138,16 +138,17 @@ export const tests = {
     }
   },
 
-  'the checks of the Logic Markdown examples notice every mistake tried that changes an answer'() {
-    for (const { name, files, ...entry } of JSON.parse(readFileSync(new URL('../examples/manifest.json', import.meta.url), 'utf8'))) {
-      // These five take most of the time, for the many cases or signatures they hold.
-      if (!name.endsWith('-md') || entry.stream_messages || entry.halt_code || ['pigeonhole-md', 'beetle-conditional-md', 'signed-badges-md', 'complex-md', 'fair-vote-md'].includes(name)) continue;
+  // One test for each page, so that the test processes share them.
+  ...Object.fromEntries(JSON.parse(readFileSync(new URL('../examples/manifest.json', import.meta.url), 'utf8'))
+    // These five take most of the time, for the many cases or signatures they hold.
+    .filter(({ name, stream_messages, halt_code, output }) => name.endsWith('-md') && !stream_messages && !halt_code && output !== 'json'
+      && !['pigeonhole-md', 'beetle-conditional-md', 'signed-badges-md', 'complex-md', 'fair-vote-md'].includes(name))
+    .map(({ name, files, ...entry }) => ['the checks of ' + name + ' notice every mistake tried that changes an answer', () => {
       const profiles = ['owl2rl', 'skos', 'qudt', 'shacl', 'odrl'].filter((profile) => entry[profile]).map((profile) => '--' + profile);
       const { code, stdout, stderr } = cli(['--test-checks', ...profiles, ...(files ?? [name + '.md']).map((file) => 'examples/' + file)]);
-      assert.equal(code, 0, name + stderr);
-      assert.match(stdout, /The page notices (\d+) of \1 mistakes?/, name + ': ' + stdout);
-    }
-  },
+      assert.equal(code, 0, stderr);
+      assert.match(stdout, /The page notices (\d+) of \1 mistakes?/, stdout);
+    }])),
 
   'a check of a Logic Markdown page is part of its answers, its proof and its explanation'() {
     const page = readFileSync(new URL('../examples/pizza-order-md.md', import.meta.url), 'utf8').split('## Expectations')[0];
@@ -171,7 +172,8 @@ export const tests = {
 
   'every Logic Markdown example has checks, and a mistake in its rules or facts makes one fail'() {
     const manifest = JSON.parse(readFileSync(new URL('../examples/manifest.json', import.meta.url), 'utf8'));
-    for (const { name, files } of manifest.filter(({ name }) => name.endsWith('-md'))) {
+    // A page with a presentation writes no answers to check.
+    for (const { name, files } of manifest.filter(({ name, output }) => name.endsWith('-md') && output !== 'json')) {
       assert.match(readFileSync(new URL('../examples/' + files[0], import.meta.url), 'utf8'), /^## Checks\n[^]*?^### /m, name);
     }
     for (const [name, from, to] of [
@@ -352,6 +354,32 @@ export const tests = {
     assert.throws(() => compile(recursive), /line 6: .*cannot depend on its own result through n/);
     // A recursive rule can still compare expressions, which adds no value.
     assert.ok(run(compile(recursive.replace('?y = ?x + 1', '?x + 1 > 1').replace('n(?y)', 'n(?x)')).program));
+  },
+
+  'Logic Markdown proves with lists and counted rounds, and refuses a proof with another list'() {
+    const page = '## Facts\n- walk(0, (Gent, "Aalst (station)"), ())\n## Rules\n### walk(?next, ?rest, (?city, ...?done)) if\n- walk(?n, (?city, ...?rest), ?done)\n- ?next = ?n + 1\n- ?next <= 9\n' +
+      '### stop(?city, ?number) if\n- walk(0, ?route, ?done)\n- ?city in ?route\n- ?number = length(?route)\n- Brugge not in ?route\n### rest(?r) if\n- walk(2, (), ?all)\n- ?r = mod(7.5, 2)\n## Questions\n- walk(2, (), ?back)\n- stop(Gent, ?n)\n- rest(?r)';
+    const loaded = compile(page), { proof, answers } = run(loaded.program, { proof: true });
+    assert.match(writeMd({ answers, haltCode: null }, loaded), /- walk\(2, \(\), \("Aalst \(station\)", Gent\)\)\n[^]*- stop\(Gent, 2\)\n[^]*- rest\(1\.5\)/);
+    assert.ok(checkProof(loaded.program, proof).valid);
+    assert.ok(checkProof(loaded.program, mdToProof(loaded, proofToMd(loaded, proof))).valid);
+    const forged = proof.replaceAll("['Aalst (station)', 'Gent']", "['Gent', 'Aalst (station)']");
+    assert.notEqual(forged, proof);
+    assert.equal(checkProof(loaded.program, forged).valid, false);
+    assert.match(explainMd(loaded, proof), /stop\(Gent, 2\) follows from .*Gent in \(Gent, "Aalst \(station\)"\) and 2 = length\(\(Gent, "Aalst \(station\)"\)\) and Brugge not in \(Gent, "Aalst \(station\)"\)/);
+  },
+
+  'Logic Markdown refuses recursion that makes new values without a counter and a limit'() {
+    const page = (facts, rules) => '## Facts\n' + facts + '\n## Rules\n' + rules + '\n## Questions\n- n(?a, ?b)';
+    const step = '### n(?y, ?m) if\n- n(?x, ?l)\n- ?y = ?x + 1\n';
+    // A limit that moves along, another rule that sets the counter back, and no step up.
+    for (const rules of [
+      step + '- ?m = ?l + 1\n- ?y < ?m',
+      step + '- ?y < 9\n- ?m = ?l * 2\n### n(?m, ?x) if\n- n(?x, ?m)',
+      '### n(?y, ?l) if\n- n(?x, ?l)\n- ?y = ?x * 1\n- ?y < 9',
+    ]) assert.throws(() => compile(page('- n(0, 5)', rules)), /cannot depend on its own result through n without a counter that has a limit/);
+    assert.throws(() => run(compile(page('- n(0e0, 5)', step + '- ?y < 9\n- ?m = ?l + 1')).program), /\?x must be a whole number, because it counts/);
+    assert.equal(run(compile(page('- n(0, 5)', step + '- ?y < 9\n- ?m = ?l * 2')).program).answers.length, 9);
   },
 
   'Logic Markdown explains calculations and rejects a proof with another total'() {

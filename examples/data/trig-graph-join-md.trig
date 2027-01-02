@@ -1,0 +1,13 @@
+# Two envelopes with a reading. Only the first one says who sent it.
+
+@prefix : <https://example.org/> .
+
+:sensorGraph :reportedBy :station7 .
+
+:sensorGraph {
+  :sensor1 :temperature 21.5 .
+}
+
+:looseGraph {
+  :sensor2 :temperature 19 .
+}

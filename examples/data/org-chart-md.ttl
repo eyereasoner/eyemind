@@ -1,0 +1,11 @@
+# Who reports to whom. Ada, the director, reports to nobody.
+
+@prefix : <https://example.org/org#> .
+
+:ada :name "Ada" .
+:grace :name "Grace" ; :reportsTo :ada .
+:linus :name "Linus" ; :reportsTo :ada .
+:alan :name "Alan" ; :reportsTo :grace .
+:barbara :name "Barbara" ; :reportsTo :grace .
+:ken :name "Ken" ; :reportsTo :linus .
+:dennis :name "Dennis" ; :reportsTo :alan .

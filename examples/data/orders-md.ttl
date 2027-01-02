@@ -1,0 +1,6 @@
+# Alice placed two orders for the same amount.
+
+@prefix : <http://example.org/orders#> .
+
+:o1 :customer :alice ; :amount 25 .
+:o2 :customer :alice ; :amount 25 .

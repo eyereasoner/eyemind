@@ -1,0 +1,89 @@
+{
+  "@type": "CredentialBatch",
+  "credentials": [
+    {
+      "@type": "Credential",
+      "issuer": "credit-register",
+      "key": "a205ba7096adf215bfe6b9d51ffc35fc557ea19748d77b5a5bf753d38bb7d253",
+      "id": "c42c8eded8ee4bed537913722b72af99",
+      "holder": "holder",
+      "holderKey": "1e6d7056d727203780bcdf94cc82c165cad7ddf25d5aa3ed8815b22a3fce025d",
+      "validFrom": "2026-12-01T00:00:00Z",
+      "validUntil": "2027-02-28T23:59:59Z",
+      "digests": [
+        "54c60181f6cba9eed325fcfc2a39a1f8d2d49d69845a3a865e9c81c61c9c79cb"
+      ],
+      "signature": "0d631d24ef34b1debafd7e47378756e71c5436fd23219f8493c048df6cea6c1476971c2d6a9e52184e04aec51c56a2754258dbc6be5592ee96c4e6dc12c1ea0b",
+      "claims": [
+        {
+          "claim": "repayments('holder', 300)",
+          "form": "repayments('holder', struct('ls:commitment', '8cf6cdf94cfd65b2c3a20004841a2ac3963d2440cbf6117ec0ea014613771ba9'))",
+          "salt": "0f7c36cfb38f4aabac5be7fbb6badbd0",
+          "openings": [
+            {
+              "position": 1,
+              "value": "300",
+              "blinding": "084c2ad690052f1e3d09c35709bc50a8f09b6e8b353b337d2318b2ea6c83bc36"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@type": "Credential",
+      "issuer": "credit-register",
+      "key": "a205ba7096adf215bfe6b9d51ffc35fc557ea19748d77b5a5bf753d38bb7d253",
+      "id": "e11dec9f00f70ce210419a30eb9113e8",
+      "holder": "holder",
+      "holderKey": "8c67677ef9afe97aa7e14d79d8c54c31e6ae3f67b6601fb2a5a15213a3dfea96",
+      "validFrom": "2026-12-01T00:00:00Z",
+      "validUntil": "2027-02-28T23:59:59Z",
+      "digests": [
+        "3bcc2a5262a40f680064f5e92e24320c94927def7220415fb26158f664595e75"
+      ],
+      "signature": "9e668400cb3bb23bf8379a1ae57db731b5191e20dee401420cfd0e7c68e2214c852f33ec2b9722761f31abab8aa4f15256784b46d070a000dbdf81bdde136000",
+      "claims": [
+        {
+          "claim": "repayments('holder', 300)",
+          "form": "repayments('holder', struct('ls:commitment', 'b28210f76d5af8b2fee98b282bf68601a2744fae510a5449496cffd33819314f'))",
+          "salt": "11ab2ad47641a5027b733549c0e34f96",
+          "openings": [
+            {
+              "position": 1,
+              "value": "300",
+              "blinding": "02d099c46a595c30a27af13be6db3b231c67c3d5c9df88faf933bd412caa2924"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@type": "Credential",
+      "issuer": "credit-register",
+      "key": "a205ba7096adf215bfe6b9d51ffc35fc557ea19748d77b5a5bf753d38bb7d253",
+      "id": "371d8f2fbd34ec0260caab104aec1360",
+      "holder": "holder",
+      "holderKey": "840432447ea546ef194d9d32d7e5697199fc8248cb4683409650379b6ecff6e9",
+      "validFrom": "2026-12-01T00:00:00Z",
+      "validUntil": "2027-02-28T23:59:59Z",
+      "digests": [
+        "446ffa5108c8593ea3c01ab8f900919d5ce03e3a835ac3ba3d78ac087c52eed6"
+      ],
+      "signature": "c336576e5417933b3269ba70361fcf88ddcf99c1759ebbdcda11ab5ce21ffc6869b844fa70d679c1b15dc38b93360d4ee4d0a185af44a1a2f8a362d655c67309",
+      "claims": [
+        {
+          "claim": "repayments('holder', 300)",
+          "form": "repayments('holder', struct('ls:commitment', 'bb65c114c30e632d407baafd266f694db49fa2f06658b81f0e3414caffc62a0a'))",
+          "salt": "ec2b671a09c76d0168d0a66ae73e3649",
+          "openings": [
+            {
+              "position": 1,
+              "value": "300",
+              "blinding": "00708325b82c723be8d794db46cb71c4ca33cac2bb6cfdab6b4e741759247003"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

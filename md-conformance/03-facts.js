@@ -2706,3 +2706,108 @@ conformance("MD: signatures are checked in a stream, message by message", [
     "- states(<https://example.org/badges#hrOffice>, <https://example.org/badges#mallory>, 2)",
   ]),
 ])
+
+conformance("MD: lists keep their order and take apart", [
+  spec("MD-SPEC.3.5"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "- route(coast, (Gent, Brugge, Oostende))",
+    "- route(nowhere, ())",
+    "- route(one, (Gent))",
+    "## Rules",
+    "### start(?route, ?city, ?rest) if",
+    "- route(?route, (?city, ...?rest))",
+    "## Questions",
+    "- start(?route, ?city, ?rest)",
+    "- route(?route, ())",
+    "- route(coast, (Gent, Oostende, Brugge))",
+  ]),
+  stderr("empty"),
+  stdout([
+    "## Answers",
+    "",
+    "### start(?route, ?city, ?rest)",
+    "",
+    "- start(coast, Gent, (Brugge, Oostende))",
+    "- start(one, Gent, ())",
+    "",
+    "### route(?route, ())",
+    "",
+    "- route(nowhere, ())",
+    "",
+    "### route(coast, (Gent, Oostende, Brugge))",
+    "",
+    "No.",
+  ]),
+])
+
+conformance("MD: lists in lists, and text with parentheses", [
+  spec("MD-SPEC.3.5"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "- tree((a, (b, \"c (d)\"), 2.50))",
+    "- title(Loans (2027))",
+    "## Questions",
+    "- tree(?tree)",
+    "- title(?title)",
+  ]),
+  stderr("empty"),
+  stdout([
+    "## Answers",
+    "",
+    "### tree(?tree)",
+    "",
+    "- tree((a, (b, \"c (d)\"), 2.5))",
+    "",
+    "### title(?title)",
+    "",
+    "- title(Loans (2027))",
+  ]),
+])
+
+conformance("MD: a list has its closing parenthesis", [
+  spec("MD-SPEC.3.5"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "- route((Gent, Brugge)",
+    "## Questions",
+    "- route(?route)",
+  ]),
+  exit(1),
+  stderr("nonempty"),
+  stdout([]),
+])
+
+conformance("MD: a fact has no rest of a list", [
+  spec("MD-SPEC.3.5"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "- route((Gent, ...?rest))",
+    "## Questions",
+    "- route(?route)",
+  ]),
+  exit(1),
+  stderr("nonempty"),
+  stdout([]),
+])
+
+conformance("MD: the rest of a list comes last", [
+  spec("MD-SPEC.3.5"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "- route((Gent, Brugge))",
+    "## Rules",
+    "### end(?city) if",
+    "- route((...?before, ?city))",
+    "## Questions",
+    "- end(?city)",
+  ]),
+  exit(1),
+  stderr("nonempty"),
+  stdout([]),
+])

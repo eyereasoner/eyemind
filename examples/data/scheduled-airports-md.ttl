@@ -1,0 +1,756 @@
+# The 750 small, medium and large airports of California from the public-domain
+# OurAirports dataset. Source: https://ourairports.com/data/
+# airports.csv revision: 1e084138da34cf3497ced75ab0077dab8bed531b (2026-11-28).
+
+@prefix : <https://example.org/airport#> .
+
+:airport-00CA :kind "small_airport" ; :scheduledService false ; :name "Goldstone (GTS) Airport" .
+:airport-00CL :kind "small_airport" ; :scheduledService false ; :name "Williams Ag Airport" .
+:airport-01CL :kind "small_airport" ; :scheduledService false ; :name "Swansboro Country Airport" .
+:airport-02CL :kind "small_airport" ; :scheduledService false ; :name "Conover Air Lodge Airport" .
+:airport-04CA :kind "small_airport" ; :scheduledService false ; :name "Gray Butte Field" .
+:airport-04CL :kind "small_airport" ; :scheduledService false ; :name "Hunt's Sky Ranch Airport" .
+:airport-05CL :kind "small_airport" ; :scheduledService false ; :name "Pope Valley Airport" .
+:airport-07CL :kind "small_airport" ; :scheduledService false ; :name "Richvale Airport" .
+:airport-08CL :kind "small_airport" ; :scheduledService false ; :name "Kistler Ranch Airport" .
+:airport-09CL :kind "small_airport" ; :scheduledService false ; :name "Alta Sierra Airport" .
+:airport-0CA3 :kind "small_airport" ; :scheduledService false ; :name "Crawford Airport" .
+:airport-0CA4 :kind "small_airport" ; :scheduledService false ; :name "Shepherd Farm Airport" .
+:airport-0CA5 :kind "small_airport" ; :scheduledService false ; :name "Hoffman Private Airport" .
+:airport-0CA6 :kind "small_airport" ; :scheduledService false ; :name "Emory Ranch Airport" .
+:airport-0CA9 :kind "small_airport" ; :scheduledService false ; :name "Blech Ranch Airport" .
+:airport-0CL0 :kind "small_airport" ; :scheduledService false ; :name "Yosemite Hidden Lake Ranch Airport" .
+:airport-0CL1 :kind "small_airport" ; :scheduledService false ; :name "Krey Field Airport" .
+:airport-0CL3 :kind "small_airport" ; :scheduledService false ; :name "John Nichols Field Airport" .
+:airport-0CL6 :kind "small_airport" ; :scheduledService false ; :name "Bohunk's Airpark" .
+:airport-0CL8 :kind "small_airport" ; :scheduledService false ; :name "Tera Ultralightport" .
+:airport-0CN1 :kind "small_airport" ; :scheduledService false ; :name "Fiorini Ranch Airport" .
+:airport-0CN2 :kind "small_airport" ; :scheduledService false ; :name "Sutter Butte Dusters Airport" .
+:airport-0O4 :kind "small_airport" ; :scheduledService false ; :name "Corning Municipal Airport" .
+:airport-0O9 :kind "small_airport" ; :scheduledService false ; :name "Ward Field" .
+:airport-0Q3 :kind "small_airport" ; :scheduledService false ; :name "Sonoma Valley Airport" .
+:airport-0Q4 :kind "small_airport" ; :scheduledService false ; :name "Selma Airport" .
+:airport-0Q9 :kind "small_airport" ; :scheduledService false ; :name "Sonoma Skypark Airport" .
+:airport-11CA :kind "small_airport" ; :scheduledService false ; :name "Turner Field" .
+:airport-11CL :kind "small_airport" ; :scheduledService false ; :name "Hansen Airport" .
+:airport-12CA :kind "small_airport" ; :scheduledService false ; :name "Faber Vineyards Airport" .
+:airport-12CL :kind "small_airport" ; :scheduledService false ; :name "Newton Field" .
+:airport-12CN :kind "small_airport" ; :scheduledService false ; :name "Richter Airport" .
+:airport-13CL :kind "small_airport" ; :scheduledService false ; :name "Maine Prairie Airport" .
+:airport-17CL :kind "small_airport" ; :scheduledService false ; :name "Las Trancas Airport" .
+:airport-18CL :kind "small_airport" ; :scheduledService false ; :name "Bowles Airport" .
+:airport-1C9 :kind "small_airport" ; :scheduledService false ; :name "Frazier Lake Airpark" .
+:airport-1CA1 :kind "small_airport" ; :scheduledService false ; :name "Belridge Strip" .
+:airport-1CA6 :kind "small_airport" ; :scheduledService false ; :name "On the Rocks Airport" .
+:airport-1CL1 :kind "small_airport" ; :scheduledService false ; :name "Little Buttes Antique Airfield" .
+:airport-1CL2 :kind "small_airport" ; :scheduledService false ; :name "Pontious Airport" .
+:airport-1O6 :kind "small_airport" ; :scheduledService false ; :name "Dunsmuir Muni-Mott Airport" .
+:airport-1Q1 :kind "small_airport" ; :scheduledService false ; :name "Kingtech Field" .
+:airport-1Q5 :kind "small_airport" ; :scheduledService false ; :name "Gravelly Valley Airport" .
+:airport-20CL :kind "small_airport" ; :scheduledService false ; :name "Mysterious Valley Airport" .
+:airport-22CL :kind "small_airport" ; :scheduledService false ; :name "Double Tree Farm Airport" .
+:airport-24CL :kind "small_airport" ; :scheduledService false ; :name "Boswell Airport" .
+:airport-25CA :kind "small_airport" ; :scheduledService false ; :name "Loma Madera Ranch Airport" .
+:airport-25CL :kind "small_airport" ; :scheduledService false ; :name "Van Dyke Strip" .
+:airport-26CA :kind "small_airport" ; :scheduledService false ; :name "Boeckmann Ranch Airport" .
+:airport-27CA :kind "small_airport" ; :scheduledService false ; :name "Holiday Ranch Airport" .
+:airport-27CL :kind "small_airport" ; :scheduledService false ; :name "Sopwith Farm Airport" .
+:airport-28CA :kind "small_airport" ; :scheduledService false ; :name "Dos Palos Airport" .
+:airport-29CN :kind "small_airport" ; :scheduledService false ; :name "Miller's Mother Lode Airport" .
+:airport-2CA2 :kind "small_airport" ; :scheduledService false ; :name "Cones Field" .
+:airport-2CA3 :kind "small_airport" ; :scheduledService false ; :name "Crosswinds Airport" .
+:airport-2CA4 :kind "small_airport" ; :scheduledService false ; :name "Blackinton Airport" .
+:airport-2CA8 :kind "small_airport" ; :scheduledService false ; :name "B & E Ranch Airport" .
+:airport-2CL3 :kind "small_airport" ; :scheduledService false ; :name "Longbell Ranch Airport" .
+:airport-2CL9 :kind "small_airport" ; :scheduledService false ; :name "Mustang Airport" .
+:airport-2CN3 :kind "small_airport" ; :scheduledService false ; :name "Tenaja Valley Airport" .
+:airport-2CN4 :kind "small_airport" ; :scheduledService false ; :name "Wonderful Pistachios & Almonds Airport" .
+:airport-2CN8 :kind "small_airport" ; :scheduledService false ; :name "Lake Arrowhead Airport" .
+:airport-32CA :kind "small_airport" ; :scheduledService false ; :name "Stone Airstrip" .
+:airport-32CL :kind "small_airport" ; :scheduledService false ; :name "Bob's Flying Service Inc Airport" .
+:airport-33CL :kind "small_airport" ; :scheduledService false ; :name "Oak Country Ranch Airport" .
+:airport-34CN :kind "small_airport" ; :scheduledService false ; :name "Bonanza Hills Airport" .
+:airport-36CA :kind "small_airport" ; :scheduledService false ; :name "Stone Land County Airport" .
+:airport-37CA :kind "small_airport" ; :scheduledService false ; :name "Billy Joe Airport" .
+:airport-37CL :kind "small_airport" ; :scheduledService false ; :name "Lyall-Roberts Airport" .
+:airport-38CL :kind "small_airport" ; :scheduledService false ; :name "Riego Flight Strip" .
+:airport-38CN :kind "small_airport" ; :scheduledService false ; :name "Sanborn Airport" .
+:airport-3CA7 :kind "small_airport" ; :scheduledService false ; :name "Metz Airport" .
+:airport-3CN7 :kind "small_airport" ; :scheduledService false ; :name "Alta Mesa Airpark" .
+:airport-3O8 :kind "small_airport" ; :scheduledService false ; :name "Harris Ranch Airport" .
+:airport-41CA :kind "small_airport" ; :scheduledService false ; :name "Silver Creek Ranch Airport" .
+:airport-42CN :kind "small_airport" ; :scheduledService false ; :name "Peg Field" .
+:airport-45CL :kind "small_airport" ; :scheduledService false ; :name "Hell'er High Water Airport" .
+:airport-45CN :kind "small_airport" ; :scheduledService false ; :name "Hermitage Airport" .
+:airport-46CN :kind "small_airport" ; :scheduledService false ; :name "Crystal Airport" .
+:airport-49CL :kind "small_airport" ; :scheduledService false ; :name "El Peco Ranch Airport" .
+:airport-49CN :kind "small_airport" ; :scheduledService false ; :name "Rancho Tehama Airport" .
+:airport-4CA2 :kind "small_airport" ; :scheduledService false ; :name "Funny Farm Airport" .
+:airport-4CA7 :kind "small_airport" ; :scheduledService false ; :name "Johnsen Airport" .
+:airport-4CL4 :kind "small_airport" ; :scheduledService false ; :name "Rabbit Ranch Airport" .
+:airport-51CA :kind "small_airport" ; :scheduledService false ; :name "Kelly Airport" .
+:airport-51CL :kind "small_airport" ; :scheduledService false ; :name "Vetters Sky Ranch Airport" .
+:airport-52CL :kind "small_airport" ; :scheduledService false ; :name "Adelanto Airport" .
+:airport-52CN :kind "small_airport" ; :scheduledService false ; :name "Ponderosa Sky Ranch Airport" .
+:airport-53CL :kind "small_airport" ; :scheduledService false ; :name "Lofty Redwoods Airport" .
+:airport-53CN :kind "small_airport" ; :scheduledService false ; :name "Thayer Aviation Airport" .
+:airport-54CL :kind "small_airport" ; :scheduledService false ; :name "Lake Riverside Estates Airport" .
+:airport-54CN :kind "small_airport" ; :scheduledService false ; :name "Akin Airport" .
+:airport-56CL :kind "small_airport" ; :scheduledService false ; :name "Morris Ag Air SW Airport" .
+:airport-57CL :kind "small_airport" ; :scheduledService false ; :name "Boron Airstrip" .
+:airport-58CL :kind "small_airport" ; :scheduledService false ; :name "Borrego Air Ranch Airport" .
+:airport-59CN :kind "small_airport" ; :scheduledService false ; :name "James Brothers Airport" .
+:airport-5CA4 :kind "small_airport" ; :scheduledService false ; :name "Ludlow Airport" .
+:airport-5CA7 :kind "small_airport" ; :scheduledService false ; :name "Agro-West Airport" .
+:airport-5CA8 :kind "small_airport" ; :scheduledService false ; :name "Howard Private Airport" .
+:airport-5CL0 :kind "small_airport" ; :scheduledService false ; :name "Grupe Ranch Airport" .
+:airport-5CL1 :kind "small_airport" ; :scheduledService false ; :name "Hart Ranch Airport" .
+:airport-5CL3 :kind "small_airport" ; :scheduledService false ; :name "Mapes Ranch Airport" .
+:airport-5CL7 :kind "small_airport" ; :scheduledService false ; :name "Gene Wash Reservoir Airport" .
+:airport-5CL8 :kind "small_airport" ; :scheduledService false ; :name "Creekside Airport" .
+:airport-5CL9 :kind "small_airport" ; :scheduledService false ; :name "Table Mountain Field" .
+:airport-5CN4 :kind "small_airport" ; :scheduledService false ; :name "Vosburgh Airfield" .
+:airport-60CL :kind "small_airport" ; :scheduledService false ; :name "California Highway Patrol Academy Airport" .
+:airport-61CA :kind "small_airport" ; :scheduledService false ; :name "Bauer Airport" .
+:airport-61CL :kind "small_airport" ; :scheduledService false ; :name "Johnson Brothers Airport" .
+:airport-62CL :kind "small_airport" ; :scheduledService false ; :name "Flying Pear Ranch Airport" .
+:airport-63CA :kind "small_airport" ; :scheduledService false ; :name "Desert Air Sky Ranch Airport" .
+:airport-63CL :kind "small_airport" ; :scheduledService false ; :name "G3 Ranch Airport" .
+:airport-63CN :kind "small_airport" ; :scheduledService false ; :name "Meadowlark Field" .
+:airport-65CL :kind "small_airport" ; :scheduledService false ; :name "Al Divine Airport" .
+:airport-65CN :kind "small_airport" ; :scheduledService false ; :name "Bottimore Ranch Airport" .
+:airport-66CA :kind "small_airport" ; :scheduledService false ; :name "Rancho San Simeon Airport" .
+:airport-67CA :kind "small_airport" ; :scheduledService false ; :name "Chapman Farms Airport" .
+:airport-67CL :kind "small_airport" ; :scheduledService false ; :name "Davis Airport" .
+:airport-68CA :kind "small_airport" ; :scheduledService false ; :name "Lake California Air Park" .
+:airport-68CN :kind "small_airport" ; :scheduledService false ; :name "Porter Ranch Airport" .
+:airport-69CL :kind "small_airport" ; :scheduledService false ; :name "Medlock Field" .
+:airport-6CA1 :kind "small_airport" ; :scheduledService false ; :name "Triple R Ranch Airport" .
+:airport-6CA5 :kind "small_airport" ; :scheduledService false ; :name "Valley Vista Airport" .
+:airport-6CA6 :kind "small_airport" ; :scheduledService false ; :name "Eagle Ridge Ranch Airport" .
+:airport-6CA8 :kind "small_airport" ; :scheduledService false ; :name "Depue Airport" .
+:airport-6CL4 :kind "small_airport" ; :scheduledService false ; :name "Manzanita Airport" .
+:airport-6CL8 :kind "small_airport" ; :scheduledService false ; :name "Harley Airport" .
+:airport-70CL :kind "small_airport" ; :scheduledService false ; :name "Amargosa Airport" .
+:airport-71CL :kind "small_airport" ; :scheduledService false ; :name "Gunnersfield Ranch Airport" .
+:airport-72CL :kind "small_airport" ; :scheduledService false ; :name "Iron Mountain Pumping Plant Airport" .
+:airport-73CA :kind "small_airport" ; :scheduledService false ; :name "Bear Valley Airport" .
+:airport-73CL :kind "small_airport" ; :scheduledService false ; :name "Julian Hinds Pump Plant Airstrip" .
+:airport-77CA :kind "small_airport" ; :scheduledService false ; :name "Daulton Airport" .
+:airport-77CL :kind "small_airport" ; :scheduledService false ; :name "Baker & Hall Airport" .
+:airport-79CL :kind "small_airport" ; :scheduledService false ; :name "Milhous Ranch Airport" .
+:airport-7CA1 :kind "small_airport" ; :scheduledService false ; :name "Abraham Ranch Airport" .
+:airport-7CA2 :kind "small_airport" ; :scheduledService false ; :name "Paradise Lakes Airport" .
+:airport-7CL9 :kind "small_airport" ; :scheduledService false ; :name "Perryman Airport" .
+:airport-80CA :kind "small_airport" ; :scheduledService false ; :name "Bacchi Valley Industries Airport" .
+:airport-82CL :kind "small_airport" ; :scheduledService false ; :name "Fort Bragg Airport" .
+:airport-86CL :kind "small_airport" ; :scheduledService false ; :name "Ernst Field" .
+:airport-8CA0 :kind "small_airport" ; :scheduledService false ; :name "Osborne Airport" .
+:airport-8CA8 :kind "small_airport" ; :scheduledService false ; :name "Wallom Field" .
+:airport-8CL1 :kind "small_airport" ; :scheduledService false ; :name "Lake Wohlford Resort Airport" .
+:airport-8CL2 :kind "small_airport" ; :scheduledService false ; :name "Lucchetti Ranch Airport" .
+:airport-8CL6 :kind "small_airport" ; :scheduledService false ; :name "Moller Airport" .
+:airport-90CA :kind "small_airport" ; :scheduledService false ; :name "Fowler's Airport" .
+:airport-90CL :kind "small_airport" ; :scheduledService false ; :name "Diamond M Ranch Airport" .
+:airport-92CA :kind "small_airport" ; :scheduledService false ; :name "Westlake Farms Airport" .
+:airport-92CL :kind "small_airport" ; :scheduledService false ; :name "Moronis Airport" .
+:airport-95CA :kind "small_airport" ; :scheduledService false ; :name "Bonel Airport" .
+:airport-97CL :kind "small_airport" ; :scheduledService false ; :name "Siller Bros Inc Airport" .
+:airport-99CL :kind "small_airport" ; :scheduledService false ; :name "El Mirage Field Adelanto Airport" .
+:airport-9CA0 :kind "small_airport" ; :scheduledService false ; :name "Psk Ranch Airport" .
+:airport-9CA7 :kind "small_airport" ; :scheduledService false ; :name "Harris River Ranch Airport" .
+:airport-9CL0 :kind "small_airport" ; :scheduledService false ; :name "Turlock Airpark" .
+:airport-9CL2 :kind "small_airport" ; :scheduledService false ; :name "Christensen Ranch Airport" .
+:airport-9CL3 :kind "small_airport" ; :scheduledService false ; :name "Likely Airport" .
+:airport-9CL4 :kind "small_airport" ; :scheduledService false ; :name "Hart Mine Airport" .
+:airport-9CL7 :kind "small_airport" ; :scheduledService false ; :name "Old Aerodrome" .
+:airport-9CL9 :kind "small_airport" ; :scheduledService false ; :name "Spezia Airport" .
+:airport-A26 :kind "small_airport" ; :scheduledService false ; :name "Adin Airport" .
+:airport-A28 :kind "small_airport" ; :scheduledService false ; :name "Fort Bidwell Airport" .
+:airport-CA03 :kind "small_airport" ; :scheduledService false ; :name "Flying M Airport" .
+:airport-CA04 :kind "small_airport" ; :scheduledService false ; :name "Flying N Ranch Airport" .
+:airport-CA05 :kind "small_airport" ; :scheduledService false ; :name "Machado Dusters Airport" .
+:airport-CA06 :kind "small_airport" ; :scheduledService false ; :name "Bates Field" .
+:airport-CA07 :kind "small_airport" ; :scheduledService false ; :name "Scheidel Ranch Airport" .
+:airport-CA09 :kind "small_airport" ; :scheduledService false ; :name "Round Mountain Ranch Airport" .
+:airport-CA11 :kind "small_airport" ; :scheduledService false ; :name "Mc Cloud Airstrip" .
+:airport-CA13 :kind "small_airport" ; :scheduledService false ; :name "Reedley College Airport" .
+:airport-CA16 :kind "small_airport" ; :scheduledService false ; :name "Holtsmans Airport" .
+:airport-CA18 :kind "small_airport" ; :scheduledService false ; :name "Sunrise Dusters Airport" .
+:airport-CA19 :kind "small_airport" ; :scheduledService false ; :name "Camanche Skypark Airport" .
+:airport-CA20 :kind "small_airport" ; :scheduledService false ; :name "Eagle's Nest Airport" .
+:airport-CA21 :kind "small_airport" ; :scheduledService false ; :name "Limberlost Ranch Airport" .
+:airport-CA22 :kind "small_airport" ; :scheduledService false ; :name "Lauppes Strip" .
+:airport-CA32 :kind "small_airport" ; :scheduledService false ; :name "San Joaquin Airport" .
+:airport-CA35 :kind "small_airport" ; :scheduledService false ; :name "San Rafael Airport" .
+:airport-CA38 :kind "small_airport" ; :scheduledService false ; :name "Totem Pole Ranch Airport" .
+:airport-CA39 :kind "small_airport" ; :scheduledService false ; :name "Belos Cavalos Airport" .
+:airport-CA40 :kind "small_airport" ; :scheduledService false ; :name "Central Valley Aviation Inc Airport" .
+:airport-CA41 :kind "small_airport" ; :scheduledService false ; :name "Quinn Airport" .
+:airport-CA42 :kind "small_airport" ; :scheduledService false ; :name "McConville Airstrip" .
+:airport-CA44 :kind "small_airport" ; :scheduledService false ; :name "Sequoia Ranch Airport" .
+:airport-CA49 :kind "small_airport" ; :scheduledService false ; :name "Jones Farms Airport" .
+:airport-CA51 :kind "small_airport" ; :scheduledService false ; :name "The Sea Ranch Airport" .
+:airport-CA53 :kind "small_airport" ; :scheduledService false ; :name "Tews Field" .
+:airport-CA57 :kind "small_airport" ; :scheduledService false ; :name "Blake Sky Park Airport" .
+:airport-CA59 :kind "small_airport" ; :scheduledService false ; :name "Vestal Strip" .
+:airport-CA60 :kind "small_airport" ; :scheduledService false ; :name "Deer Creek Ranch Airport" .
+:airport-CA62 :kind "small_airport" ; :scheduledService false ; :name "McMillan Assault Strip" .
+:airport-CA66 :kind "small_airport" ; :scheduledService false ; :name "Monterey Bay Academy Airport" .
+:airport-CA67 :kind "small_airport" ; :scheduledService false ; :name "Westley Airport" .
+:airport-CA69 :kind "small_airport" ; :scheduledService false ; :name "Avenal Gliderport" .
+:airport-CA70 :kind "small_airport" ; :scheduledService false ; :name "Sun Hill Ranch Airport" .
+:airport-CA71 :kind "small_airport" ; :scheduledService false ; :name "Horse Shoe A Ranch Airport" .
+:airport-CA73 :kind "small_airport" ; :scheduledService false ; :name "Vanderford Ranch Company Airport" .
+:airport-CA75 :kind "small_airport" ; :scheduledService false ; :name "Reider Ranch Airport" .
+:airport-CA76 :kind "small_airport" ; :scheduledService false ; :name "Flying T Ranch Airport" .
+:airport-CA84 :kind "small_airport" ; :scheduledService false ; :name "Torrey Pines Gliderport" .
+:airport-CA88 :kind "small_airport" ; :scheduledService false ; :name "San Ardo Field" .
+:airport-CA89 :kind "small_airport" ; :scheduledService false ; :name "Skylark Airport" .
+:airport-CA90 :kind "small_airport" ; :scheduledService false ; :name "Cadiz Airstrip" .
+:airport-CA92 :kind "small_airport" ; :scheduledService false ; :name "Paradise Skypark Airport" .
+:airport-CA97 :kind "small_airport" ; :scheduledService false ; :name "Christy Airstrip" .
+:airport-CL01 :kind "small_airport" ; :scheduledService false ; :name "Eagle Field" .
+:airport-CL04 :kind "small_airport" ; :scheduledService false ; :name "Sky Way Estates Airport" .
+:airport-CL11 :kind "small_airport" ; :scheduledService false ; :name "Ferdun Ranch Airport" .
+:airport-CL13 :kind "small_airport" ; :scheduledService false ; :name "Brian Ranch Airport" .
+:airport-CL23 :kind "small_airport" ; :scheduledService false ; :name "Jones/Ag-Viation Airport" .
+:airport-CL24 :kind "small_airport" ; :scheduledService false ; :name "Kindsvater Ranch Airport" .
+:airport-CL25 :kind "small_airport" ; :scheduledService false ; :name "7R Ranch Airport" .
+:airport-CL29 :kind "small_airport" ; :scheduledService false ; :name "Camino Airstrip" .
+:airport-CL33 :kind "small_airport" ; :scheduledService false ; :name "Pauma Valley Air Park" .
+:airport-CL35 :kind "small_airport" ; :scheduledService false ; :name "Warner Springs Gliderport Airport" .
+:airport-CL36 :kind "small_airport" ; :scheduledService false ; :name "Allan Ranch Flight Park Ultralightport" .
+:airport-CL46 :kind "small_airport" ; :scheduledService false ; :name "Quail Lake Airport" .
+:airport-CL56 :kind "small_airport" ; :scheduledService false ; :name "Ranchaero Airport" .
+:airport-CL74 :kind "small_airport" ; :scheduledService false ; :name "Skyotee Ranch Airport" .
+:airport-CL77 :kind "small_airport" ; :scheduledService false ; :name "Bonny Doon Village Airport" .
+:airport-CL84 :kind "small_airport" ; :scheduledService false ; :name "Ahlem Farms Airport" .
+:airport-CN12 :kind "small_airport" ; :scheduledService false ; :name "Williams Gliderport" .
+:airport-CN13 :kind "small_airport" ; :scheduledService false ; :name "Borges - Clarksburg Airport" .
+:airport-CN15 :kind "small_airport" ; :scheduledService false ; :name "Vineyard Oaks Farm Airport" .
+:airport-CN19 :kind "small_airport" ; :scheduledService false ; :name "Las Serpientes Airport" .
+:airport-CN23 :kind "small_airport" ; :scheduledService false ; :name "Harvard Airport" .
+:airport-CN29 :kind "small_airport" ; :scheduledService false ; :name "J-B Airport" .
+:airport-CN37 :kind "small_airport" ; :scheduledService false ; :name "Kelso Valley Airport" .
+:airport-CN38 :kind "small_airport" ; :scheduledService false ; :name "Flying B Ranch Airport" .
+:airport-CN42 :kind "small_airport" ; :scheduledService false ; :name "Double Creek Ranch Airport" .
+:airport-CN44 :kind "small_airport" ; :scheduledService false ; :name "Flying Bull Airport" .
+:airport-CN86 :kind "small_airport" ; :scheduledService false ; :name "River Highlands Ranch Airport" .
+:airport-CN95 :kind "small_airport" ; :scheduledService false ; :name "Heritage Field Airport" .
+:airport-CN98 :kind "small_airport" ; :scheduledService false ; :name "Walters Camp Airport" .
+:airport-CN99 :kind "small_airport" ; :scheduledService false ; :name "Del Mar Farms Airport" .
+:airport-D63 :kind "small_airport" ; :scheduledService false ; :name "Dinsmore Airport" .
+:airport-E36 :kind "small_airport" ; :scheduledService false ; :name "Georgetown Airport" .
+:airport-E55 :kind "small_airport" ; :scheduledService false ; :name "Ocean Ridge Airport" .
+:airport-E79 :kind "small_airport" ; :scheduledService false ; :name "Sierra Sky Park Airport" .
+:airport-F25 :kind "small_airport" ; :scheduledService false ; :name "Brownsville Airpark" .
+:airport-H47 :kind "small_airport" ; :scheduledService false ; :name "Hyampom Airport" .
+:airport-K0O2 :kind "small_airport" ; :scheduledService false ; :name "Baker Airport" .
+:airport-K0Q5 :kind "small_airport" ; :scheduledService false ; :name "Shelter Cove Airport" .
+:airport-K1O2 :kind "small_airport" ; :scheduledService false ; :name "Lampson Field" .
+:airport-K1O3 :kind "small_airport" ; :scheduledService false ; :name "Lodi Airport" .
+:airport-K1O5 :kind "small_airport" ; :scheduledService false ; :name "Montague-Yreka Rohrer Field" .
+:airport-K1Q2 :kind "small_airport" ; :scheduledService false ; :name "Spalding Airport" .
+:airport-K1Q4 :kind "small_airport" ; :scheduledService false ; :name "New Jerusalem Airport" .
+:airport-K2O1 :kind "small_airport" ; :scheduledService false ; :name "Gansner Field" .
+:airport-K2O3 :kind "small_airport" ; :scheduledService false ; :name "Angwin Airport-Parrett Field" .
+:airport-K2O6 :kind "small_airport" ; :scheduledService false ; :name "Chowchilla Airport" .
+:airport-K2O7 :kind "small_airport" ; :scheduledService false ; :name "Independence Airport" .
+:airport-K36S :kind "small_airport" ; :scheduledService false ; :name "Happy Camp Airport" .
+:airport-K3O1 :kind "small_airport" ; :scheduledService false ; :name "Gustine Airport" .
+:airport-K49X :kind "small_airport" ; :scheduledService false ; :name "Chemehuevi Valley Airport" .
+:airport-K9L2 :kind "small_airport" ; :scheduledService false ; :name "Edwards Af Aux North Base Airport" .
+:airport-KA24 :kind "small_airport" ; :scheduledService false ; :name "California Pines Airport" .
+:airport-KA30 :kind "small_airport" ; :scheduledService false ; :name "Scott Valley Airport" .
+:airport-KA32 :kind "small_airport" ; :scheduledService false ; :name "Butte Valley Airport" .
+:airport-KAAT :kind "small_airport" ; :scheduledService false ; :name "Alturas Municipal Airport" .
+:airport-KACV :kind "medium_airport" ; :scheduledService true ; :name "California Redwood Coast-Humboldt County Airport" .
+:airport-KAHC :kind "small_airport" ; :scheduledService false ; :name "Amedee Army Air Field" .
+:airport-KAJO :kind "small_airport" ; :scheduledService false ; :name "Corona Municipal Airport" .
+:airport-KAPC :kind "small_airport" ; :scheduledService false ; :name "Napa County Airport" .
+:airport-KAPV :kind "small_airport" ; :scheduledService false ; :name "Apple Valley Airport" .
+:airport-KAUN :kind "small_airport" ; :scheduledService false ; :name "Auburn Municipal Airport" .
+:airport-KAVX :kind "small_airport" ; :scheduledService false ; :name "Catalina Airport" .
+:airport-KBAB :kind "medium_airport" ; :scheduledService false ; :name "Beale Air Force Base" .
+:airport-KBFL :kind "medium_airport" ; :scheduledService true ; :name "Meadows Field" .
+:airport-KBIH :kind "medium_airport" ; :scheduledService true ; :name "Eastern Sierra Regional Airport" .
+:airport-KBLH :kind "medium_airport" ; :scheduledService false ; :name "Blythe Airport" .
+:airport-KBLU :kind "small_airport" ; :scheduledService false ; :name "Blue Canyon Nyack Airport" .
+:airport-KBNG :kind "small_airport" ; :scheduledService false ; :name "Banning Municipal Airport" .
+:airport-KBUR :kind "large_airport" ; :scheduledService true ; :name "Hollywood Burbank/Bob Hope Airport" .
+:airport-KBWC :kind "small_airport" ; :scheduledService false ; :name "Brawley Municipal Airport" .
+:airport-KBYS :kind "medium_airport" ; :scheduledService false ; :name "Bicycle Lake Army Air Field" .
+:airport-KC80 :kind "small_airport" ; :scheduledService false ; :name "New Coalinga Municipal Airport" .
+:airport-KC83 :kind "small_airport" ; :scheduledService false ; :name "Byron Airport" .
+:airport-KCCB :kind "small_airport" ; :scheduledService false ; :name "Upland-Cable Airport" .
+:airport-KCCR :kind "medium_airport" ; :scheduledService true ; :name "Buchanan Field" .
+:airport-KCEC :kind "medium_airport" ; :scheduledService true ; :name "Jack Mc Namara Field Airport" .
+:airport-KCIC :kind "small_airport" ; :scheduledService false ; :name "Chico Regional Airport" .
+:airport-KCLR :kind "small_airport" ; :scheduledService false ; :name "Cliff Hatfield Memorial Airport" .
+:airport-KCMA :kind "medium_airport" ; :scheduledService false ; :name "Camarillo Airport" .
+:airport-KCNO :kind "small_airport" ; :scheduledService false ; :name "Chino Airport" .
+:airport-KCPM :kind "small_airport" ; :scheduledService false ; :name "Compton Woodley Airport" .
+:airport-KCPU :kind "small_airport" ; :scheduledService false ; :name "Calaveras Co Maury Rasmussen Field" .
+:airport-KCRQ :kind "medium_airport" ; :scheduledService true ; :name "McClellan-Palomar Airport" .
+:airport-KCVH :kind "small_airport" ; :scheduledService false ; :name "Hollister Municipal Airport" .
+:airport-KCXL :kind "small_airport" ; :scheduledService false ; :name "Calexico International Airport" .
+:airport-KD83 :kind "small_airport" ; :scheduledService false ; :name "Boonville Airport" .
+:airport-KD86 :kind "small_airport" ; :scheduledService false ; :name "Sequoia Field" .
+:airport-KDAG :kind "medium_airport" ; :scheduledService false ; :name "Barstow Daggett Airport" .
+:airport-KDLO :kind "small_airport" ; :scheduledService false ; :name "Delano Municipal Airport" .
+:airport-KDVO :kind "small_airport" ; :scheduledService false ; :name "Marin County Airport - Gnoss Field" .
+:airport-KDWA :kind "small_airport" ; :scheduledService false ; :name "Yolo County Davis Woodland Winters Airport" .
+:airport-KE16 :kind "small_airport" ; :scheduledService false ; :name "San Martin Airport" .
+:airport-KE45 :kind "small_airport" ; :scheduledService false ; :name "Pine Mountain Lake Airport" .
+:airport-KEDU :kind "small_airport" ; :scheduledService false ; :name "University Airport" .
+:airport-KEDW :kind "medium_airport" ; :scheduledService false ; :name "Edwards Air Force Base" .
+:airport-KEED :kind "medium_airport" ; :scheduledService false ; :name "Needles Airport" .
+:airport-KEKA :kind "medium_airport" ; :scheduledService false ; :name "Murray Field" .
+:airport-KEMT :kind "small_airport" ; :scheduledService false ; :name "San Gabriel Valley Airport" .
+:airport-KF34 :kind "small_airport" ; :scheduledService false ; :name "Firebaugh Airport" .
+:airport-KF62 :kind "small_airport" ; :scheduledService false ; :name "Hayfork Airport" .
+:airport-KF70 :kind "small_airport" ; :scheduledService false ; :name "French Valley Airport" .
+:airport-KF72 :kind "small_airport" ; :scheduledService false ; :name "Franklin Field" .
+:airport-KFAT :kind "large_airport" ; :scheduledService true ; :name "Fresno Yosemite International Airport" .
+:airport-KFCH :kind "small_airport" ; :scheduledService false ; :name "Fresno Chandler Executive Airport" .
+:airport-KFOT :kind "small_airport" ; :scheduledService false ; :name "Rohnerville Airport" .
+:airport-KFUL :kind "small_airport" ; :scheduledService false ; :name "Fullerton Municipal Airport" .
+:airport-KGOO :kind "small_airport" ; :scheduledService false ; :name "Nevada County Airport" .
+:airport-KH37 :kind "small_airport" ; :scheduledService false ; :name "Herlong Airport" .
+:airport-KHAF :kind "small_airport" ; :scheduledService false ; :name "Half Moon Bay Airport" .
+:airport-KHHR :kind "medium_airport" ; :scheduledService true ; :name "Jack Northrop Field Hawthorne Municipal Airport" .
+:airport-KHJO :kind "small_airport" ; :scheduledService false ; :name "Hanford Municipal Airport" .
+:airport-KHMT :kind "small_airport" ; :scheduledService false ; :name "Hemet Ryan Airport" .
+:airport-KHWD :kind "small_airport" ; :scheduledService false ; :name "Hayward Executive Airport" .
+:airport-KIPL :kind "medium_airport" ; :scheduledService true ; :name "Imperial County Airport" .
+:airport-KIYK :kind "small_airport" ; :scheduledService false ; :name "Inyokern Airport" .
+:airport-KIZA :kind "small_airport" ; :scheduledService false ; :name "Santa Ynez Airport" .
+:airport-KKIC :kind "small_airport" ; :scheduledService false ; :name "Mesa Del Rey Airport" .
+:airport-KL00 :kind "small_airport" ; :scheduledService false ; :name "Rosamond Skypark Airport" .
+:airport-KL05 :kind "small_airport" ; :scheduledService false ; :name "Kern Valley Airport" .
+:airport-KL06 :kind "small_airport" ; :scheduledService false ; :name "Furnace Creek Airport" .
+:airport-KL08 :kind "small_airport" ; :scheduledService false ; :name "Borrego Valley Airport" .
+:airport-KL09 :kind "small_airport" ; :scheduledService false ; :name "Stovepipe Wells Airport" .
+:airport-KL17 :kind "small_airport" ; :scheduledService false ; :name "Taft Kern County Airport" .
+:airport-KL19 :kind "small_airport" ; :scheduledService false ; :name "Wasco Kern County Airport" .
+:airport-KL22 :kind "small_airport" ; :scheduledService false ; :name "Yucca Valley Airport" .
+:airport-KL26 :kind "small_airport" ; :scheduledService false ; :name "Hesperia Airport" .
+:airport-KL35 :kind "small_airport" ; :scheduledService false ; :name "Big Bear City Airport" .
+:airport-KL45 :kind "medium_airport" ; :scheduledService false ; :name "Bakersfield International Airport" .
+:airport-KL62 :kind "small_airport" ; :scheduledService false ; :name "Elk Hills Buttonwillow Airport" .
+:airport-KL64 :kind "small_airport" ; :scheduledService false ; :name "Desert Center Airport" .
+:airport-KL65 :kind "small_airport" ; :scheduledService false ; :name "Perris Valley Airport" .
+:airport-KL70 :kind "small_airport" ; :scheduledService false ; :name "Agua Dulce Airpark" .
+:airport-KL71 :kind "medium_airport" ; :scheduledService false ; :name "California City Municipal Airport" .
+:airport-KL72 :kind "small_airport" ; :scheduledService false ; :name "Trona Airport" .
+:airport-KL73 :kind "small_airport" ; :scheduledService false ; :name "Poso Kern County Airport" .
+:airport-KL77 :kind "small_airport" ; :scheduledService false ; :name "Chiriaco Summit Airport" .
+:airport-KL88 :kind "small_airport" ; :scheduledService false ; :name "New Cuyama Airport" .
+:airport-KL94 :kind "small_airport" ; :scheduledService false ; :name "Mountain Valley Airport" .
+:airport-KLAX :kind "large_airport" ; :scheduledService true ; :name "Los Angeles International Airport" .
+:airport-KLGB :kind "large_airport" ; :scheduledService true ; :name "Long Beach International Airport" .
+:airport-KLHM :kind "small_airport" ; :scheduledService false ; :name "Lincoln Regional Karl Harder Field" .
+:airport-KLLR :kind "small_airport" ; :scheduledService false ; :name "Little River Airport" .
+:airport-KLPC :kind "small_airport" ; :scheduledService false ; :name "Lompoc Airport" .
+:airport-KLSN :kind "small_airport" ; :scheduledService false ; :name "Los Banos Municipal Airport" .
+:airport-KLVK :kind "small_airport" ; :scheduledService false ; :name "Livermore Municipal Airport" .
+:airport-KM45 :kind "small_airport" ; :scheduledService false ; :name "Alpine County Airport" .
+:airport-KM90 :kind "small_airport" ; :scheduledService false ; :name "William Robert Johnston Municipal Airport" .
+:airport-KMAE :kind "small_airport" ; :scheduledService false ; :name "Madera Municipal Airport" .
+:airport-KMCC :kind "medium_airport" ; :scheduledService false ; :name "McClellan Airfield" .
+:airport-KMCE :kind "medium_airport" ; :scheduledService true ; :name "Merced Regional Macready Field" .
+:airport-KMER :kind "medium_airport" ; :scheduledService false ; :name "Castle Airport" .
+:airport-KMHR :kind "medium_airport" ; :scheduledService false ; :name "Sacramento Mather Airport" .
+:airport-KMHV :kind "medium_airport" ; :scheduledService false ; :name "Mojave Air &  Space Port" .
+:airport-KMIT :kind "small_airport" ; :scheduledService false ; :name "Shafter Airport - Minter Field" .
+:airport-KMMH :kind "medium_airport" ; :scheduledService true ; :name "Mammoth Yosemite Airport" .
+:airport-KMOD :kind "medium_airport" ; :scheduledService false ; :name "Modesto City Co-Harry Sham Field" .
+:airport-KMPI :kind "small_airport" ; :scheduledService false ; :name "Mariposa Yosemite Airport" .
+:airport-KMRY :kind "medium_airport" ; :scheduledService true ; :name "Monterey Regional Airport" .
+:airport-KMYF :kind "small_airport" ; :scheduledService false ; :name "Montgomery-Gibbs Executive Airport" .
+:airport-KMYV :kind "medium_airport" ; :scheduledService false ; :name "Yuba County Airport" .
+:airport-KNFG :kind "medium_airport" ; :scheduledService false ; :name "Camp Pendleton MCAS (Munn Field) Airport" .
+:airport-KNID :kind "medium_airport" ; :scheduledService false ; :name "China Lake Naws (Armitage Field) Airport" .
+:airport-KNJK :kind "medium_airport" ; :scheduledService false ; :name "El Centro NAF Airport (Vraciu Field)" .
+:airport-KNKX :kind "medium_airport" ; :scheduledService false ; :name "Miramar Marine Corps Air Station - Mitscher Field" .
+:airport-KNLC :kind "medium_airport" ; :scheduledService false ; :name "Lemoore Naval Air Station (Reeves Field) Airport" .
+:airport-KNRS :kind "small_airport" ; :scheduledService false ; :name "Naval Outlying Field Imperial Beach (Ream Field)" .
+:airport-KNSI :kind "small_airport" ; :scheduledService false ; :name "San Nicolas Island Nolf Airport" .
+:airport-KNTD :kind "medium_airport" ; :scheduledService false ; :name "Point Mugu Naval Air Station (Naval Base Ventura Co)" .
+:airport-KNUC :kind "small_airport" ; :scheduledService false ; :name "San Clemente Island Naval Auxiliary Landing Field" .
+:airport-KNUQ :kind "medium_airport" ; :scheduledService false ; :name "Moffett Federal Airfield" .
+:airport-KNXP :kind "medium_airport" ; :scheduledService false ; :name "Twentynine Palms Strategic Expeditionary Landing Field" .
+:airport-KNZY :kind "medium_airport" ; :scheduledService false ; :name "North Island Naval Air Station-Halsey Field" .
+:airport-KO02 :kind "small_airport" ; :scheduledService false ; :name "Nervino Airport" .
+:airport-KO05 :kind "small_airport" ; :scheduledService false ; :name "Rogers Field" .
+:airport-KO08 :kind "small_airport" ; :scheduledService false ; :name "Colusa County Airport" .
+:airport-KO09 :kind "small_airport" ; :scheduledService false ; :name "Round Valley Airport" .
+:airport-KO15 :kind "small_airport" ; :scheduledService false ; :name "Turlock Municipal Airport" .
+:airport-KO16 :kind "small_airport" ; :scheduledService false ; :name "Garberville Airport" .
+:airport-KO20 :kind "small_airport" ; :scheduledService false ; :name "Kingdon Airpark" .
+:airport-KO22 :kind "small_airport" ; :scheduledService false ; :name "Columbia Airport" .
+:airport-KO24 :kind "small_airport" ; :scheduledService false ; :name "Lee Vining Airport" .
+:airport-KO26 :kind "small_airport" ; :scheduledService false ; :name "Lone Pine/Death Valley Airport" .
+:airport-KO27 :kind "small_airport" ; :scheduledService false ; :name "Oakdale Airport" .
+:airport-KO28 :kind "small_airport" ; :scheduledService false ; :name "Ells Field Willits Municipal Airport" .
+:airport-KO32 :kind "small_airport" ; :scheduledService false ; :name "Reedley Municipal Airport" .
+:airport-KO37 :kind "small_airport" ; :scheduledService false ; :name "Haigh Field" .
+:airport-KO41 :kind "small_airport" ; :scheduledService false ; :name "Watts Woodland Airport" .
+:airport-KO42 :kind "small_airport" ; :scheduledService false ; :name "Woodlake Airport" .
+:airport-KO46 :kind "small_airport" ; :scheduledService false ; :name "Weed Airport" .
+:airport-KO52 :kind "small_airport" ; :scheduledService false ; :name "Sutter County Airport" .
+:airport-KO54 :kind "small_airport" ; :scheduledService false ; :name "Lonnie Pool Field Weaverville Airport" .
+:airport-KO57 :kind "small_airport" ; :scheduledService false ; :name "Bryant Field" .
+:airport-KO59 :kind "small_airport" ; :scheduledService false ; :name "Cedarville Airport" .
+:airport-KO60 :kind "small_airport" ; :scheduledService false ; :name "Cloverdale Municipal Airport" .
+:airport-KO61 :kind "small_airport" ; :scheduledService false ; :name "Cameron Airpark" .
+:airport-KO69 :kind "small_airport" ; :scheduledService false ; :name "Petaluma Municipal Airport" .
+:airport-KO70 :kind "small_airport" ; :scheduledService false ; :name "Westover Field Amador County Airport" .
+:airport-KO79 :kind "small_airport" ; :scheduledService false ; :name "Sierraville Dearwater Airport" .
+:airport-KO81 :kind "small_airport" ; :scheduledService false ; :name "Tulelake Municipal Airport" .
+:airport-KO86 :kind "small_airport" ; :scheduledService false ; :name "Trinity Center Airport" .
+:airport-KO88 :kind "small_airport" ; :scheduledService false ; :name "Rio Vista Municipal Airport" .
+:airport-KO89 :kind "small_airport" ; :scheduledService false ; :name "Fall River Mills Airport" .
+:airport-KOAK :kind "large_airport" ; :scheduledService true ; :name "Oakland San Francisco Bay Airport" .
+:airport-KOAR :kind "small_airport" ; :scheduledService false ; :name "Marina Municipal Airport" .
+:airport-KOKB :kind "medium_airport" ; :scheduledService false ; :name "Oceanside Municipal Airport" .
+:airport-KONT :kind "large_airport" ; :scheduledService true ; :name "Ontario International Airport" .
+:airport-KOVE :kind "small_airport" ; :scheduledService false ; :name "Oroville Municipal Airport" .
+:airport-KOXR :kind "medium_airport" ; :scheduledService false ; :name "Oxnard Airport" .
+:airport-KPAO :kind "medium_airport" ; :scheduledService false ; :name "Palo Alto Airport" .
+:airport-KPMD :kind "medium_airport" ; :scheduledService false ; :name "Palmdale Regional Airport / USAF Plant 42 Airport" .
+:airport-KPOC :kind "small_airport" ; :scheduledService false ; :name "Brackett Field" .
+:airport-KPRB :kind "medium_airport" ; :scheduledService false ; :name "Paso Robles Municipal Airport" .
+:airport-KPSP :kind "large_airport" ; :scheduledService true ; :name "Palm Springs International Airport" .
+:airport-KPTV :kind "small_airport" ; :scheduledService false ; :name "Porterville Municipal Airport" .
+:airport-KPVF :kind "small_airport" ; :scheduledService false ; :name "Placerville Airport" .
+:airport-KRAL :kind "medium_airport" ; :scheduledService false ; :name "Riverside Municipal Airport" .
+:airport-KRBL :kind "medium_airport" ; :scheduledService false ; :name "Red Bluff Municipal Airport" .
+:airport-KRDD :kind "medium_airport" ; :scheduledService true ; :name "Redding Municipal Airport" .
+:airport-KREI :kind "small_airport" ; :scheduledService false ; :name "Redlands Municipal Airport" .
+:airport-KRHV :kind "small_airport" ; :scheduledService false ; :name "Reid-Hillview Airport of Santa Clara County" .
+:airport-KRIR :kind "small_airport" ; :scheduledService false ; :name "Flabob Airport" .
+:airport-KRIU :kind "small_airport" ; :scheduledService false ; :name "Rancho Murieta Airport" .
+:airport-KRIV :kind "medium_airport" ; :scheduledService false ; :name "March Air Reserve Base" .
+:airport-KRNM :kind "small_airport" ; :scheduledService false ; :name "Ramona Airport" .
+:airport-KSAC :kind "medium_airport" ; :scheduledService false ; :name "Sacramento Executive Airport" .
+:airport-KSAN :kind "large_airport" ; :scheduledService true ; :name "San Diego International Airport" .
+:airport-KSAS :kind "small_airport" ; :scheduledService false ; :name "Salton Sea Airport" .
+:airport-KSBA :kind "medium_airport" ; :scheduledService true ; :name "Santa Barbara Municipal Airport" .
+:airport-KSBD :kind "large_airport" ; :scheduledService true ; :name "San Bernardino International Airport" .
+:airport-KSBP :kind "medium_airport" ; :scheduledService true ; :name "San Luis County Regional Airport" .
+:airport-KSCK :kind "medium_airport" ; :scheduledService true ; :name "Stockton Metropolitan Airport" .
+:airport-KSDM :kind "medium_airport" ; :scheduledService false ; :name "Brown Field Municipal Airport" .
+:airport-KSEE :kind "small_airport" ; :scheduledService false ; :name "Gillespie Field" .
+:airport-KSFO :kind "large_airport" ; :scheduledService true ; :name "San Francisco International Airport" .
+:airport-KSIY :kind "small_airport" ; :scheduledService false ; :name "Siskiyou County Airport" .
+:airport-KSJC :kind "large_airport" ; :scheduledService true ; :name "Mineta San Jose International Airport" .
+:airport-KSLI :kind "medium_airport" ; :scheduledService false ; :name "Los Alamitos Army Air Field" .
+:airport-KSMF :kind "large_airport" ; :scheduledService true ; :name "Sacramento International Airport" .
+:airport-KSMO :kind "medium_airport" ; :scheduledService false ; :name "Santa Monica Municipal Airport" .
+:airport-KSMX :kind "medium_airport" ; :scheduledService true ; :name "Santa Maria Public Airport Captain G Allan Hancock Field" .
+:airport-KSNA :kind "large_airport" ; :scheduledService true ; :name "John Wayne Orange County International Airport" .
+:airport-KSNS :kind "medium_airport" ; :scheduledService false ; :name "Salinas Municipal Airport" .
+:airport-KSQL :kind "medium_airport" ; :scheduledService true ; :name "San Carlos Airport" .
+:airport-KSTS :kind "medium_airport" ; :scheduledService true ; :name "Charles M. Schulz Sonoma County Airport" .
+:airport-KSUU :kind "medium_airport" ; :scheduledService false ; :name "Travis Air Force Base" .
+:airport-KSVE :kind "small_airport" ; :scheduledService false ; :name "Susanville Municipal Airport" .
+:airport-KSZN :kind "small_airport" ; :scheduledService false ; :name "Santa Cruz Island Airport" .
+:airport-KSZP :kind "small_airport" ; :scheduledService false ; :name "Santa Paula Airport" .
+:airport-KT42 :kind "small_airport" ; :scheduledService false ; :name "Ruth Airport" .
+:airport-KTCY :kind "small_airport" ; :scheduledService false ; :name "Tracy Municipal Airport" .
+:airport-KTLR :kind "small_airport" ; :scheduledService false ; :name "Mefford Field" .
+:airport-KTNP :kind "small_airport" ; :scheduledService false ; :name "Twentynine Palms Airport" .
+:airport-KTOA :kind "small_airport" ; :scheduledService false ; :name "Zamperini Field" .
+:airport-KTRK :kind "medium_airport" ; :scheduledService true ; :name "Truckee Tahoe Airport" .
+:airport-KTRM :kind "medium_airport" ; :scheduledService false ; :name "Jacqueline Cochran Regional Airport" .
+:airport-KTSP :kind "small_airport" ; :scheduledService false ; :name "Tehachapi Municipal Airport" .
+:airport-KTVL :kind "medium_airport" ; :scheduledService false ; :name "Lake Tahoe Airport" .
+:airport-KUDD :kind "small_airport" ; :scheduledService false ; :name "Bermuda Dunes Airport" .
+:airport-KUKI :kind "medium_airport" ; :scheduledService false ; :name "Ukiah Municipal Airport" .
+:airport-KVBG :kind "medium_airport" ; :scheduledService false ; :name "Vandenberg Space Force Base" .
+:airport-KVCB :kind "small_airport" ; :scheduledService false ; :name "Nut Tree Airport" .
+:airport-KVCV :kind "small_airport" ; :scheduledService false ; :name "Southern California Logistics Airport" .
+:airport-KVIS :kind "medium_airport" ; :scheduledService false ; :name "Visalia Municipal Airport" .
+:airport-KVNY :kind "medium_airport" ; :scheduledService false ; :name "Van Nuys Airport" .
+:airport-KWHP :kind "small_airport" ; :scheduledService false ; :name "Whiteman Airport" .
+:airport-KWJF :kind "medium_airport" ; :scheduledService false ; :name "General William J Fox Airfield" .
+:airport-KWLW :kind "small_airport" ; :scheduledService false ; :name "Willows Glenn County Airport" .
+:airport-KWVI :kind "small_airport" ; :scheduledService false ; :name "Watsonville Municipal Airport" .
+:airport-L18 :kind "small_airport" ; :scheduledService false ; :name "Fallbrook Community Airpark" .
+:airport-L36 :kind "small_airport" ; :scheduledService false ; :name "Rio Linda Airport" .
+:airport-L52 :kind "small_airport" ; :scheduledService false ; :name "Oceano County Airport" .
+:airport-L53 :kind "small_airport" ; :scheduledService false ; :name "Lodi Airpark" .
+:airport-L61 :kind "small_airport" ; :scheduledService false ; :name "Shoshone Airport" .
+:airport-L78 :kind "small_airport" ; :scheduledService false ; :name "Jacumba Airport" .
+:airport-L90 :kind "small_airport" ; :scheduledService false ; :name "Ocotillo Airport" .
+:airport-O19 :kind "small_airport" ; :scheduledService false ; :name "Kneeland Airport" .
+:airport-O21 :kind "small_airport" ; :scheduledService false ; :name "Hoopa Airport" .
+:airport-O31 :kind "small_airport" ; :scheduledService false ; :name "Healdsburg Municipal Airport" .
+:airport-O33 :kind "small_airport" ; :scheduledService false ; :name "Samoa Field Airport" .
+:airport-O39 :kind "small_airport" ; :scheduledService false ; :name "Ravendale Airport" .
+:airport-O55 :kind "small_airport" ; :scheduledService false ; :name "Southard Field" .
+:airport-O63 :kind "small_airport" ; :scheduledService false ; :name "Exeter Airport" .
+:airport-O85 :kind "small_airport" ; :scheduledService false ; :name "Benton Field" .
+:airport-P27 :kind "small_airport" ; :scheduledService false ; :name "Pixley Airport" .
+:airport-S51 :kind "small_airport" ; :scheduledService false ; :name "Andy Mc Beth Airport" .
+:airport-US-0058 :kind "small_airport" ; :scheduledService false ; :name "Avery Ranch Airstrip" .
+:airport-US-0059 :kind "small_airport" ; :scheduledService false ; :name "Chicken Strip" .
+:airport-US-0163 :kind "small_airport" ; :scheduledService false ; :name "Panamint Springs Airport" .
+:airport-US-0227 :kind "small_airport" ; :scheduledService false ; :name "Ranger Station Airstrip" .
+:airport-US-0228 :kind "small_airport" ; :scheduledService false ; :name "Point Bennett Research Station Airstrip" .
+:airport-US-0229 :kind "small_airport" ; :scheduledService false ; :name "Bechers Bay Airstrip" .
+:airport-US-0248 :kind "small_airport" ; :scheduledService false ; :name "Santa Margarita Ranch Airport" .
+:airport-US-0249 :kind "small_airport" ; :scheduledService false ; :name "Hearst San Simeon Airstrip" .
+:airport-US-0462 :kind "small_airport" ; :scheduledService false ; :name "Mercey Hot Springs Airport" .
+:airport-US-0556 :kind "small_airport" ; :scheduledService false ; :name "Flying Gluepie Ranch Airport" .
+:airport-US-0731 :kind "small_airport" ; :scheduledService false ; :name "Pom Wonderful Airstrip" .
+:airport-US-0916 :kind "small_airport" ; :scheduledService false ; :name "Zamora Airport" .
+:airport-US-1167 :kind "small_airport" ; :scheduledService false ; :name "Trinkle Agricultural Flying Airport" .
+:airport-US-1185 :kind "small_airport" ; :scheduledService false ; :name "Ala Doble Airport" .
+:airport-US-1187 :kind "small_airport" ; :scheduledService false ; :name "Santa Cruz Ranch Airstrip" .
+:airport-US-12648 :kind "small_airport" ; :scheduledService false ; :name "Corcoran Airport" .
+:airport-US-12704 :kind "small_airport" ; :scheduledService false ; :name "Cecil Ranch Airport" .
+:airport-US-12771 :kind "small_airport" ; :scheduledService false ; :name "Edwards AFB South Base" .
+:airport-US-12870 :kind "small_airport" ; :scheduledService false ; :name "Andy Jackson Airpark" .
+:airport-US-12888 :kind "small_airport" ; :scheduledService false ; :name "Bodad" .
+:airport-US-12889 :kind "small_airport" ; :scheduledService false ; :name "Balsdon" .
+:airport-US-12890 :kind "small_airport" ; :scheduledService false ; :name "Huettner Strip" .
+:airport-US-12891 :kind "small_airport" ; :scheduledService false ; :name "Hale Aviation Airstrip" .
+:airport-US-1332 :kind "small_airport" ; :scheduledService false ; :name "Eagle Mountain Metropolitan Water District Airstrip" .
+:airport-US-1487 :kind "small_airport" ; :scheduledService false ; :name "Cinder Cone Dry Lake Bed Airstrip" .
+:airport-US-1488 :kind "small_airport" ; :scheduledService false ; :name "Monache Meadows Airstrip" .
+:airport-US-1490 :kind "small_airport" ; :scheduledService false ; :name "Grant Airpark (Olancha Airstrip)" .
+:airport-US-1540 :kind "small_airport" ; :scheduledService false ; :name "Indian Ranch Airport" .
+:airport-US-1554 :kind "small_airport" ; :scheduledService false ; :name "Reeves Airstrip" .
+:airport-US-1555 :kind "small_airport" ; :scheduledService false ; :name "Quick Silver Ranch Airport" .
+:airport-US-1567 :kind "small_airport" ; :scheduledService false ; :name "Eden Valley Ranch / Albert Seeno Jr Airstrip" .
+:airport-US-1625 :kind "small_airport" ; :scheduledService false ; :name "Schoonover Airstrip" .
+:airport-US-1628 :kind "small_airport" ; :scheduledService false ; :name "Halter Ranch Airport" .
+:airport-US-1629 :kind "small_airport" ; :scheduledService false ; :name "Glamis Landing Strip" .
+:airport-US-1639 :kind "small_airport" ; :scheduledService false ; :name "Olancha Old State Highway Landout" .
+:airport-US-1640 :kind "small_airport" ; :scheduledService false ; :name "Tunnel Meadows Airstrip" .
+:airport-US-1641 :kind "small_airport" ; :scheduledService false ; :name "Owens Dry Lake Airstrip" .
+:airport-US-1646 :kind "small_airport" ; :scheduledService false ; :name "Havasu Palms Airstrip" .
+:airport-US-1706 :kind "small_airport" ; :scheduledService false ; :name "Steward Lane Landout" .
+:airport-US-1713 :kind "small_airport" ; :scheduledService false ; :name "Paulson Ranch Airstrip" .
+:airport-US-1747 :kind "small_airport" ; :scheduledService false ; :name "Breckenridge Airport" .
+:airport-US-1795 :kind "small_airport" ; :scheduledService false ; :name "Solitude Backcountry Airstrip" .
+:airport-US-1796 :kind "small_airport" ; :scheduledService false ; :name "North Mono Landout" .
+:airport-US-1797 :kind "small_airport" ; :scheduledService false ; :name "Crestview Backcountry Airstrip" .
+:airport-US-1800 :kind "small_airport" ; :scheduledService false ; :name "Cinnamon Ranch Airport" .
+:airport-US-1838 :kind "small_airport" ; :scheduledService false ; :name "Soggy Lake Gliderport" .
+:airport-US-1878 :kind "small_airport" ; :scheduledService false ; :name "Black Butte Airfield" .
+:airport-US-1881 :kind "small_airport" ; :scheduledService false ; :name "Wirt Field" .
+:airport-US-1883 :kind "small_airport" ; :scheduledService false ; :name "Antelope Valley Soaring Club Gliderport" .
+:airport-US-1884 :kind "small_airport" ; :scheduledService false ; :name "Flying J Ranch Airport" .
+:airport-US-1885 :kind "small_airport" ; :scheduledService false ; :name "Tadgyro Gyroport" .
+:airport-US-1886 :kind "small_airport" ; :scheduledService false ; :name "Snow Airstrip" .
+:airport-US-1887 :kind "small_airport" ; :scheduledService false ; :name "El Mirage Auxiliary Airfield" .
+:airport-US-1888 :kind "small_airport" ; :scheduledService false ; :name "Bella Vista Airport" .
+:airport-US-1948 :kind "small_airport" ; :scheduledService false ; :name "Darwin Landing Strip" .
+:airport-US-2069 :kind "small_airport" ; :scheduledService false ; :name "Seth's Freedom Field" .
+:airport-US-2105 :kind "small_airport" ; :scheduledService false ; :name "Red Pass Ranch Airstrip" .
+:airport-US-2108 :kind "small_airport" ; :scheduledService false ; :name "Bartlett Airstrip" .
+:airport-US-2109 :kind "small_airport" ; :scheduledService false ; :name "Sage Flat Landing Strip" .
+:airport-US-2110 :kind "small_airport" ; :scheduledService false ; :name "Dunmovin Landing Strip" .
+:airport-US-2111 :kind "small_airport" ; :scheduledService false ; :name "Dunmovin Fallow Alfalfa Landing Field" .
+:airport-US-2112 :kind "small_airport" ; :scheduledService false ; :name "Dunmovin East Landing Strip" .
+:airport-US-2113 :kind "small_airport" ; :scheduledService false ; :name "Gills Airstrip" .
+:airport-US-2114 :kind "small_airport" ; :scheduledService false ; :name "Coso Dry Lake Airstrip" .
+:airport-US-2115 :kind "small_airport" ; :scheduledService false ; :name "Little Lake Landing Strip" .
+:airport-US-2116 :kind "small_airport" ; :scheduledService false ; :name "Kennedy Meadows South Landing Strip" .
+:airport-US-2117 :kind "small_airport" ; :scheduledService false ; :name "Brown Landing Strip" .
+:airport-US-2119 :kind "small_airport" ; :scheduledService false ; :name "Minnietta Mine Airport" .
+:airport-US-2120 :kind "small_airport" ; :scheduledService false ; :name "Ballarat Road Landing Strip" .
+:airport-US-2121 :kind "small_airport" ; :scheduledService false ; :name "Indian Ranch Road Landing Strip" .
+:airport-US-2122 :kind "small_airport" ; :scheduledService false ; :name "Trona Pinnacles Landing Strip" .
+:airport-US-2328 :kind "small_airport" ; :scheduledService false ; :name "Bacon Strip Ranch Airport" .
+:airport-US-2347 :kind "small_airport" ; :scheduledService false ; :name "Pianetta Winery Airstrip" .
+:airport-US-2402 :kind "small_airport" ; :scheduledService false ; :name "Cordell Landing Private Airport" .
+:airport-US-2404 :kind "small_airport" ; :scheduledService false ; :name "Lockwood Airpark" .
+:airport-US-2409 :kind "small_airport" ; :scheduledService false ; :name "Strain Ranch Airport" .
+:airport-US-2410 :kind "small_airport" ; :scheduledService false ; :name "Pacific Valley Aviation Airport" .
+:airport-US-2417 :kind "small_airport" ; :scheduledService false ; :name "Wonder Valley Landing Strip" .
+:airport-US-2466 :kind "small_airport" ; :scheduledService false ; :name "Silicz Boyz / Wagy Flat Landing Strip" .
+:airport-US-2467 :kind "small_airport" ; :scheduledService false ; :name "Carver's Cut Landing Strip" .
+:airport-US-2468 :kind "small_airport" ; :scheduledService false ; :name "Goler Heights Airstrip" .
+:airport-US-2469 :kind "small_airport" ; :scheduledService false ; :name "Holland Camp Airstrip" .
+:airport-US-2470 :kind "small_airport" ; :scheduledService false ; :name "Rick's Strip" .
+:airport-US-2568 :kind "small_airport" ; :scheduledService false ; :name "Daley Ranch Airport" .
+:airport-US-2569 :kind "small_airport" ; :scheduledService false ; :name "Butterfield Ranch Private Airstrip" .
+:airport-US-2691 :kind "small_airport" ; :scheduledService false ; :name "Camp Pendleton Highway Strip" .
+:airport-US-2762 :kind "small_airport" ; :scheduledService false ; :name "California Valley Airport" .
+:airport-US-2818 :kind "small_airport" ; :scheduledService false ; :name "Hay Ranch Airport" .
+:airport-US-2820 :kind "small_airport" ; :scheduledService false ; :name "Big Flat Airport" .
+:airport-US-2949 :kind "small_airport" ; :scheduledService false ; :name "Camp Pendleton LHD Practice Strip" .
+:airport-US-2952 :kind "small_airport" ; :scheduledService false ; :name "Camp Pendleton Helicopter Outlying Landing Field" .
+:airport-US-3065 :kind "small_airport" ; :scheduledService false ; :name "South Lake Farms Airport" .
+:airport-US-3113 :kind "small_airport" ; :scheduledService false ; :name "Bar B Ranch" .
+:airport-US-3395 :kind "small_airport" ; :scheduledService false ; :name "Boneyard Airstrip" .
+:airport-US-3492 :kind "small_airport" ; :scheduledService false ; :name "Rough Acres Ranch Airport" .
+:airport-US-3493 :kind "small_airport" ; :scheduledService false ; :name "Lansing Empire Ranch Airport" .
+:airport-US-3501 :kind "small_airport" ; :scheduledService false ; :name "Tenaja Ranch Airport" .
+:airport-US-3502 :kind "small_airport" ; :scheduledService false ; :name "Sky Ranch Airport" .
+:airport-US-3503 :kind "small_airport" ; :scheduledService false ; :name "Garnsay Ranch Airport" .
+:airport-US-3573 :kind "small_airport" ; :scheduledService false ; :name "El Mirage Valley Landing Strip" .
+:airport-US-3574 :kind "small_airport" ; :scheduledService false ; :name "Evans Airstrip" .
+:airport-US-3575 :kind "small_airport" ; :scheduledService false ; :name "Hamilton Airstrip" .
+:airport-US-3577 :kind "small_airport" ; :scheduledService false ; :name "Topham Ranch-Auberry Private Airport" .
+:airport-US-3578 :kind "small_airport" ; :scheduledService false ; :name "Hewitson Airport" .
+:airport-US-3579 :kind "small_airport" ; :scheduledService false ; :name "Reef Station Airport" .
+:airport-US-3589 :kind "small_airport" ; :scheduledService false ; :name "Kramer Junction Airstrip" .
+:airport-US-3637 :kind "small_airport" ; :scheduledService false ; :name "Calpine Airport" .
+:airport-US-3658 :kind "small_airport" ; :scheduledService false ; :name "Ballinger Canyon Airport" .
+:airport-US-3850 :kind "small_airport" ; :scheduledService false ; :name "Goodhart Canyon Airport" .
+:airport-US-3851 :kind "small_airport" ; :scheduledService false ; :name "Interstate Ag Airport" .
+:airport-US-3852 :kind "small_airport" ; :scheduledService false ; :name "Buttonwillow Land & Cattle Airport" .
+:airport-US-3915 :kind "small_airport" ; :scheduledService false ; :name "Freedom Field Ultralight Park" .
+:airport-US-3925 :kind "small_airport" ; :scheduledService false ; :name "Camatta Ranch Airstrip" .
+:airport-US-3930 :kind "small_airport" ; :scheduledService false ; :name "Fellows Taft Airport" .
+:airport-US-3938 :kind "small_airport" ; :scheduledService false ; :name "Grimes Airport" .
+:airport-US-3939 :kind "small_airport" ; :scheduledService false ; :name "Augusta Road Airfield" .
+:airport-US-3974 :kind "small_airport" ; :scheduledService false ; :name "Burch Ranch Airport" .
+:airport-US-3978 :kind "small_airport" ; :scheduledService false ; :name "Burnt Corral Meadows Private Airstrip" .
+:airport-US-3979 :kind "small_airport" ; :scheduledService false ; :name "Canal View Airport" .
+:airport-US-3980 :kind "small_airport" ; :scheduledService false ; :name "Carter Creek Airstrip" .
+:airport-US-3982 :kind "small_airport" ; :scheduledService false ; :name "Sky Valley Ranch Airport" .
+:airport-US-3984 :kind "small_airport" ; :scheduledService false ; :name "Crowder Flat Airstrip" .
+:airport-US-3986 :kind "small_airport" ; :scheduledService false ; :name "Belfast Airstrip" .
+:airport-US-3995 :kind "small_airport" ; :scheduledService false ; :name "Tremont Airport" .
+:airport-US-4005 :kind "small_airport" ; :scheduledService false ; :name "Antelope Creek Ranch Airport" .
+:airport-US-4006 :kind "small_airport" ; :scheduledService false ; :name "Tucker Gulch Airport" .
+:airport-US-4007 :kind "small_airport" ; :scheduledService false ; :name "Rathburn Mine Airport" .
+:airport-US-4008 :kind "small_airport" ; :scheduledService false ; :name "Isabel Valley Airport" .
+:airport-US-4009 :kind "small_airport" ; :scheduledService false ; :name "Kelli Field" .
+:airport-US-4010 :kind "small_airport" ; :scheduledService false ; :name "Paramount Farming Company Airport" .
+:airport-US-4012 :kind "small_airport" ; :scheduledService false ; :name "Long Dave Valley Airport" .
+:airport-US-4014 :kind "small_airport" ; :scheduledService false ; :name "Old Canyon Airport" .
+:airport-US-4015 :kind "small_airport" ; :scheduledService false ; :name "Michael Ranch Airport" .
+:airport-US-4016 :kind "small_airport" ; :scheduledService false ; :name "Mann Ranch Airport" .
+:airport-US-4017 :kind "small_airport" ; :scheduledService false ; :name "Randsburg East Airport" .
+:airport-US-4018 :kind "small_airport" ; :scheduledService false ; :name "Red Hills Airstrip" .
+:airport-US-4019 :kind "small_airport" ; :scheduledService false ; :name "Reservoir F Airstrip" .
+:airport-US-4020 :kind "small_airport" ; :scheduledService false ; :name "Ridgecrest Airstrip" .
+:airport-US-4021 :kind "small_airport" ; :scheduledService false ; :name "Miller Flat Airport" .
+:airport-US-4022 :kind "small_airport" ; :scheduledService false ; :name "South Likely Airport" .
+:airport-US-4141 :kind "small_airport" ; :scheduledService false ; :name "Flying Apple Ranch Airport" .
+:airport-US-4154 :kind "small_airport" ; :scheduledService false ; :name "Plato East Airstrip" .
+:airport-US-4217 :kind "small_airport" ; :scheduledService false ; :name "Oasis Ranch Airport" .
+:airport-US-4244 :kind "small_airport" ; :scheduledService false ; :name "Poway Field Gliderport" .
+:airport-US-4319 :kind "small_airport" ; :scheduledService false ; :name "Nelson Lake Airport" .
+:airport-US-4403 :kind "small_airport" ; :scheduledService false ; :name "Soboba Flight Park Gliderport" .
+:airport-US-4520 :kind "small_airport" ; :scheduledService false ; :name "West Catlett Airstrip" .
+:airport-US-4594 :kind "small_airport" ; :scheduledService false ; :name "Johns Place Airport" .
+:airport-US-4599 :kind "small_airport" ; :scheduledService false ; :name "Dymesich Airport" .
+:airport-US-4628 :kind "small_airport" ; :scheduledService false ; :name "Aciero Farms Landing Field" .
+:airport-US-4630 :kind "small_airport" ; :scheduledService false ; :name "Helendale Airport" .
+:airport-US-4644 :kind "small_airport" ; :scheduledService false ; :name "Oak Creek Canyon Terrace Landing Field" .
+:airport-US-4694 :kind "small_airport" ; :scheduledService false ; :name "Panamint Dry Lake Landing Strip" .
+:airport-US-4698 :kind "small_airport" ; :scheduledService false ; :name "Hoff Private Airport" .
+:airport-US-4704 :kind "small_airport" ; :scheduledService false ; :name "Rabbit Lake South Airport" .
+:airport-US-4705 :kind "small_airport" ; :scheduledService false ; :name "Rabbit Lake Auxiliary Landing Field" .
+:airport-US-4715 :kind "small_airport" ; :scheduledService false ; :name "Midland Airport" .
+:airport-US-4716 :kind "small_airport" ; :scheduledService false ; :name "[Duplicate] Midland Airport" .
+:airport-US-4717 :kind "small_airport" ; :scheduledService false ; :name "Standard Mine / Arlington Mine Airport" .
+:airport-US-4769 :kind "small_airport" ; :scheduledService false ; :name "Skydive California Airport" .
+:airport-US-5122 :kind "small_airport" ; :scheduledService false ; :name "WISS Airfield" .
+:airport-US-5124 :kind "small_airport" ; :scheduledService false ; :name "LZ Phantom Airfield" .
+:airport-US-5145 :kind "small_airport" ; :scheduledService false ; :name "Spring Creek Airport" .
+:airport-US-5146 :kind "small_airport" ; :scheduledService false ; :name "Granite Dell Airport" .
+:airport-US-5157 :kind "small_airport" ; :scheduledService false ; :name "Cole Airport" .
+:airport-US-5384 :kind "small_airport" ; :scheduledService false ; :name "Blue Mountain Airfield" .
+:airport-US-5390 :kind "small_airport" ; :scheduledService false ; :name "Speed Bag UAS Strip" .
+:airport-US-5561 :kind "small_airport" ; :scheduledService false ; :name "Leach Lake West Airfield" .
+:airport-US-5607 :kind "small_airport" ; :scheduledService false ; :name "Calpine South Airport" .
+:airport-US-5608 :kind "small_airport" ; :scheduledService false ; :name "Maddalena Airport" .
+:airport-US-5744 :kind "small_airport" ; :scheduledService false ; :name "Theil Air Care Airport" .
+:airport-US-5745 :kind "small_airport" ; :scheduledService false ; :name "Moe's Crop Dusting Airport" .
+:airport-US-5747 :kind "small_airport" ; :scheduledService false ; :name "Martins Dusters Airport" .
+:airport-US-5748 :kind "small_airport" ; :scheduledService false ; :name "Porter Flying Services Airport" .
+:airport-US-5749 :kind "small_airport" ; :scheduledService false ; :name "Giffen Cantua Ranch Airport" .
+:airport-US-5750 :kind "small_airport" ; :scheduledService false ; :name "Cat Ag Air Airport" .
+:airport-US-5754 :kind "small_airport" ; :scheduledService false ; :name "Diversified Equipment Airport" .
+:airport-US-5755 :kind "small_airport" ; :scheduledService false ; :name "Delicato Vineyards Airport" .
+:airport-US-5756 :kind "small_airport" ; :scheduledService false ; :name "Western Ag Aviation Airport" .
+:airport-US-5757 :kind "small_airport" ; :scheduledService false ; :name "Azcal Airport" .
+:airport-US-5758 :kind "small_airport" ; :scheduledService false ; :name "Mid Cal Ag Aviation Airport" .
+:airport-US-5760 :kind "small_airport" ; :scheduledService false ; :name "Yribarren Airport" .
+:airport-US-5761 :kind "small_airport" ; :scheduledService false ; :name "Blair Airport" .
+:airport-US-5764 :kind "small_airport" ; :scheduledService false ; :name "3H Cattle Company Airport" .
+:airport-US-5765 :kind "small_airport" ; :scheduledService false ; :name "Helm Airport" .
+:airport-US-5766 :kind "small_airport" ; :scheduledService false ; :name "Hughes Ag Airport" .
+:airport-US-5767 :kind "small_airport" ; :scheduledService false ; :name "Coit Ranch Airport" .
+:airport-US-5768 :kind "small_airport" ; :scheduledService false ; :name "Organic Pastures Airport" .
+:airport-US-5771 :kind "small_airport" ; :scheduledService false ; :name "Star Pump Airport" .
+:airport-US-5772 :kind "small_airport" ; :scheduledService false ; :name "Haley Flying Service Airport" .
+:airport-US-5773 :kind "small_airport" ; :scheduledService false ; :name "Kenny's Cropdusting Airport" .
+:airport-US-5774 :kind "small_airport" ; :scheduledService false ; :name "Sweetser Dusters Airport" .
+:airport-US-5775 :kind "small_airport" ; :scheduledService false ; :name "Hawke Ag Aviation Airport" .
+:airport-US-5776 :kind "small_airport" ; :scheduledService false ; :name "Merced County Mosquito Abatement District Airport" .
+:airport-US-5779 :kind "small_airport" ; :scheduledService false ; :name "Miller Airport" .
+:airport-US-5780 :kind "small_airport" ; :scheduledService false ; :name "Carter Airport" .
+:airport-US-5781 :kind "small_airport" ; :scheduledService false ; :name "Formanos Dusters Airport" .
+:airport-US-5790 :kind "small_airport" ; :scheduledService false ; :name "American West Aviation Airport" .
+:airport-US-5796 :kind "small_airport" ; :scheduledService false ; :name "Ag Air Airport" .
+:airport-US-5797 :kind "small_airport" ; :scheduledService false ; :name "Kelcor Airport" .
+:airport-US-5798 :kind "small_airport" ; :scheduledService false ; :name "Kracker Jack Aviation Airport" .
+:airport-US-5802 :kind "small_airport" ; :scheduledService false ; :name "Harding Flying Services Airport" .
+:airport-US-5803 :kind "small_airport" ; :scheduledService false ; :name "Val-Air Airport" .
+:airport-US-5852 :kind "small_airport" ; :scheduledService false ; :name "Smugglers Cove Airport" .
+:airport-US-5871 :kind "small_airport" ; :scheduledService false ; :name "Agriland Airport" .
+:airport-US-5872 :kind "small_airport" ; :scheduledService false ; :name "O'Flanagan Airport" .
+:airport-US-5873 :kind "small_airport" ; :scheduledService false ; :name "Kearney Airport" .
+:airport-US-5892 :kind "small_airport" ; :scheduledService false ; :name "Monolith Airport" .
+:airport-US-5893 :kind "small_airport" ; :scheduledService false ; :name "Harrod Airport" .
+:airport-US-6062 :kind "small_airport" ; :scheduledService false ; :name "Skydive San Joaquin Valley Airport" .
+:airport-US-6155 :kind "small_airport" ; :scheduledService false ; :name "Five Points Airport" .
+:airport-US-6222 :kind "small_airport" ; :scheduledService false ; :name "Leese Airport" .
+:airport-US-6251 :kind "small_airport" ; :scheduledService false ; :name "Elk Creek Airport" .
+:airport-US-6252 :kind "small_airport" ; :scheduledService false ; :name "Butler Airport" .
+:airport-US-6254 :kind "small_airport" ; :scheduledService false ; :name "Stonyford Airport" .
+:airport-US-6255 :kind "small_airport" ; :scheduledService false ; :name "Montgomery Creek Airport" .
+:airport-US-6510 :kind "small_airport" ; :scheduledService false ; :name "Dry Lake Airport" .
+:airport-US-6517 :kind "small_airport" ; :scheduledService false ; :name "Black Mountain Open Space Gliderport" .
+:airport-US-6567 :kind "small_airport" ; :scheduledService false ; :name "Ship Ashore Airport" .
+:airport-US-6615 :kind "small_airport" ; :scheduledService false ; :name "Belcher Airport" .
+:airport-US-6687 :kind "small_airport" ; :scheduledService false ; :name "Earthquake Valley Glider Landing Zone" .
+:airport-US-6688 :kind "small_airport" ; :scheduledService false ; :name "Coyote Canyon Airport" .
+:airport-US-6689 :kind "small_airport" ; :scheduledService false ; :name "Blair Valley Landing Field" .
+:airport-US-6690 :kind "small_airport" ; :scheduledService false ; :name "Little Blair Valley Landing Field" .
+:airport-US-6693 :kind "small_airport" ; :scheduledService false ; :name "South Coles Levee Oilfield Airport" .
+:airport-US-6697 :kind "small_airport" ; :scheduledService false ; :name "Hewitson-McGlishaw Ranch Airport" .
+:airport-US-6699 :kind "small_airport" ; :scheduledService false ; :name "Stamoules Airport" .
+:airport-US-6701 :kind "small_airport" ; :scheduledService false ; :name "Goldenrod Airport" .
+:airport-US-6705 :kind "small_airport" ; :scheduledService false ; :name "Ranchita 2608 Airport" .
+:airport-US-6706 :kind "small_airport" ; :scheduledService false ; :name "Mariposa Airport" .
+:airport-US-6707 :kind "small_airport" ; :scheduledService false ; :name "Broadway Airport" .
+:airport-US-6850 :kind "small_airport" ; :scheduledService false ; :name "Condit Airport" .
+:airport-US-6851 :kind "small_airport" ; :scheduledService false ; :name "Mayo Airport" .
+:airport-US-6852 :kind "small_airport" ; :scheduledService false ; :name "Warren Airport" .
+:airport-US-6896 :kind "small_airport" ; :scheduledService false ; :name "San Clemente Rancho Airport" .
+:airport-US-6969 :kind "small_airport" ; :scheduledService false ; :name "Upper Hartman Ranch Airport" .
+:airport-US-6970 :kind "small_airport" ; :scheduledService false ; :name "Cuaslui Creek Airport" .
+:airport-US-6972 :kind "small_airport" ; :scheduledService false ; :name "Porter Ranch Airport" .
+:airport-US-6973 :kind "small_airport" ; :scheduledService false ; :name "Pozo Airport" .
+:airport-US-6974 :kind "small_airport" ; :scheduledService false ; :name "Leffler Ag Services Airport" .
+:airport-US-6975 :kind "small_airport" ; :scheduledService false ; :name "Bean Canyon Airport" .
+:airport-US-6976 :kind "small_airport" ; :scheduledService false ; :name "Wilson Creek Airport" .
+:airport-US-6977 :kind "small_airport" ; :scheduledService false ; :name "Katacreek Airport" .
+:airport-US-6978 :kind "small_airport" ; :scheduledService false ; :name "Double L Ranch Airport" .
+:airport-US-6979 :kind "small_airport" ; :scheduledService false ; :name "Italian Bar Airport" .
+:airport-US-6980 :kind "small_airport" ; :scheduledService false ; :name "Gordon Gulch Airport" .
+:airport-US-7013 :kind "small_airport" ; :scheduledService false ; :name "Jeffrey Brown Airport" .
+:airport-US-7022 :kind "small_airport" ; :scheduledService false ; :name "Pilibos Ranch Airport" .
+:airport-US-7117 :kind "small_airport" ; :scheduledService false ; :name "Clark Ranch Airport" .
+:airport-US-7119 :kind "small_airport" ; :scheduledService false ; :name "Capell Valley Airport" .
+:airport-US-7168 :kind "small_airport" ; :scheduledService false ; :name "Werner Airport" .
+:airport-US-7409 :kind "small_airport" ; :scheduledService false ; :name "Winema Airport" .
+:airport-US-8534 :kind "small_airport" ; :scheduledService false ; :name "Ramirez Airstrip" .
+:airport-US-8585 :kind "small_airport" ; :scheduledService false ; :name "Jones Aviation Airport" .
+:airport-US-8586 :kind "small_airport" ; :scheduledService false ; :name "Wheeler Ridge Aviation Airport" .
+:airport-US-9140 :kind "small_airport" ; :scheduledService false ; :name "Hidden Valley Lake Airport" .
+:airport-US-9272 :kind "small_airport" ; :scheduledService false ; :name "Lamascus Airport" .
+:airport-US-9293 :kind "small_airport" ; :scheduledService false ; :name "Boron East Airfield" .
+:airport-US-9303 :kind "small_airport" ; :scheduledService false ; :name "Steele Airport" .

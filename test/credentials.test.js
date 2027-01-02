@@ -59,6 +59,20 @@ export const tests = {
     assert.equal(runFiles(['--check-proof', 'proof.json', 'shed.jsonld'], files).stdout, runFiles(['--check-proof', 'proof.json', 'rule.md', 'shed.md'], files).stdout);
   },
 
+  'the decks of the Logic Markdown presentations quote a verifier page that checks them, and hide the amounts'() {
+    for (const name of ['private-eligibility', 'private-rent']) {
+      const file = (path) => readFileSync(new URL('../examples/' + path, import.meta.url), 'utf8'), proof = file(`output/${name}-md.json`);
+      assert.equal(proof, file(`output/${name}.json`));
+      const [verifier] = /^## Verification\n[^`]*/m.exec(file(`deck/${name}-md.md`));
+      const page = file(name + '-md.md').replace(/^## Presentation\n[^]*$/m, verifier), files = new Map([['proof.json', proof], ['verifier.md', page]]);
+      const { code, stdout, stderr } = runFiles(['--check-proof', 'proof.json', '--to', 'md', 'verifier.md'], files);
+      assert.equal(code, 0, stderr + stdout);
+      assert.match(stdout, /The presentation is \*\*checked\*\*/);
+      files.set('proof.json', proof.replace(/"bits": \d+/, '"bits": 53'));
+      assert.equal(runFiles(['--check-proof', 'proof.json', '--to', 'md', 'verifier.md'], files).code, 2);
+    }
+  },
+
   'a page refuses a forged, reused or revoked presentation'() {
     const files = noor(), proof = files.get('proof.json'), shed = files.get('shed.md');
     const verdict = (changes = {}) => runFiles(['--check-proof', 'proof.json', '--to', 'md', 'rule.md', 'shed.md', ...Object.keys(changes).filter((name) => name === 'revoked.json')], new Map([...files, ...Object.entries(changes)]));

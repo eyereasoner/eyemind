@@ -295,7 +295,10 @@ with helping shape Markdown’s syntax through his ideas, feedback and testing.
 A link in a fact names the thing or the property at its address, as RDF does, so pages by
 different authors can speak about the same thing. A link to `#name` is a
 blank node of one page. Rules can calculate, count and add up the facts that match, and existential rules say that
-something exists without knowing what it is. A page can also name the
+something exists without knowing what it is. A value can be a list, such as the stops of a route.
+A rule can build on its own results, as the plan for a tower of four disks builds on that for three. When it
+calculates new values in doing so, it must count its rounds up to a limit, so that every page comes to an end.
+A page can also name the
 properties and classes of published RDF data, and reason over those facts
 beside its own, for a whole graph or for each message of a stream.
 With an RDF profile, such as OWL 2 RL or SHACL, it reads the entailments and

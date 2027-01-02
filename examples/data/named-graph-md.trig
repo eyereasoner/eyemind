@@ -1,0 +1,12 @@
+# Two families, each in a graph of its own. Both mention a Bob.
+
+@prefix : <https://example.org/> .
+
+:family {
+  :alice :parent :bob .
+  :bob :parent :carol .
+}
+
+:neighbors {
+  :bob :parent :dan .
+}

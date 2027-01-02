@@ -1,0 +1,39 @@
+# An archive allows research use of contact data once attribution is
+# recorded. Requests arrive one by one as RDF Messages, each with its own
+# evaluation and state of the world, and each gets its own ODRL report.
+# The first request is allowed, the second awaits duty evidence and the third,
+# for marketing, is outside the research purpose and not applicable.
+# Shows --odrl with --stream-messages: the policies are a Turtle background
+# and the requests a Jelly stream of RDF Messages.
+# Sources https://www.w3.org/TR/odrl-model/
+#         https://w3id.org/dpv/2.3/dpv/
+#         https://w3id.org/dpv/2.3/pd/
+
+@prefix : <https://example.org/research-requests#> .
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
+@prefix eval: <https://eyereasoner.github.io/eyemind/odrl#> .
+@prefix dpv: <https://w3id.org/dpv#> .
+@prefix pd: <https://w3id.org/dpv/pd#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# Only the taxonomy links the requests use are supplied.
+dpv:AcademicResearch skos:broader dpv:ResearchAndDevelopment .
+pd:EmailAddressWork skos:broader pd:EmailAddress .
+pd:EmailAddress skos:broader pd:Contact .
+
+# Both category constraints must hold, and attribution is a precondition.
+:agreement1 a odrl:Agreement ;
+    odrl:profile eval:SnapshotProfile ;
+    odrl:assigner :archive ;
+    odrl:permission :researchUse .
+:researchUse a odrl:Permission ;
+    odrl:assignee :researcher ; odrl:action odrl:use ; odrl:target :directory ;
+    odrl:constraint :scope ;
+    odrl:duty :credit .
+:scope a odrl:LogicalConstraint ;
+    odrl:and (:research :contactData) .
+:research a odrl:Constraint ;
+    odrl:leftOperand dpv:hasPurpose ; odrl:operator eval:withinCategory ; odrl:rightOperand dpv:ResearchAndDevelopment .
+:contactData a odrl:Constraint ;
+    odrl:leftOperand dpv:hasPersonalData ; odrl:operator eval:withinCategory ; odrl:rightOperand pd:Contact .
+:credit a odrl:Duty ; odrl:action odrl:attribute .

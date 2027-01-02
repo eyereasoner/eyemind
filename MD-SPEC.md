@@ -26,9 +26,11 @@ and the [conformance suite](https://eyereasoner.github.io/eyemind/md-conformance
   - [3.2 RDF Messages](#32-rdf-messages)
   - [3.3 RDF profiles](#33-rdf-profiles)
   - [3.4 Checked messages](#34-checked-messages)
+  - [3.5 Lists](#35-lists)
 - [4. Rules](#4-rules)
   - [4.1 Alternatives and cases](#41-alternatives-and-cases)
   - [4.2 Unknown amounts](#42-unknown-amounts)
+  - [4.3 Recursion with new values](#43-recursion-with-new-values)
 - [5. Answers](#5-answers)
 - [6. Expectations](#6-expectations)
   - [6.1 Checks](#61-checks)
@@ -147,6 +149,7 @@ A value has one of these forms.
 | Address | `<https://example.org/ada>` | The IRI in angle brackets. |
 | Local link | `[the museum](#museum)` | The blank node with this name in its file. |
 | Reference | `[Ada]` | The value of the link with this label and the address that the file gives it. |
+| List | `(Gent, Brugge)` | The values in this order ([Section 3.5](#35-lists)). |
 
 An integer is a sequence of decimal digits with an optional minus sign. A decimal
 adds a period and digits. A **float** is an integer or a decimal followed by `e`,
@@ -412,6 +415,36 @@ be checked with the complete message, and not with triples taken from it or merg
 message. It does not show that the message is true, or that it was not sent before. A proof of the program is
 checked with the messages and keys, whose signatures and digests are computed again.
 
+### 3.5 Lists
+
+A **list** is a value that holds other values in a fixed order. It can stand wherever an atom has a value.
+
+```markdown
+## Facts
+
+- route(coast, (Gent, Brugge, Oostende))
+- route(nowhere, ())
+
+## Rules
+
+### start(?route, ?city) if
+
+- route(?route, (?city, ...?rest))
+```
+
+- A list starts with a parenthesis, has values separated by commas, and ends with the matching parenthesis. The
+  values can be lists. `()` is the **empty list**, and `(Gent)` has one value.
+- In a rule, question or check a place can be a variable. After at least one place, the last one can be `...` directly followed by a variable, which stands for
+  the **rest** of the list, itself a list. So `(?city, ...?rest)` matches every list that is not empty.
+- In the head of a rule `...` followed by a variable can be any place of a list, and more than one. The values of that list then stand in its place, in order, so `(...?done, ?city)` adds
+  a value at the end. Another value than a list is an error that ends the run. Reject `...` anywhere else.
+- An argument is a list only when it starts with a parenthesis. Text such as `Loans (2027)` stays text, and its parentheses do not protect a comma.
+  Inside a list, quote text that has a parenthesis of its own.
+- Two lists are the same value when they have the same number of values and these are the same in order. So `(1, 2)` differs from `(2, 1)`.
+  A list differs from every other value, except that the quoted string `"[]"` denotes the empty list.
+
+RDF collections remain the triples that RDF makes of them. No list is read from RDF data.
+
 ## 4. Rules
 
 An atom is a relation, a name or an address as in Section 3, followed by one or more comma-separated values or
@@ -457,15 +490,18 @@ the following parts. Other text in a calculation is an error.
 | `degrees(x)`, `radians(x)` | Conversion of an angle. |
 | `floor(x)`, `ceiling(x)`, `round(x)` | The integer below, above or nearest. A tie rounds to the even integer. |
 | `min(x, y)`, `max(x, y)` | The smaller or the larger. |
+| `mod(x, y)` | The remainder `x - y * n` for the whole number `n` that gives it the sign of `y` or makes it 0. |
+| `length(L)` | The number of values of a list, given as a variable or a list. |
 | `count(A, ...)` | The number of ways to match one or more atoms. |
 | `sum(x for A, ...)` | The sum of `x` over the ways to match the atoms. |
 | `min(x for A, ...)`, `max(x for A, ...)` | The smallest or the largest `x`, a number or a date. |
+| `list(x for A, ...)` | The list of `x` over the ways to match the atoms, in LS term order. |
 
 Whitespace surrounds each arithmetic operator. A minus sign directly before digits, where a
 number is expected, belongs to the number. Such a number needs parentheses as the base of `^`.
 Implementations must accept 100 nested parentheses, function calls and powers, and may refuse more.
 
-The last three rows are **totals**. A total speaks about all facts that match, as in this rule, which gives each day its takings:
+The last four rows are **totals**. A total speaks about all facts that match, as in this rule, which gives each day its takings:
 
 ```markdown
 ### takings(?day, ?total)
@@ -482,14 +518,25 @@ On a page with an unknown amount called `count` or `sum` (Section 4.2), that nam
 
 A way to match is a choice of one fact for each atom that agrees on the variables. Facts are a set, so a fact that is stated or derived more than
 once counts once, while two facts that give the same `x` both count.
-A count or sum without a match is 0. Without a match, `min` and `max` have no value and the condition fails.
-Each `x` must be a number, and for `min` and `max` it can be a date. Another value, or a mix of numbers and dates, is an error that ends the run.
+A count or sum without a match is 0, and a list is empty. Without a match, `min` and `max` have no value and the condition fails.
+Each `x` must be a number. For `min` and `max` it can also be a date, and for `list` any value. Another value, or a mix of numbers and dates, is an error that ends the run.
 A sum of exact numbers is exact. When some are floats, add those from the smallest to the largest,
 and then add the exact sum, converted to the nearest float.
 
 The atoms of a total are positive. Reject `not`, comparisons, the forms of Sections 4.1 and 4.2 and another total inside it: a helper relation can state any of these.
 Reject a total over a relation that cases decide, except through `certain` in a helper rule. A total waits until all facts of its relations are known,
 so reject a rule whose head its atoms depend on.
+
+A condition can also ask about the values of a list:
+
+| Condition | Holds when |
+| --- | --- |
+| `V in L` | `V` is a value of the list `L`. It gives a variable that has no value yet each value of the list. |
+| `V not in L` | `V` is no value of the list `L`. Every variable has a value already. |
+
+`V` is a value or a variable, and `L` a list or a variable. Whitespace surrounds the words. These conditions are evaluated among the comparisons, in source order.
+A comparison with `=` or `!=` can have a list on either side: text in parentheses that is empty or has a comma of its own is a list, and
+any other is a calculation. Where `in` or `length` meets a value that is no list, the run ends with an error.
 
 There must be at least one positive atom or total, except as stated in Sections 4.1 and 4.2.
 Repeated occurrences of a variable denote one value. Variables are local to the rule.
@@ -530,7 +577,7 @@ So is comparing a date with a number by order. Such an error ends the run, becau
 failed would look like a negative answer. An earlier condition in the
 rule, such as `?price != free`, can exclude such values.
 
-On exact numbers, `+`, `-`, `*`, `abs`, `min`, `max`, `count`, `sum`, `floor`, `ceiling`, `round` and
+On exact numbers, `+`, `-`, `*`, `mod`, `abs`, `min`, `max`, `count`, `sum`, `floor`, `ceiling`, `round` and
 powers with an integral exponent of at least zero are exact, without a limit on
 the number of digits. A quotient of exact numbers is exact when it has a finite decimal
 expansion. Otherwise write it in lowest terms as P / Q, take the larger of 0 and
@@ -546,7 +593,7 @@ calculate as in LS Section 5. The result is a float, and an integer for `floor`,
 latter in the same way. An implementation may also accept an integer beyond the range of
 binary64 in a logarithm.
 
-An undefined result, such as `1 / 0`, `ln(0)` or `sqrt(-1)`, and a float beyond the range
+An undefined result, such as `1 / 0`, `mod(1, 0)`, `ln(0)` or `sqrt(-1)`, and a float beyond the range
 of binary64 are errors that end the run, also when a later condition would fail. An earlier condition in the
 rule can exclude such operands.
 A negative atom succeeds when the corresponding fact is absent: no fact states it and no rule concludes it.
@@ -554,9 +601,8 @@ That something is false is stated with `never` ([Section 4.1](#41-alternatives-a
 Conclude the head when all conditions hold. Multiple rules give alternatives.
 Use the forward evaluation and stratification of LS Sections 6–8, including
 its rejection of unstratifiable programs. A relation depends on the relations in
-the bodies of its rules, directly or through other rules. Reject a rule with an
-assignment or an existential variable when a relation in its body is or depends on the relation of its
-head. Recursion therefore introduces no new values, the chase terminates and every evaluation is finite.
+the bodies of its rules, directly or through other rules. A rule that makes new values may depend on its own results only
+as [Section 4.3](#43-recursion-with-new-values) allows. The chase therefore terminates and every evaluation is finite.
 
 The heading `never if` makes a **fuse**. It says that its conditions never hold together.
 
@@ -702,6 +748,43 @@ case only when all its comparisons hold for these values. The case that answers
 decimal writes exactly is shown as a fraction such as `1 / 3`. Any case without the
 literal is a correct answer.
 
+### 4.3 Recursion with new values
+
+A rule **makes new values** when it has an assignment or an existential variable, or when its head puts a list together: one with a variable that is not a part of a
+value in its positive atoms, or one with `...` in a place that only a head allows. Taking a list apart makes no new values. Recursion that makes new values needs a counter, so that it ends.
+
+```markdown
+## Facts
+
+- fibonacci(0, 0, 1)
+
+## Rules
+
+### fibonacci(?next, ?b, ?sum) if
+
+- fibonacci(?n, ?a, ?b)
+- ?next = ?n + 1
+- ?next <= 90
+- ?sum = ?a + ?b
+```
+
+A relation takes part in a **recursion** when it depends on itself. The recursive atoms of a rule are those of relations that depend on its head.
+When some rule of a recursion makes new values, each relation in it needs one place that is its **counter**, with a variable there in the head and the
+recursive atoms of every rule of the recursion. In the whole recursion the counters all go up, or all go down.
+
+- In a rule that makes new values, the counter of the head is that of each recursive atom plus a whole number of at least 1, or minus one when they
+  go down. Equalities of the rule say so, each of a variable with another one plus or minus an integer.
+- Such a rule compares a counter, or a variable that such equalities tie to it, with a **limit**: `<` or `<=` when the counters go up, `>` or `>=` when they go down. The limit is a number, or a
+  calculation whose variables all occur in positive atoms outside the recursion.
+- In any other rule of the recursion, the counter of the head is that of each recursive atom plus a whole number of at least 0, or minus one when they go down.
+- No rule of the recursion has alternatives or a condition `never`, and none has `not` or a total over a relation of the recursion.
+
+Reject a page whose recursion makes new values in any other way. When a rule that makes new values applies, the counters of its recursive atoms must be
+integers. Another value is an error that ends the run.
+
+Only finitely many facts come from outside the recursion, and a rule that makes no new values adds finitely many to them without setting a counter back. Each round that makes new values starts from facts with a lower count, or a higher one when counting down, and the
+limit leaves finitely many rounds.
+
 ## 5. Answers
 
 Each question is one atom, or `certain` or `open` with a literal. Return a Markdown document headed `## Answers`.
@@ -731,7 +814,7 @@ its file before `#`, with percent-encoding. Such an answer is a relative link an
 Section 3 reads. Write a blank node of an existential rule as its variable's name without the question mark,
 a space and a number, in single asterisks. Number the blank nodes of each variable name
 from 1 in the order in which the document first shows them. A blank node of RDF data has the name `blank node`,
-as in `*blank node 1*`. A triple is its three values between `<<(` and `)>>`. Emphasis is
+as in `*blank node 1*`. Write a list as in [Section 3.5](#35-lists), with a comma and a space between its values. In a list, text with a parenthesis is a JSON string. A triple is its three values between `<<(` and `)>>`. Emphasis is
 no value of Section 3, so such a blank node cannot be mistaken for text. Escape Markdown punctuation in headings, labels
 and other data so a value cannot end its bullet, make a link or start HTML.
 Links and references in the text of a question remain links.
@@ -773,7 +856,7 @@ all be true together. A contradiction that a profile finds has no such sentence.
 
 The LS translation represents an IRI as `iri(Text)` and the blank node of a local link as
 `'$local'(File, Name)`, with the number of its input file counted from 1, and a date as
-`'$date'(Year, Month, Day)`. A blank node of RDF data is `bnode(Scope, Label)`, whose scope tells its input and message, and a triple term `triple(S, P, O)`. A blank
+`'$date'(Year, Month, Day)`. A list is an LS list. A blank node of RDF data is `bnode(Scope, Label)`, whose scope tells its input and message, and a triple term `triple(S, P, O)`. A blank
 node of an existential rule is the Skolem term of LS Section 8.2 for a head variable
 that the body leaves open. The translation prefixes relation names with
 `$md:` and numbers variables from `V0` within each rule and question. For a relation named by an address, the name after `$md:` is the IRI. It emits the facts of the page, those of RDF data in input order, then all rules,

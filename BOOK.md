@@ -2042,7 +2042,7 @@ than this page shows:
 | --- | --- | --- |
 | `## Data` | a property of RDF data | classes, messages, signatures and RDF profiles ([7.6](#76-published-facts-and-messages)) |
 | `## Facts` | a list with names and numbers | dates and decimals ([7.3](#73-dates-and-sums)), links, short references to them and local names ([7.4](#74-names-on-this-page-and-on-others)) |
-| `## Rules` | a conclusion with two conditions | `not`, calculations, `count` and `sum` ([7.3](#73-dates-and-sums)), `some` ([7.5](#75-saying-less-than-everything)), `or` and `never` ([9.1](#91-either-way)), a fuse with `never if` ([7.1](#71-boxes-that-test-the-policy)) |
+| `## Rules` | a conclusion with two conditions | `not`, calculations, `count` and `sum`, lists and rounds ([7.3](#73-dates-and-sums)), `some` ([7.5](#75-saying-less-than-everything)), `or` and `never` ([9.1](#91-either-way)), a fuse with `never if` ([7.1](#71-boxes-that-test-the-policy)) |
 | `## Questions` | one question | several questions, `certain` and `open` ([9.1](#91-either-way)) |
 | `## Checks` | the years until 18 | counting, comparing with other answers, and seeing what both ways share ([7.1](#71-boxes-that-test-the-policy)) |
 | `## Expectations` | an answer that must be there and one that must not | catching a mistake in the policy ([7.1](#71-boxes-that-test-the-policy)) |
@@ -2261,8 +2261,7 @@ A rule can calculate. The condition `?total = ?coach + ?ticket * ?children`
 gives `?total` a value from the numbers before it. In
 [Which school trip can we afford?](https://eyereasoner.github.io/eyemind/examples/deck/school-trip-md)
 the outing with the cheapest coach turns out to be the most expensive.
-Put spaces around the operators `+`, `-`, `*`, `/` and `^`. A calculation
-cannot feed its own relation, because counting upwards would never stop.
+Put spaces around the operators `+`, `-`, `*`, `/` and `^`.
 
 Whole numbers and decimals are exact, however long, so prices add up to the
 cent. A quotient such as 1 / 3 never ends and is rounded after 34 digits.
@@ -2270,7 +2269,7 @@ Roots, logarithms and angles are floats, rounded to about sixteen digits. Their
 answers end in an exponent, as in `3.0e0`, so a rounded number is easy to
 recognize. The checker repeats every decimal step, which takes time: a page
 with a thousand prices can take several seconds to prove. The functions include
-`sqrt`, `exp`, `ln`, `log`, `sin`, `atan2`, `min` and `round`, and `pi` and `e`
+`sqrt`, `exp`, `ln`, `log`, `sin`, `atan2`, `min`, `round` and `mod`, the remainder of a division, and `pi` and `e`
 are known. In [Which number squares to minus one?](https://eyereasoner.github.io/eyemind/examples/deck/complex-md)
 they raise i to the power i. A logarithm of zero has no value, so it ends the
 run with the line of the rule. A condition such as `?x > 0` before it prevents that.
@@ -2292,6 +2291,28 @@ tells them apart, such as a receipt number. A total is about the facts
 this page has, so a loan that nobody wrote down is not in it. It also waits until its facts
 are complete, so it cannot take part in its own result. In a proof it lists every value, and the checker
 finds them all again. A sum of a thousand prices takes a few megabytes of proof.
+
+#### Lists and rounds
+
+Some things come in an order: the stops of a bus, the moves of a game. Write them between parentheses, as in
+`route(coast, (Gent, Brugge, Oostende))`. The pattern `(?city, ...?rest)` takes the first one off and keeps the rest, `?city in ?route` asks
+what is on the list, and `length(?route)` counts it. `list(?city for visits(?route, ?city))` goes the other way and makes a list of all that matches.
+In the heading of a rule `(...?done, ?city)` adds a stop at the end.
+
+A rule can also build on its own results, round after round. Each new Fibonacci number is the sum of the two before it:
+
+```markdown
+### fibonacci(?next, ?b, ?sum) if
+
+- fibonacci(?n, ?a, ?b)
+- ?next = ?n + 1
+- ?next <= 90
+- ?sum = ?a + ?b
+```
+
+Counting upwards would never stop by itself, and a page that never answers is of no use. So such a rule
+counts its rounds and says where the counting ends. Leave out the line with `<= 90`, and eyemind
+refuses the page and tells you that a limit is missing. It does not try to guess whether your rule would stop anyway.
 
 ### 7.4 Names on this page and on others
 
@@ -2467,7 +2488,7 @@ A page can also sign facts, or prove something about signed facts without showin
 [Proofs that keep secrets](#37-proofs-that-keep-secrets) describes.
 
 The [Logic Markdown specification](https://eyereasoner.github.io/eyemind/MD-SPEC)
-defines the exact headings, values, blank nodes, calculations, existential rules, alternatives, recursion and negation.
+defines the exact headings, values, blank nodes, lists, calculations, existential rules, alternatives, recursion and negation.
 Give this mode `.md` files and RDF data, with any of the RDF profiles, such as `--owl2rl`.
 Use the Questions section to ask a different question. The command rejects
 `--goal` here because it would bypass the expectations and checks.

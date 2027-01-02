@@ -1925,6 +1925,1392 @@
     "description": "Thomson's lamp shows that no finished task was endless: proof by cases finds a last press, while counting may go on for ever"
   },
   {
+    "name": "access-control-policy-md",
+    "files": ["access-control-policy-md.md"],
+    "description": "A request meets a policy that needs all of some attributes, one of others and none of the rest"
+  },
+  {
+    "name": "animals-md",
+    "files": ["animals-md.md"],
+    "description": "A rule makes both cats animals, and a question without a supporting fact gets the answer No"
+  },
+  {
+    "name": "birds-by-default-md",
+    "files": ["birds-by-default-md.md"],
+    "description": "Birds fly, unless something is known that defeats it"
+  },
+  {
+    "name": "braking-distance-md",
+    "files": ["braking-distance-md.md"],
+    "description": "Add the reaction distance to the braking distance and compare the sum with the gap ahead"
+  },
+  {
+    "name": "examiners-md",
+    "files": ["examiners-md.md"],
+    "description": "A course needs some examiner, and eyemind makes one up only when no known teacher can do it"
+  },
+  {
+    "name": "family-tree-md",
+    "files": ["family-tree-md.md"],
+    "description": "Ask a family tree about relatives, parents with only daughters, and who has no grandchildren"
+  },
+  {
+    "name": "five-queens-md",
+    "files": ["five-queens-md.md"],
+    "description": "Place five queens on a five by five board in ten ways, with one variable for each column"
+  },
+  {
+    "name": "flute-puzzle-md",
+    "files": ["flute-puzzle-md.md"],
+    "description": "Assign three jobs and three instruments to three friends, and only one assignment meets every clue"
+  },
+  {
+    "name": "friends-md",
+    "files": ["friends-md.md"],
+    "description": "A rule derives that Milo is a friend because he likes a cat, while the cat is no friend"
+  },
+  {
+    "name": "fruit-puzzle-md",
+    "files": ["fruit-puzzle-md.md"],
+    "description": "Look through all whole numbers from -22 to 22 and find four triples with exact arithmetic"
+  },
+  {
+    "name": "hamiltonian-path-md",
+    "files": ["hamiltonian-path-md.md"],
+    "description": "One rule over six places finds every route that visits each point once, and a total counts them"
+  },
+  {
+    "name": "ideal-gas-law-md",
+    "files": ["ideal-gas-law-md.md"],
+    "description": "Calculate the pressure in a gas cell exactly and compare it with a band around one atmosphere"
+  },
+  {
+    "name": "invoice-line-total-md",
+    "files": ["invoice-line-total-md.md"],
+    "description": "Two lines of an invoice have the same amount, and both count in the exact total"
+  },
+  {
+    "name": "network-sla-md",
+    "files": ["network-sla-md.md"],
+    "description": "Add the delays of three links and the jitter, and compare the sum with a strict limit"
+  },
+  {
+    "name": "restock-md",
+    "files": ["restock-md.md"],
+    "description": "Compare the stock with the minimum and leave out what is already on order"
+  },
+  {
+    "name": "collatz-md",
+    "files": ["collatz-md.md"],
+    "description": "Halve an even number, triple an odd one and add one: every start from 1 to 20 ends at 1"
+  },
+  {
+    "name": "easter-md",
+    "files": ["easter-md.md"],
+    "description": "Work out the date of Easter for every year from 2021 to 2050 with whole numbers"
+  },
+  {
+    "name": "euclid-md",
+    "files": ["euclid-md.md"],
+    "description": "Divide and keep the remainder until nothing is left: that gives the greatest common divisor"
+  },
+  {
+    "name": "family-cousins-md",
+    "files": ["family-cousins-md.md"],
+    "description": "Cousins are of the same generation and come from different branches of the family"
+  },
+  {
+    "name": "fibonacci-md",
+    "files": ["fibonacci-md.md"],
+    "description": "Each Fibonacci number is the sum of the two before it, exactly, up to the 301st"
+  },
+  {
+    "name": "gcd-bezout-identity-md",
+    "files": ["gcd-bezout-identity-md.md"],
+    "description": "The greatest common divisor of two numbers is always a sum of whole multiples of them"
+  },
+  {
+    "name": "hanoi-md",
+    "files": ["hanoi-md.md"],
+    "description": "Move a tower of three disks in seven moves, never a larger disk on a smaller one"
+  },
+  {
+    "name": "matrix-multiplication-md",
+    "files": ["matrix-multiplication-md.md"],
+    "description": "Multiply two matrices in both orders, and see that the results differ"
+  },
+  {
+    "name": "peasant-md",
+    "files": ["peasant-md.md"],
+    "description": "Halve one number, double the other, and add the rows where the half is odd"
+  },
+  {
+    "name": "pell-equation-md",
+    "files": ["pell-equation-md.md"],
+    "description": "One step turns each solution of x² - 2y² = 1 into the next, up to numbers of 38 digits"
+  },
+  {
+    "name": "reachability-md",
+    "files": ["reachability-md.md"],
+    "description": "Follow one-way roads through a loop and find all twelve pairs of places"
+  },
+  {
+    "name": "run-length-md",
+    "files": ["run-length-md.md"],
+    "description": "Write a log of busy and idle moments as three runs, and restore it from them"
+  },
+  {
+    "name": "sieve-md",
+    "files": ["sieve-md.md"],
+    "description": "Strike out every multiple of a smaller number, and the 25 primes up to 100 remain"
+  },
+  {
+    "name": "wolf-goat-cabbage-md",
+    "files": ["wolf-goat-cabbage-md.md"],
+    "description": "A list of four banks describes each moment, and the shortest plans take seven crossings"
+  },
+  {
+    "name": "aggregation-md",
+    "files": ["aggregation-md.md"],
+    "description": "Count three players, add their scores to 24, and find the lowest and the highest"
+  },
+  {
+    "name": "agri-drought-relief-md",
+    "files": ["agri-drought-relief-md.md"],
+    "description": "A farm passes all three tests of a relief policy and gets a payment record of its own"
+  },
+  {
+    "name": "beam-deflection-md",
+    "files": ["beam-deflection-md.md"],
+    "description": "A beam of 2.5 meters bends 3.90625 mm under its load, within the limit of 5 mm"
+  },
+  {
+    "name": "buck-converter-design-md",
+    "files": ["buck-converter-design-md.md"],
+    "description": "A converter from 24 to 5 volts stays within its limits for current and voltage ripple"
+  },
+  {
+    "name": "canary-release-md",
+    "files": ["canary-release-md.md"],
+    "description": "A trial release answers fast enough but makes too many errors, so go back"
+  },
+  {
+    "name": "catalan-convolution-md",
+    "files": ["catalan-convolution-md.md"],
+    "description": "One sum over all splits counts trees, brackets and triangles: 208012 for twelve"
+  },
+  {
+    "name": "competitive-enzyme-kinetics-md",
+    "files": ["competitive-enzyme-kinetics-md.md"],
+    "description": "An inhibitor triples the effective Km and slows the reaction by three sevenths"
+  },
+  {
+    "name": "continued-fraction-sqrt2-md",
+    "files": ["continued-fraction-sqrt2-md.md"],
+    "description": "Fractions of whole numbers come closer and closer to the square root of two"
+  },
+  {
+    "name": "dairy-energy-balance-md",
+    "files": ["dairy-energy-balance-md.md"],
+    "description": "One cow eats too little for the milk it gives, one too much, and two are in balance"
+  },
+  {
+    "name": "data-quality-audit-md",
+    "files": ["data-quality-audit-md.md"],
+    "description": "An audit of customers and orders finds seven problems, one of each kind"
+  },
+  {
+    "name": "electrical-rc-filter-md",
+    "files": ["electrical-rc-filter-md.md"],
+    "description": "A resistor and a capacitor make a filter that cuts off just below 16 hertz"
+  },
+  {
+    "name": "explainable-ev-depot-configuration-md",
+    "files": ["explainable-ev-depot-configuration-md.md"],
+    "description": "Choose the cheapest charger that fits a depot, and say why the others do not"
+  },
+  {
+    "name": "heat-loss-md",
+    "files": ["heat-loss-md.md"],
+    "description": "A large wall loses 1200 watts when it is 25 degrees colder outside"
+  },
+  {
+    "name": "integer-partitions-md",
+    "files": ["integer-partitions-md.md"],
+    "description": "Write 12 as a sum in 77 ways, and 15 in 176, without listing any of them"
+  },
+  {
+    "name": "lagrange-cosets-md",
+    "files": ["lagrange-cosets-md.md"],
+    "description": "The six arrangements of three objects fall into three groups of two"
+  },
+  {
+    "name": "law-of-cosines-md",
+    "files": ["law-of-cosines-md.md"],
+    "description": "Two sides and the angle between them give the third side of six triangles"
+  },
+  {
+    "name": "list-collection-md",
+    "files": ["list-collection-md.md"],
+    "description": "Make a pick list for each order, also for the order without any lines"
+  },
+  {
+    "name": "manufacturing-quality-control-md",
+    "files": ["manufacturing-quality-control-md.md"],
+    "description": "One production line is precise enough, and the other one needs an adjustment"
+  },
+  {
+    "name": "modular-exponentiation-md",
+    "files": ["modular-exponentiation-md.md"],
+    "description": "Find the remainder of a power with thousands of digits in a few small steps"
+  },
+  {
+    "name": "negation-md",
+    "files": ["negation-md.md"],
+    "description": "Two players are ready, because nothing says that they need rest"
+  },
+  {
+    "name": "nilakantha-pi-md",
+    "files": ["nilakantha-pi-md.md"],
+    "description": "A series from India comes close to pi after eleven small corrections"
+  },
+  {
+    "name": "abstract-interpretation-md",
+    "files": ["abstract-interpretation-md.md"],
+    "description": "Follow only the signs of a value, and see where a program could divide by zero"
+  },
+  {
+    "name": "declarative-fault-localization-md",
+    "files": ["declarative-fault-localization-md.md"],
+    "description": "Ask which small step is wrong, and find the rule that gives a wrong maximum"
+  },
+  {
+    "name": "grammar-md",
+    "files": ["grammar-md.md"],
+    "description": "Two small sentences become commands, and the words that are left over are shown"
+  },
+  {
+    "name": "job-shop-scheduling-md",
+    "files": ["job-shop-scheduling-md.md"],
+    "description": "Three jobs share two machines, and no plan is ready before hour nine"
+  },
+  {
+    "name": "linear-logic-resources-md",
+    "files": ["linear-logic-resources-md.md"],
+    "description": "Wheat, yeast and heat become one bread, and one coin buys only one thing"
+  },
+  {
+    "name": "newton-raphson-md",
+    "files": ["newton-raphson-md.md"],
+    "description": "Follow the slope to where a curve is zero, and find the root of 2, e and pi"
+  },
+  {
+    "name": "observability-log-correlation-md",
+    "files": ["observability-log-correlation-md.md"],
+    "description": "Two log lines with one trace belong together: a failed login and a refused payment"
+  },
+  {
+    "name": "orbital-transfer-design-md",
+    "files": ["orbital-transfer-design-md.md"],
+    "description": "Fly from the orbit of the Earth to that of Mars in 259 days, with two changes of speed"
+  },
+  {
+    "name": "padovan-md",
+    "files": ["padovan-md.md"],
+    "description": "Each number adds the two that stand two and three places back, up to the 284th"
+  },
+  {
+    "name": "paths-md",
+    "files": ["paths-md.md"],
+    "description": "Follow who follows whom around a circle of three, and get back to the start"
+  },
+  {
+    "name": "pendulum-period-md",
+    "files": ["pendulum-period-md.md"],
+    "description": "A pendulum of one meter swings back and forth in two seconds"
+  },
+  {
+    "name": "pointer-analysis-md",
+    "files": ["pointer-analysis-md.md"],
+    "description": "Find what a pointer can point to, also through a value stored under another name"
+  },
+  {
+    "name": "quadratic-formula-md",
+    "files": ["quadratic-formula-md.md"],
+    "description": "Solve two quadratic equations and put the solutions back"
+  },
+  {
+    "name": "radioactive-decay-md",
+    "files": ["radioactive-decay-md.md"],
+    "description": "After two half-lives a quarter of the activity is left"
+  },
+  {
+    "name": "shoelace-polygon-area-md",
+    "files": ["shoelace-polygon-area-md.md"],
+    "description": "Walk around a piece of land once, and the corners give its area"
+  },
+  {
+    "name": "spacecraft-battery-diagnosis-md",
+    "files": ["spacecraft-battery-diagnosis-md.md"],
+    "description": "Four signs together mean that a battery will overheat, and a second sensor confirms it"
+  },
+  {
+    "name": "statistics-summary-md",
+    "files": ["statistics-summary-md.md"],
+    "description": "Eight scores have a mean of 5, and lie 2 away from it on the whole"
+  },
+  {
+    "name": "alternatives-md",
+    "files": ["alternatives-md.md"],
+    "description": "Two ways out of Paris, and three ways to ask about them"
+  },
+  {
+    "name": "aunt-agatha-md",
+    "files": ["aunt-agatha-md.md"],
+    "description": "Whatever else is true in Dreadbury Mansion, only one person can have done it"
+  },
+  {
+    "name": "chain-stratification-md",
+    "files": ["chain-stratification-md.md"],
+    "description": "Teachers who are no students examine a course, while one rule could conclude anything"
+  },
+  {
+    "name": "course-prerequisites-md",
+    "files": ["course-prerequisites-md.md"],
+    "description": "Which courses may a student take next, and which two can nobody ever start?"
+  },
+  {
+    "name": "deontic-logic-md",
+    "files": ["deontic-logic-md.md"],
+    "description": "Two norms are broken, one is made up for, and the other one needs a review"
+  },
+  {
+    "name": "derived-rule-md",
+    "files": ["derived-rule-md.md"],
+    "description": "A policy is a switch: while it is active, members may read the report"
+  },
+  {
+    "name": "good-cobbler-md",
+    "files": ["good-cobbler-md.md"],
+    "description": "Read the trade out of the words good cobbler, without saying that Joe is good"
+  },
+  {
+    "name": "integrity-md",
+    "files": ["integrity-md.md"],
+    "description": "No balance may be below zero, so one wrong record stops the whole page",
+    "halt_code": 65
+  },
+  {
+    "name": "nixon-diamond-md",
+    "files": ["nixon-diamond-md.md"],
+    "description": "Two rules of thumb clash over one person, and the stronger one wins"
+  },
+  {
+    "name": "permissions-md",
+    "files": ["permissions-md.md"],
+    "description": "Roles give rights, and a suspended editor gets none of them"
+  },
+  {
+    "name": "provenance-chain-md",
+    "files": ["provenance-chain-md.md"],
+    "description": "A restricted source reaches two published datasets, and one is clear for release"
+  },
+  {
+    "name": "restricted-chase-md",
+    "files": ["restricted-chase-md.md"],
+    "description": "Keep the father who is known, and add an unnamed one only where none is known"
+  },
+  {
+    "name": "state-transitions-md",
+    "files": ["state-transitions-md.md"],
+    "description": "Apply each line of a log to the balance before it, and end at 65"
+  },
+  {
+    "name": "terms-md",
+    "files": ["terms-md.md"],
+    "description": "Find a statement inside a quotation, without saying that it is true"
+  },
+  {
+    "name": "train-network-md",
+    "files": ["train-network-md.md"],
+    "description": "Follow the trains from Amsterdam around a loop, and find the one city they never reach"
+  },
+  {
+    "name": "unknown-facts-md",
+    "files": ["unknown-facts-md.md"],
+    "description": "Keep apart what is absent and what is unknown, and compute what is already certain"
+  },
+  {
+    "name": "witnesses-md",
+    "files": ["witnesses-md.md"],
+    "description": "Each paid order gets one delivery record, and both facts about it mean the same record"
+  },
+  {
+    "name": "audited-grants-md",
+    "files": ["audited-grants-md.md"],
+    "description": "Two grants rest on an income that nobody checked, and the page names them"
+  },
+  {
+    "name": "cold-chain-recall-md",
+    "files": ["cold-chain-recall-md.md"],
+    "description": "Two thermometers disagree, and the better one decides that a batch is put aside"
+  },
+  {
+    "name": "data-value-right-md",
+    "files": ["data-value-right-md.md"],
+    "description": "One building block of a right is missing in the law, and one way to add it meets no objection"
+  },
+  {
+    "name": "delfour-phone-md",
+    "files": ["delfour-phone-md.md"],
+    "description": "A phone tells a shop that somebody wants little sugar, and keeps the reason to itself"
+  },
+  {
+    "name": "derived-backward-rule-2-md",
+    "files": ["derived-backward-rule-2-md.md"],
+    "description": "A lesson teaches two sentences, and another rule puts them together"
+  },
+  {
+    "name": "derived-backward-rule-md",
+    "files": ["derived-backward-rule-md.md"],
+    "description": "Parent of and child of are opposites, so one fact says both"
+  },
+  {
+    "name": "dog-license-md",
+    "files": ["dog-license-md.md"],
+    "description": "More than four dogs need a license, so first be sure that every dog is counted"
+  },
+  {
+    "name": "grant-policy-md",
+    "files": ["grant-policy-md.md"],
+    "description": "Three of five applicants get a grant, and two of them a top-up for their household"
+  },
+  {
+    "name": "group-inverse-uniqueness-md",
+    "files": ["group-inverse-uniqueness-md.md"],
+    "description": "Two elements that both undo a third one are the same, whatever the group"
+  },
+  {
+    "name": "paraconsistent-animals-md",
+    "files": ["paraconsistent-animals-md.md"],
+    "description": "When two rules disagree about an animal, say so, and keep the rest of what you know"
+  },
+  {
+    "name": "policy-risk-md",
+    "files": ["policy-risk-md.md"],
+    "description": "Give risky clauses of a contract points, put them in order, and say what would repair them"
+  },
+  {
+    "name": "rule-inspection-md",
+    "files": ["rule-inspection-md.md"],
+    "description": "A rule written down as a fact can be used, and can also be talked about"
+  },
+  {
+    "name": "school-placement-audit-md",
+    "files": ["school-placement-audit-md.md"],
+    "description": "The nearest school on the map can be a long walk, and an audit finds a better one for three children"
+  },
+  {
+    "name": "scoped-audit-md",
+    "files": ["scoped-audit-md.md"],
+    "description": "Look for consent in the same record, and not in another one"
+  },
+  {
+    "name": "service-outage-recovery-md",
+    "files": ["service-outage-recovery-md.md"],
+    "description": "Of sixteen ways to repair a shop, the cheapest that brings it back costs 3"
+  },
+  {
+    "name": "unification-md",
+    "files": ["unification-md.md"],
+    "description": "Split a list in every way, compare the two halves of a pair, and take off a first value"
+  },
+  {
+    "name": "variable-predicates-md",
+    "files": ["variable-predicates-md.md"],
+    "description": "One rule and a small dictionary translate the field names of somebody else's data"
+  },
+  {
+    "name": "amsterdam-property-boundary-md",
+    "files": ["amsterdam-property-boundary-md.md"],
+    "description": "A local rule brings a tree one meter from the boundary, and elsewhere it stays two"
+  },
+  {
+    "name": "diemen-social-assistance-md",
+    "files": ["diemen-social-assistance-md.md"],
+    "description": "National law asks for a reduction, and the municipality says how large it is"
+  },
+  {
+    "name": "mobility-dossiers-md",
+    "files": ["mobility-dossiers-md.md"],
+    "description": "A score that is too low means no, and a score that is missing means not yet"
+  },
+  {
+    "name": "museum-routes-md",
+    "files": ["museum-routes-md.md"],
+    "description": "Nobody knows which way Alex goes, and still it is certain that Alex sees the exhibit"
+  },
+  {
+    "name": "package-holiday-md",
+    "files": ["package-holiday-md.md"],
+    "description": "Eight travellers cancel a holiday, and a new directive changes the answer for two of them"
+  },
+  {
+    "name": "partial-conditions-proof-md",
+    "files": ["partial-conditions-proof-md.md"],
+    "description": "One shows a birthday and an income, and the other only two notes from a verifier"
+  },
+  {
+    "name": "pendulum-model-md",
+    "files": ["pendulum-model-md.md"],
+    "description": "One meter of string swings in two seconds, if you are not too strict"
+  },
+  {
+    "name": "pilot-allowance-md",
+    "files": ["pilot-allowance-md.md"],
+    "description": "Whoever earns less than the limit gets the difference, and at the limit nothing"
+  },
+  {
+    "name": "private-eligibility-md",
+    "files": ["private-eligibility-md.md", "data/private-eligibility-md.json"],
+    "description": "Ana shows that an income is low enough, and the city does not learn how low",
+    "output": "json"
+  },
+  {
+    "name": "private-rent-md",
+    "files": ["private-rent-md.md", "data/private-rent-md-keys.json", "data/private-rent-md-employer.json", "data/private-rent-md-register.json"],
+    "description": "A wage less the repayments is enough for the rent, and the agency sees neither",
+    "output": "json"
+  },
+  {
+    "name": "registration-badges-md",
+    "files": ["registration-badges-md.md"],
+    "description": "A badge is made out of a name, so you can read from it whose it is"
+  },
+  {
+    "name": "research-portal-md",
+    "files": ["research-portal-md.md"],
+    "description": "Eleven research sessions pass two doors, a policy and a rule about cookies, today and under a proposal"
+  },
+  {
+    "name": "river-crossing-md",
+    "files": ["river-crossing-md.md"],
+    "description": "Seven crossings bring everybody safely over, in two ways"
+  },
+  {
+    "name": "ai-tutor-md",
+    "files": ["ai-tutor-md.md"],
+    "description": "The tutor is ahead in the whole class and behind in every group"
+  },
+  {
+    "name": "beam-bending-md",
+    "files": ["beam-bending-md.md"],
+    "description": "Twice the load is twice the stress, and a taller beam carries it easily"
+  },
+  {
+    "name": "british-citizenship-md",
+    "files": ["british-citizenship-md.md"],
+    "description": "Citizenship passes from parent to child, and a child who was found gets the benefit of the doubt"
+  },
+  {
+    "name": "consumer-withdrawal-md",
+    "files": ["consumer-withdrawal-md.md"],
+    "description": "Fourteen days to change your mind, and seven orders that each test the rule in another way"
+  },
+  {
+    "name": "diamond-property-md",
+    "files": ["diamond-property-md.md"],
+    "description": "Two friends part at a crossing, and standing still helps them only if there was one road"
+  },
+  {
+    "name": "gray-code-counter-md",
+    "files": ["gray-code-counter-md.md"],
+    "description": "Three switches visit all eight positions, and only one of them moves at a time"
+  },
+  {
+    "name": "heron-theorem-md",
+    "files": ["heron-theorem-md.md"],
+    "description": "Three lengths tell you whether there is a triangle, and how large it is"
+  },
+  {
+    "name": "markov-chain-md",
+    "files": ["markov-chain-md.md"],
+    "description": "Three tanks with pipes between them, and after each step together still one hundred percent"
+  },
+  {
+    "name": "molar-mass-md",
+    "files": ["molar-mass-md.md"],
+    "description": "Look up what each atom weighs and add it up, for six substances"
+  },
+  {
+    "name": "named-graphs-md",
+    "files": ["named-graphs-md.md", "data/named-graphs-md.trig"],
+    "description": "Two reports give two scores, and each score keeps the name of its report"
+  },
+  {
+    "name": "nitrogen-dioxide-md",
+    "files": ["nitrogen-dioxide-md.md"],
+    "description": "A row of hourly values, a limit, and two gaps of which only one has a reason"
+  },
+  {
+    "name": "ontology-questions-md",
+    "files": ["ontology-questions-md.md", "data/ontology-questions-md.ttl"],
+    "description": "What an ontology declares turns into questions for the people who made it"
+  },
+  {
+    "name": "quoted-report-md",
+    "files": ["quoted-report-md.md"],
+    "description": "A claim stays between quotation marks, and the measurement stands outside"
+  },
+  {
+    "name": "reachable-number-md",
+    "files": ["reachable-number-md.md"],
+    "description": "From each rung of a ladder you get to the next one, and a limit says where to stop"
+  },
+  {
+    "name": "research-evidence-md",
+    "files": ["research-evidence-md.md"],
+    "description": "A correction changes what you think today, and not what you could know in March"
+  },
+  {
+    "name": "sliding-window-repair-md",
+    "files": ["sliding-window-repair-md.md"],
+    "description": "A door monitor looks at three messages at a time, and says so when it does not know"
+  },
+  {
+    "name": "exact-decimals-md",
+    "files": ["exact-decimals-md.md", "data/exact-decimals-md.ttl"],
+    "description": "Money adds up exactly, and the numbers of a sensor do as well as they can"
+  },
+  {
+    "name": "family-owl-md",
+    "files": ["family-owl-md.md", "data/family-owl-md.ttl"],
+    "description": "Bob has one father under two names, and the data also says that these are two people"
+  },
+  {
+    "name": "family-recursion-md",
+    "files": ["family-recursion-md.md", "data/family-recursion-md.ttl"],
+    "description": "Three parent links make Ann an ancestor of three people"
+  },
+  {
+    "name": "graph-terms-md",
+    "files": ["graph-terms-md.md"],
+    "description": "What Bob says is true, what Lois knows stays in her words, and the names of unknowns do not matter"
+  },
+  {
+    "name": "graphs-md",
+    "files": ["graphs-md.md"],
+    "description": "Alice has two children, and the one that nobody blocked is allowed"
+  },
+  {
+    "name": "inventory-md",
+    "files": ["inventory-md.md", "data/inventory-md.ttl"],
+    "description": "Stock records per product give the number of places, the total, and the smallest and largest amount"
+  },
+  {
+    "name": "named-graph-md",
+    "files": ["named-graph-md.md", "data/named-graph-md.trig"],
+    "description": "Each family keeps its ancestors in its own notebook, and two notebooks never mix"
+  },
+  {
+    "name": "orders-md",
+    "files": ["orders-md.md", "data/orders-md.ttl"],
+    "description": "Two equal orders get an invoice each, because the invoice belongs to the order"
+  },
+  {
+    "name": "org-chart-md",
+    "files": ["org-chart-md.md", "data/org-chart-md.ttl"],
+    "description": "Count everybody under each manager, all the way down, and name them"
+  },
+  {
+    "name": "people-validation-md",
+    "files": ["people-validation-md.md", "data/people-validation-md.ttl"],
+    "description": "A checklist finds that Bob has no name and is too young for the directory"
+  },
+  {
+    "name": "property-paths-md",
+    "files": ["property-paths-md.md", "data/property-paths-md.ttl"],
+    "description": "Follow a parent link twice, or backwards, and find a grandparent and two parents"
+  },
+  {
+    "name": "reported-claims-md",
+    "files": ["reported-claims-md.md"],
+    "description": "A newsroom prints what a trusted wire says, and keeps all other claims between quotation marks"
+  },
+  {
+    "name": "schema-inference-md",
+    "files": ["schema-inference-md.md"],
+    "description": "Five rules read a vocabulary and fill in six facts that nobody wrote down"
+  },
+  {
+    "name": "strings-md",
+    "files": ["strings-md.md"],
+    "description": "Spell a name letter by letter, and write its surname in capitals"
+  },
+  {
+    "name": "thesaurus-md",
+    "files": ["thesaurus-md.md", "data/thesaurus-md.ttl"],
+    "description": "Rules on the page complete a small thesaurus of travel words"
+  },
+  {
+    "name": "trusted-reports-md",
+    "files": ["trusted-reports-md.md"],
+    "description": "A bulletin cites the report of the dispatcher, and keeps that of a traveller between quotation marks"
+  },
+  {
+    "name": "annotated-claims-md",
+    "files": ["annotated-claims-md.md"],
+    "description": "Two reports about a bridge disagree, and confidence times trust decides which one to follow"
+  },
+  {
+    "name": "annotation-md",
+    "files": ["annotation-md.md"],
+    "description": "Find the sentence that stands there and has a note with its author and its date"
+  },
+  {
+    "name": "complete-inspections-md",
+    "files": ["complete-inspections-md.md", "data/complete-inspections-md.ttl"],
+    "description": "Look for the one machine that did not pass, and the whole workshop has its answer"
+  },
+  {
+    "name": "directional-language-md",
+    "files": ["directional-language-md.md"],
+    "description": "Labels in Arabic and English keep their language and their writing direction"
+  },
+  {
+    "name": "french-cities-md",
+    "files": ["french-cities-md.md"],
+    "description": "Walk back from Nantes along one-way roads, and find the four cities that can reach it"
+  },
+  {
+    "name": "invoice-totals-md",
+    "files": ["invoice-totals-md.md", "data/invoice-totals-md.ttl"],
+    "description": "Collect all the lines of an invoice from an RDF file, add them up and compare"
+  },
+  {
+    "name": "invoice-md",
+    "files": ["invoice-md.md"],
+    "description": "Start from the invoices and not from the lines, and an invoice without lines has a total too"
+  },
+  {
+    "name": "library-md",
+    "files": ["library-md.md", "data/library-md.rdf", "data/library-md.jsonld"],
+    "description": "The loans know the number of a book, the catalog knows its title, and together they tell what is overdue"
+  },
+  {
+    "name": "nested-triple-term-md",
+    "files": ["nested-triple-term-md.md"],
+    "description": "An auditor approves a claim of Alice, and the sentence inside both boxes comes out"
+  },
+  {
+    "name": "owl-property-chain-md",
+    "files": ["owl-property-chain-md.md"],
+    "description": "Define a grandparent as a chain of two steps, and walk along the chain"
+  },
+  {
+    "name": "scoped-negation-md",
+    "files": ["scoped-negation-md.md"],
+    "description": "First work out all the holds, and only then say that nothing holds an order up"
+  },
+  {
+    "name": "staffing-md",
+    "files": ["staffing-md.md", "data/staffing-md.ttl"],
+    "description": "Choose the developers who know enough Rust and are not on leave, with a manager if there is one"
+  },
+  {
+    "name": "trig-graph-join-md",
+    "files": ["trig-graph-join-md.md", "data/trig-graph-join-md.trig"],
+    "description": "The outside of an envelope names the sender, and the inside has the reading"
+  },
+  {
+    "name": "trig-named-graph-md",
+    "files": ["trig-named-graph-md.md", "data/trig-named-graph-md.trig"],
+    "description": "An ancestor link is written into the same notebook that its parent links came from"
+  },
+  {
+    "name": "trig-triple-term-md",
+    "files": ["trig-triple-term-md.md"],
+    "description": "A claim is accepted for the source that makes it, and for nobody else"
+  },
+  {
+    "name": "triple-term-md",
+    "files": ["triple-term-md.md"],
+    "description": "Accept a claim, and the sentence between quotation marks becomes a fact"
+  },
+  {
+    "name": "closed-world-md",
+    "files": ["closed-world-md.md", "data/closed-world-md.ttl"],
+    "description": "An order ships when it is paid and the records show no hold"
+  },
+  {
+    "name": "correct-reading-ru-md",
+    "files": ["correct-reading-ru-md.md", "data/correct-reading-ru-md.trig"],
+    "description": "A correction gives a new current reading, and the old one moves to the history"
+  },
+  {
+    "name": "deployment-md",
+    "files": ["deployment-md.md"],
+    "description": "A weakness in the database reaches everything that is built on it"
+  },
+  {
+    "name": "distances-md",
+    "files": ["distances-md.md", "data/distances-md.ttl"],
+    "description": "Calculate kilometres only where nobody wrote them down"
+  },
+  {
+    "name": "existential-md",
+    "files": ["existential-md.md"],
+    "description": "Ann and Bob each have a mother without a name, and later rules can still speak about her"
+  },
+  {
+    "name": "explicit-existential-rule-md",
+    "files": ["explicit-existential-rule-md.md"],
+    "description": "Tom and Ann each get an unnamed mother, and whoever asks again gets the same one"
+  },
+  {
+    "name": "public-catalog-md",
+    "files": ["public-catalog-md.md", "data/public-catalog-md.ttl"],
+    "description": "Publish a card for each public item, and leave a line out when there is nothing to fill in"
+  },
+  {
+    "name": "quantifier-scopes-md",
+    "files": ["quantifier-scopes-md.md"],
+    "description": "Two stories speak of someone, and only one of them means the astronomer"
+  },
+  {
+    "name": "report-md",
+    "files": ["report-md.md"],
+    "description": "Calculate first, put a number on each line, and the report is in the right order"
+  },
+  {
+    "name": "reviewed-measurement-md",
+    "files": ["reviewed-measurement-md.md"],
+    "description": "A review counts only when the reading that it quotes is in the log"
+  },
+  {
+    "name": "scheduled-airports-md",
+    "files": ["scheduled-airports-md.md", "data/scheduled-airports-md.ttl"],
+    "description": "Count the Californian airports with scheduled flights in a public file of 750 airports"
+  },
+  {
+    "name": "shared-existential-md",
+    "files": ["shared-existential-md.md"],
+    "description": "There is someone whom everybody loves, and it is the same one for Bob and for Liz"
+  },
+  {
+    "name": "species-md",
+    "files": ["species-md.md", "data/species-md.ttl"],
+    "description": "Count the animals of each class, also those that are written down in a smaller class",
+    "owl2rl": true
+  },
+  {
+    "name": "two-way-paths-md",
+    "files": ["two-way-paths-md.md"],
+    "description": "Roads that go both ways let you drive in circles, and the search for all towns still ends"
+  },
+  {
+    "name": "type-inference-md",
+    "files": ["type-inference-md.md"],
+    "description": "Work out the type of six small programs from the inside out, and refuse a seventh"
+  },
+  {
+    "name": "universal-instances-md",
+    "files": ["universal-instances-md.md"],
+    "description": "Everyone has a mother, and that does not make one person the mother of everyone"
+  },
+  {
+    "name": "annotation-evidence-md",
+    "files": ["annotation-evidence-md.md"],
+    "description": "A note with a name of its own leads from a sentence to its author and its date, and back"
+  },
+  {
+    "name": "cat-koko-md",
+    "files": ["cat-koko-md.md"],
+    "description": "Two rules each speak of an animal without a name, and the page does not say that it is the same one"
+  },
+  {
+    "name": "collection-nesting-md",
+    "files": ["collection-nesting-md.md"],
+    "description": "Open a list, find a list inside, and take out what is there"
+  },
+  {
+    "name": "execution-identifiers-md",
+    "files": ["execution-identifiers-md.md"],
+    "description": "Read the clock once for all orders, and give each order a record of its own"
+  },
+  {
+    "name": "graph-term-emulation-md",
+    "files": ["graph-term-emulation-md.md"],
+    "description": "A bundle of quoted sentences is a list of lists, and reading it tells whom it is about"
+  },
+  {
+    "name": "message-boundaries-md",
+    "files": ["message-boundaries-md.md", "data/message-boundaries-md.trig"],
+    "description": "Two letters speak of a reading, one letter is empty, and none of them gets mixed up"
+  },
+  {
+    "name": "message-provenance-md",
+    "files": ["message-provenance-md.md", "data/message-provenance-md.trig"],
+    "description": "Two stations call their page the same, and each reading still finds its own sender"
+  },
+  {
+    "name": "observations-owl2rl-md",
+    "files": ["observations-owl2rl-md.md", "data/observations-owl2rl-md.ttl", "data/observations-owl2rl-md.trig"],
+    "description": "Twenty sensor messages come in short words, and each goes out in the words of SOSA",
+    "owl2rl": true,
+    "stream_messages": true
+  },
+  {
+    "name": "observing-windows-md",
+    "files": ["observing-windows-md.md"],
+    "description": "Three strips of time, and only where all of them cover each other can Mira look through the telescope"
+  },
+  {
+    "name": "provenance-md",
+    "files": ["provenance-md.md"],
+    "description": "Strong links connect places, and a weak rumor is kept with the name of who told it"
+  },
+  {
+    "name": "readings-skos-qudt-md",
+    "files": ["readings-skos-qudt-md.md", "data/readings-skos-qudt-md.ttl", "data/readings-skos-qudt-md.jelly"],
+    "description": "Six weather readings in units and codes of their own become comparable, one message at a time",
+    "skos": true,
+    "qudt": true,
+    "stream_messages": true
+  },
+  {
+    "name": "shape-planning-owl2rl-md",
+    "files": ["shape-planning-owl2rl-md.md", "data/shape-planning-owl2rl-md.ttl"],
+    "description": "Two shapes say what comes in and what has to go out, and the page finds which steps of work remain"
+  },
+  {
+    "name": "temporal-association-md",
+    "files": ["temporal-association-md.md"],
+    "description": "Two jobs and one headquarters, and the years in which they overlap"
+  },
+  {
+    "name": "composed-units-qudt-md",
+    "files": ["composed-units-qudt-md.md", "data/composed-units-qudt-md.ttl"],
+    "description": "Put a unit together from known pieces, and a reading in it can be converted",
+    "qudt": true
+  },
+  {
+    "name": "datatypes-owl2rl-md",
+    "files": ["datatypes-owl2rl-md.md", "data/datatypes-owl2rl-md.ttl"],
+    "description": "Two ways to write one number are the same number, and 129 is never a byte",
+    "owl2rl": true,
+    "halt_code": 65
+  },
+  {
+    "name": "family-owl2rl-md",
+    "files": ["family-owl2rl-md.md", "data/family-owl2rl-md.ttl"],
+    "description": "Two names for one father are no problem, until the data says that they are two people",
+    "owl2rl": true,
+    "halt_code": 65
+  },
+  {
+    "name": "handicap-card-md",
+    "files": ["handicap-card-md.md", "data/handicap-card-md.ttl"],
+    "description": "Two rules clash about Bob's card, and the page reads from the report who wins and why",
+    "odrl": true
+  },
+  {
+    "name": "local-units-qudt-md",
+    "files": ["local-units-qudt-md.md", "data/local-units-qudt-md.ttl"],
+    "description": "Units with an explanation become kelvin, and a gas mark without one is reported",
+    "qudt": true
+  },
+  {
+    "name": "measurement-shacl-md",
+    "files": ["measurement-shacl-md.md", "data/measurement-shacl-md.ttl"],
+    "description": "Convert two speeds, check them against a limit, and read from the report who went too fast",
+    "qudt": true,
+    "shacl": true
+  },
+  {
+    "name": "people-owl2rl-md",
+    "files": ["people-owl2rl-md.md", "data/people-owl2rl-md.ttl"],
+    "description": "One link between colleagues tells more than it says, once you know what the words mean",
+    "owl2rl": true
+  },
+  {
+    "name": "people-shacl-md",
+    "files": ["people-shacl-md.md", "data/people-shacl-md.ttl"],
+    "description": "Read a validation report and make a letter out of it for each person who failed",
+    "shacl": true
+  },
+  {
+    "name": "quantities-qudt-md",
+    "files": ["quantities-qudt-md.md", "data/quantities-qudt-md.ttl"],
+    "description": "Bring a speed, a temperature, a gain and a length to units in which you can compare them",
+    "qudt": true
+  },
+  {
+    "name": "research-access-md",
+    "files": ["research-access-md.md"],
+    "description": "Translate the partner's own words first, and then let the policy decide about three studies"
+  },
+  {
+    "name": "research-requests-md",
+    "files": ["research-requests-md.md", "data/research-requests-md.ttl", "data/research-requests-md.jelly"],
+    "description": "Three requests arrive one by one, and each gets its own answer with its own reason",
+    "odrl": true,
+    "stream_messages": true
+  },
+  {
+    "name": "research-snapshot-md",
+    "files": ["research-snapshot-md.md", "data/research-snapshot-md.ttl"],
+    "description": "One request is ready, one waits for evidence, and the third is about something else",
+    "odrl": true
+  },
+  {
+    "name": "thesaurus-skos-md",
+    "files": ["thesaurus-skos-md.md", "data/thesaurus-skos-md.ttl"],
+    "description": "The SKOS profile walks up the thesaurus, and the page asks for what it found",
+    "skos": true
+  },
+  {
+    "name": "unclear-purpose-md",
+    "files": ["unclear-purpose-md.md", "data/unclear-purpose-md.ttl"],
+    "description": "Try both purposes of a request, and ask a question only when they give different decisions",
+    "odrl": true
+  },
+  {
+    "name": "sbom-vulnerability-response-md",
+    "files": ["sbom-vulnerability-response-md.md"],
+    "description": "Find the weak spots a service really uses, and the cheapest plan that repairs them"
+  },
+  {
+    "name": "stirling-bell-numbers-md",
+    "files": ["stirling-bell-numbers-md.md"],
+    "description": "One more guest joins a table or opens a new one: that counts all the groups"
+  },
+  {
+    "name": "term-structure-md",
+    "files": ["term-structure-md.md"],
+    "description": "Count the boxes of each form, accept two of the four, and write receipts"
+  },
+  {
+    "name": "text-processing-md",
+    "files": ["text-processing-md.md"],
+    "description": "A sensor called 0042 reads 42, and a sign, a letter or nothing at all is refused"
+  },
+  {
+    "name": "totient-summatory-md",
+    "files": ["totient-summatory-md.md"],
+    "description": "Cross out what shares a divisor, count what is left, and add it up to 30"
+  },
+  {
+    "name": "tree-leaves-md",
+    "files": ["tree-leaves-md.md"],
+    "description": "Thread the fruit of a branching tree on one string, from left to right"
+  },
+  {
+    "name": "values-md",
+    "files": ["values-md.md"],
+    "description": "A number, a text and a list can all look like 42, and they are three different values"
+  },
+  {
+    "name": "vector-similarity-md",
+    "files": ["vector-similarity-md.md"],
+    "description": "Compare the directions of two arrows with sums, squares and a square root"
+  },
+  {
+    "name": "weighted-interval-scheduling-md",
+    "files": ["weighted-interval-scheduling-md.md"],
+    "description": "Take or leave each of eight bookings, and earn 13 with three of them"
+  },
+  {
+    "name": "wind-turbine-md",
+    "files": ["wind-turbine-md.md"],
+    "description": "Three of four wind turbines need maintenance, each for its own reasons"
+  },
+  {
+    "name": "anagram-groups-md",
+    "files": ["anagram-groups-md.md"],
+    "description": "Put the letters of each word in order, and words with the same letters meet"
+  },
+  {
+    "name": "associativity-md",
+    "files": ["associativity-md.md"],
+    "description": "Change one cell of a table, and the brackets start to matter for four triples"
+  },
+  {
+    "name": "attachment-grammar-md",
+    "files": ["attachment-grammar-md.md"],
+    "description": "Who has the binoculars? The sentence allows two readings, and the page gives both"
+  },
+  {
+    "name": "constant-folding-md",
+    "files": ["constant-folding-md.md"],
+    "description": "Calculate what does not depend on the sensor, and show that nothing changes"
+  },
+  {
+    "name": "drone-corridor-planner-md",
+    "files": ["drone-corridor-planner-md.md"],
+    "description": "Plan a drone journey to the coast within seven actions, a budget and a chance of success"
+  },
+  {
+    "name": "expression-grammar-md",
+    "files": ["expression-grammar-md.md"],
+    "description": "Read a sum character by character, with brackets and times before plus"
+  },
+  {
+    "name": "fft8-numeric-md",
+    "files": ["fft8-numeric-md.md"],
+    "description": "Find the rhythms in eight samples in three rounds of adding and subtracting"
+  },
+  {
+    "name": "intuitionistic-logic-kripke-md",
+    "files": ["intuitionistic-logic-kripke-md.md"],
+    "description": "At the root nobody knows p or q yet, but it can never be ruled out"
+  },
+  {
+    "name": "modal-logic-kripke-md",
+    "files": ["modal-logic-kripke-md.md"],
+    "description": "Repair is possible from here, but not necessary, as only one of two roads leads to it"
+  },
+  {
+    "name": "rdf-md",
+    "files": ["rdf-md.md"],
+    "description": "Triples with web addresses put Socrates among the mortals"
+  },
+  {
+    "name": "ackermann-md",
+    "files": ["ackermann-md.md"],
+    "description": "A ladder from plus one to a number of 19,729 digits, exactly"
+  },
+  {
+    "name": "critical-path-schedule-md",
+    "files": ["critical-path-schedule-md.md"],
+    "description": "Walk back from the launch, always to the task that kept the next one waiting"
+  },
+  {
+    "name": "critical-path-md",
+    "files": ["critical-path-md.md"],
+    "description": "Find how many days each task of a release can slip before the launch does"
+  },
+  {
+    "name": "customer-vouchers-md",
+    "files": ["customer-vouchers-md.md"],
+    "description": "Give every good customer a voucher of their own, with a new name"
+  },
+  {
+    "name": "expression-eval-md",
+    "files": ["expression-eval-md.md"],
+    "description": "Work out (2 * 3) + (10 - 4) from the bottom of the tree to the top"
+  },
+  {
+    "name": "goldbach-md",
+    "files": ["goldbach-md.md"],
+    "description": "Write each power of two up to 65,536 as the sum of two primes"
+  },
+  {
+    "name": "gps-md",
+    "files": ["gps-md.md"],
+    "description": "Two roads from Gent to Oostende, with time, cost and certainty on the way"
+  },
+  {
+    "name": "kaprekar-md",
+    "files": ["kaprekar-md.md"],
+    "description": "Sort, subtract, repeat: all 705 cases reach 6174 within seven steps"
+  },
+  {
+    "name": "knapsack-optimization-md",
+    "files": ["knapsack-optimization-md.md"],
+    "description": "Choose from eight items the pack that is worth most and weighs at most 15"
+  },
+  {
+    "name": "monkey-bananas-md",
+    "files": ["monkey-bananas-md.md"],
+    "description": "Walk, push, climb, grab: every way to the bananas in at most five moves"
+  },
+  {
+    "name": "peano-md",
+    "files": ["peano-md.md"],
+    "description": "Count with strokes only, and get as far as five factorial"
+  },
+  {
+    "name": "queens-md",
+    "files": ["queens-md.md"],
+    "description": "Place eight queens row by row, with the first one in the corner"
+  },
+  {
+    "name": "symbolic-derivative-md",
+    "files": ["symbolic-derivative-md.md"],
+    "description": "Differentiate formulas with one rule for each kind of formula"
+  },
+  {
+    "name": "turing-md",
+    "files": ["turing-md.md"],
+    "description": "A machine that reads one cell at a time adds one to a binary number"
+  },
+  {
+    "name": "zebra-md",
+    "files": ["zebra-md.md"],
+    "description": "Fifteen clues, five houses, and one owner of a zebra"
+  },
+  {
+    "name": "battery-dispatch-md",
+    "files": ["battery-dispatch-md.md"],
+    "description": "Charge when power is cheap, use it when it is dear, and pay 28 cents"
+  },
+  {
+    "name": "binomial-vandermonde-md",
+    "files": ["binomial-vandermonde-md.md"],
+    "description": "Count delegations of 8 people in two ways, and get the same number"
+  },
+  {
+    "name": "dijkstra-md",
+    "files": ["dijkstra-md.md"],
+    "description": "Let water run along the roads, and the first drop shows the shortest way"
+  },
+  {
+    "name": "eulerian-circuit-md",
+    "files": ["eulerian-circuit-md.md"],
+    "description": "Walk every line once and come back: only the first of three networks allows it"
+  },
+  {
+    "name": "four-color-md",
+    "files": ["four-color-md.md"],
+    "description": "Colour the 27 countries of the European Union with four colours"
+  },
+  {
+    "name": "hamming-code-md",
+    "files": ["hamming-code-md.md"],
+    "description": "Three questions point at the one bit that flipped on the way"
+  },
+  {
+    "name": "least-squares-regression-md",
+    "files": ["least-squares-regression-md.md"],
+    "description": "Draw the best line through some points, or say why there is none"
+  },
+  {
+    "name": "polynomial-md",
+    "files": ["polynomial-md.md"],
+    "description": "Find the four roots of two equations of the fourth degree, among the whole numbers"
+  },
+  {
+    "name": "shortest-path-md",
+    "files": ["shortest-path-md.md"],
+    "description": "List every route from a to d, and keep the one that nothing beats"
+  },
+  {
+    "name": "superdense-coding-md",
+    "files": ["superdense-coding-md.md"],
+    "description": "Send two bits with one qubit: wrong readings cancel each other"
+  },
+  {
+    "name": "teleportation-md",
+    "files": ["teleportation-md.md"],
+    "description": "Two ordinary bits are enough to put Alice's qubit in Bob's hands"
+  },
+  {
+    "name": "three-out-of-five-md",
+    "files": ["three-out-of-five-md.md"],
+    "description": "Count the ticks on a checklist, and three of five is enough"
+  },
+  {
+    "name": "tournament-standings-md",
+    "files": ["tournament-standings-md.md"],
+    "description": "Make the table of a small cup, in which goals decide who wins"
+  },
+  {
+    "name": "zeta-zeros-md",
+    "files": ["zeta-zeros-md.md"],
+    "description": "A wave that is below zero at 14 and above it at 14.25 must cross in between"
+  },
+  {
+    "name": "zeta-md",
+    "files": ["zeta-md.md"],
+    "description": "One series gives pi squared over six, minus one twelfth, and a famous zero"
+  },
+  {
+    "name": "age-md",
+    "files": ["age-md.md"],
+    "description": "Ask whether the 80th birthday has passed, also when that is 29 February"
+  },
+  {
+    "name": "backward-md",
+    "files": ["backward-md.md"],
+    "description": "Ask whether 5 is more interesting than 3, and follow the question back"
+  },
+  {
+    "name": "bayes-diagnosis-md",
+    "files": ["bayes-diagnosis-md.md"],
+    "description": "Weigh three faults of a printer that jams and is offline"
+  },
+  {
+    "name": "bill-of-materials-md",
+    "files": ["bill-of-materials-md.md"],
+    "description": "Unpack a bicycle box by box, and count every spoke and every bolt"
+  },
+  {
+    "name": "control-system-md",
+    "files": ["control-system-md.md"],
+    "description": "Two machine parts, two commands: one looks ahead and one looks back"
+  },
+  {
+    "name": "deep-taxonomy-10-md",
+    "files": ["deep-taxonomy-10-md.md"],
+    "description": "Climb ten levels of categories, past twenty side branches"
+  },
+  {
+    "name": "deep-taxonomy-100-md",
+    "files": ["deep-taxonomy-100-md.md"],
+    "description": "Let a counter write a ladder of a hundred levels"
+  },
+  {
+    "name": "deep-taxonomy-1000-md",
+    "files": ["deep-taxonomy-1000-md.md"],
+    "description": "Take a thousand small steps, and have every one of them checked"
+  },
+  {
+    "name": "deep-taxonomy-10000-md",
+    "files": ["deep-taxonomy-10000-md.md"],
+    "description": "Climb one staircase of a hundred steps, and use it a hundred times"
+  },
+  {
+    "name": "deep-taxonomy-100000-md",
+    "files": ["deep-taxonomy-100000-md.md"],
+    "description": "Double your jump seventeen times, and a hundred thousand levels are nothing"
+  },
+  {
+    "name": "flat-map-md",
+    "files": ["flat-map-md.md"],
+    "description": "Empty all drawers into one basket, also the drawer with nothing in it"
+  },
+  {
+    "name": "interval-relations-md",
+    "files": ["interval-relations-md.md"],
+    "description": "Two pieces of time fit together in thirteen ways, and never in two at once"
+  },
+  {
+    "name": "lists-md",
+    "files": ["lists-md.md"],
+    "description": "Join two lists, square one and add one up, item by item"
+  },
+  {
+    "name": "lldm-md",
+    "files": ["lldm-md.md"],
+    "description": "Measure two legs on a picture, and warn when they differ too much"
+  },
+  {
+    "name": "path-discovery-md",
+    "files": ["path-discovery-md.md"],
+    "description": "Fly from Ostend to Prague with at most two stops, on a small piece of a large map"
+  },
+  {
+    "name": "squares-md",
+    "files": ["squares-md.md"],
+    "description": "Square the numbers that are there, below zero too"
+  },
+  {
+    "name": "arithmetic-md",
+    "files": ["arithmetic-md.md"],
+    "description": "Divide a negative number, round a half, and combine two numbers bit by bit"
+  },
+  {
     "name": "impossible-program-md",
     "files": ["impossible-program-md.md"],
     "description": "Turing's halting problem by cases: every program that claims to know whether programs stop is wrong about one of them, unless it may stay silent"

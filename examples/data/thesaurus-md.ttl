@@ -1,0 +1,12 @@
+# A transport thesaurus: cycling is a kind of active travel, which is a kind of travel. Only the shortest
+# steps are written down.
+
+@prefix : <https://example.org/transport#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+:scheme skos:hasTopConcept :travel .
+:cycling skos:broader :activeTravel ; skos:exactMatch :biking .
+:activeTravel skos:broader :travel .
+:biking skos:exactMatch :bikeTravel .
+:walking skos:related :cycling .
+:activeModes skos:member :cycling, :walking .

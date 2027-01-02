@@ -1,0 +1,6 @@
+# Two entries of a people directory. Bob's entry has no name.
+
+@prefix : <https://example.org/directory#> .
+
+:Alice a :Person ; :name "Alice" ; :age 28 .
+:Bob a :Person ; :age 17 .
