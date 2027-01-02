@@ -2,7 +2,7 @@
 
 ```text
 Title:      Notation3 in eyemind
-Version:    eyemind 1.5.13
+Version:    eyemind 1.5.14
 Date:       2027-01-02
 Author:     Jos De Roo (KNoWS, IDLab, Ghent University – imec)
 ```
